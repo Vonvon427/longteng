@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { PROMPTS } from '../js/prompts.js';
+import { matchAnswer, getDailyPrompts, getFreePrompts, pickRareExamples } from '../js/matcher.js';
+import { DRAGON_TIERS, getDragonTierByPoints } from '../js/dragons.js';
+import { BIOMES, getBiomeForAltitude } from '../js/biomes.js';
+
+console.log(`Loaded ${PROMPTS.length} prompts.`);
+assert.ok(PROMPTS.length >= 40, `Expected at least 40 prompts, got ${PROMPTS.length}`);
+
+const vocabCount = PROMPTS.filter((p) => p.category === 'vocab').length;
+const cultureCount = PROMPTS.filter((p) => p.category === 'culture').length;
+console.log(`Categories -> vocab: ${vocabCount}, culture: ${cultureCount}`);
+assert.ok(vocabCount >= 20, `Expected >= 20 vocab prompts, got ${vocabCount}`);
+assert.ok(cultureCount >= 20, `Expected >= 20 culture prompts, got ${cultureCount}`);
+
+const seenIds = new Set();
+let totalAnswers = 0;
+const requiredTiers = [10, 30, 60, 85, 100];
+
+for (const prompt of PROMPTS) {
+  assert.ok(prompt.id && !seenIds.has(prompt.id), `Duplicate or missing prompt id: ${prompt.id}`);
+  seenIds.add(prompt.id);
+  assert.ok(prompt.question && prompt.hint, `Missing question/hint on ${prompt.id}`);
+  assert.ok(Array.isArray(prompt.answers) && prompt.answers.length > 0, `Empty answers on ${prompt.id}`);
+
+  const tierPresence = new Set();
+  for (const ans of prompt.answers) {
+    assert.ok(typeof ans.hanzi === 'string' && ans.hanzi.trim().length > 0, `Empty hanzi in ${prompt.id}`);
+    assert.ok(typeof ans.pinyin === 'string' && ans.pinyin.trim().length > 0, `Empty pinyin in ${prompt.id}`);
+    assert.ok(typeof ans.fr === 'string' && ans.fr.trim().length > 0, `Empty fr in ${prompt.id}`);
+    assert.ok(requiredTiers.includes(ans.points), `Invalid tier ${ans.points} in ${prompt.id}/${ans.hanzi}`);
+    tierPresence.add(ans.points);
+    totalAnswers++;
+  }
+
+  for (const t of requiredTiers) {
+    assert.ok(tierPresence.has(t), `Prompt ${prompt.id} is missing tier ${t}`);
+  }
+}
+
+console.log(`Total graded answers across all prompts: ${totalAnswers}`);
+assert.ok(totalAnswers >= 1000, `Expected >= 1000 total answers, got ${totalAnswers}`);
+
+// Test BiangBiang noodles aliases & Hanzi
+const dishesPrompt = PROMPTS.find((p) => p.id === 'cul-dishes-noodles');
+for (const input of ['biangbiang', 'Biang Biang', 'biangbiangmian', 'biang biang mian', '𰻞𰻞面']) {
+  const m = matchAnswer(dishesPrompt, input);
+  assert.equal(m.matched, true, `Expected "${input}" to match in cul-dishes-noodles`);
+  assert.equal(m.answer.points, 85, `Expected "${input}" to score 85 pts`);
+}
+
+// Test tone marks, numbered pinyin, plain pinyin, Hanzi
+const animalPrompt = PROMPTS.find((p) => p.id === 'voc-animals');
+for (const input of ['māo', 'mao1', 'mao', '猫']) {
+  const m = matchAnswer(animalPrompt, input);
+  assert.equal(m.matched, true, `Expected "${input}" to match 猫`);
+  assert.equal(m.answer.hanzi, '猫');
+  assert.equal(m.answer.points, 10);
+}
+
+// Test fuzzy typo (xiongmoa -> 熊猫)
+const fuzzyPanda = matchAnswer(animalPrompt, 'xiongmoa');
+assert.equal(fuzzyPanda.matched, true, 'Expected fuzzy match for xiongmoa');
+assert.equal(fuzzyPanda.answer.hanzi, '熊猫');
+assert.equal(fuzzyPanda.matchType, 'fuzzy');
+
+// Test French nudge word (chat)
+const frenchNudge = matchAnswer(animalPrompt, 'chat');
+assert.equal(frenchNudge.matched, false);
+assert.equal(frenchNudge.reason, 'french_hint');
+
+// Test short invalid word does not match
+const shortWrong = matchAnswer(animalPrompt, 'xyz');
+assert.equal(shortWrong.matched, false);
+assert.equal(shortWrong.reason, 'unrecognized');
+
+// Test ü -> v / u variants (lvcha & lucha -> 绿茶)
+const drinkPrompt = PROMPTS.find((p) => p.id === 'voc-drinks');
+for (const input of ['lvcha', 'lucha', 'lǜchá', '绿茶', '綠茶']) {
+  const m = matchAnswer(drinkPrompt, input);
+  assert.equal(m.matched, true, `Expected "${input}" to match 绿茶`);
+  assert.equal(m.answer.hanzi, '绿茶');
+}
+
+// Test apostrophe normalization (xi'an & xian -> 西安)
+const cityPrompt = PROMPTS.find((p) => p.id === 'cul-cities');
+for (const input of ["xi'an", 'xian', 'Xī’ān', '西安']) {
+  const m = matchAnswer(cityPrompt, input);
+  assert.equal(m.matched, true, `Expected "${input}" to match 西安`);
+  assert.equal(m.answer.hanzi, '西安');
+}
+
+// Test daily generator determinism & balance
+const dayA = getDailyPrompts('2026-12-12');
+const dayB = getDailyPrompts('2026-12-12');
+assert.equal(dayA.length, 7);
+assert.deepEqual(dayA.map((p) => p.id), dayB.map((p) => p.id), 'Daily prompts must be deterministic');
+assert.equal(new Set(dayA.map((p) => p.id)).size, 7, 'Daily prompts must be 7 distinct prompts');
+
+const dayVocab = dayA.filter((p) => p.category === 'vocab').length;
+const dayCulture = dayA.filter((p) => p.category === 'culture').length;
+assert.ok(dayVocab >= 3 && dayCulture >= 3, `Daily prompts must balance vocab/culture (got ${dayVocab}/${dayCulture})`);
+
+// Test free prompts modes
+assert.equal(getFreePrompts('vocab').every((p) => p.category === 'vocab'), true);
+assert.equal(getFreePrompts('culture').every((p) => p.category === 'culture'), true);
+assert.equal(getFreePrompts('mixed').length, 7);
+
+// Test rare examples picker
+const rares = pickRareExamples(dishesPrompt, '饺子', 3);
+assert.ok(rares.length === 3 && rares.every((r) => r.points >= 85));
+
+// Test dragon tiers & biomes progression
+assert.equal(DRAGON_TIERS.length, 6);
+assert.equal(BIOMES.length, 6);
+assert.equal(getDragonTierByPoints(0).id, 'liyu');
+assert.equal(getDragonTierByPoints(10).id, 'jiaolong');
+assert.equal(getDragonTierByPoints(30).id, 'fucanglong');
+assert.equal(getDragonTierByPoints(60).id, 'qinglong');
+assert.equal(getDragonTierByPoints(85).id, 'yinglong');
+assert.equal(getDragonTierByPoints(100).id, 'huanglong');
+assert.equal(getBiomeForAltitude(0).id, 'jiangnan');
+assert.equal(getBiomeForAltitude(6500).id, 'tiangong');
+
+console.log('ALL VERIFICATION CHECKS PASSED!');

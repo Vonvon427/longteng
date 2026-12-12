@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="龙腾 Lóngténg : jeu navigateur en pixel art façon Krillion sur le chinois et la culture chinoise. Plus ta réponse est rare, plus ton dragon mythologique grimpe au-dessus des biomes de Chine !">
+  <meta name="theme-color" content="#c83e2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>龙腾 · Lóngténg — Ascension Dragon &amp; Chinois</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Full-bleed pixel-art world canvas -->
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+
+  <!-- App overlay shell -->
+  <div id="app-shell">
+    <!-- Top HUD -->
+    <header id="hud" aria-label="Barre de statut">
+      <div class="hud-left">
+        <button id="hud-brand" class="seal-badge" type="button" title="Retour à l'accueil">
+          <span class="hanzi-seal" lang="zh-Hans">龙腾</span>
+        </button>
+        <div class="hud-telemetry">
+          <div class="hud-altitude-row">
+            <span id="hud-altitude" class="pixel-num">0</span>
+            <span class="hud-unit">m</span>
+            <span id="hud-round-pill" class="hud-round-pill hidden">1/7</span>
+          </div>
+          <div id="hud-biome" class="hud-biome-label">Villages d'eau du Jiangnan</div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-bestiary" class="hud-btn" type="button" aria-label="Ouvrir le bestiaire des dragons">
+          <span class="hanzi-mini" lang="zh-Hans">龙谱</span>
+          <span class="hud-btn-text">Dragons</span>
+        </button>
+        <button id="btn-sound" class="hud-btn icon-only" type="button" aria-label="Activer ou couper le son" title="Son">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-fullscreen" class="hud-btn icon-only" type="button" aria-label="Mode plein écran" title="Plein écran">
+          <span id="fs-icon">⛶</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Biome crossing toast banner -->
+    <div id="biome-banner" class="biome-banner hidden" role="status" aria-live="polite">
+      <span class="biome-banner-kicker">Nouveau biome atteint</span>
+      <strong id="biome-banner-title" class="biome-banner-title"></strong>
+    </div>
+
+    <!-- Main Stage -->
+    <main id="stage">
+      <!-- VIEW: HOME -->
+      <section id="view-home" class="panel scroll-card view-active" aria-labelledby="home-title">
+        <div class="home-hero">
+          <div class="home-emblem-wrap">
+            <canvas id="home-dragon-canvas" width="128" height="96" aria-label="Dragon pixel art"></canvas>
+          </div>
+          <div class="home-heading">
+            <p class="kicker-zh" lang="zh-Hans">一字千钧 · 飞龙在天</p>
+            <h1 id="home-title" class="game-title">LÓNGTÉNG</h1>
+            <p class="home-subtitle">
+              7 questions en chinois. Plus ta réponse en <strong>汉字</strong> ou en <strong>pinyin</strong> est rare, plus ton dragon mythologique est grand et grimpe haut à travers la Chine.
+            </p>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button id="btn-daily" class="action-card primary-card" type="button">
+            <div class="action-card-top">
+              <span class="pixel-tag tag-vermilion">DÉFI DU JOUR</span>
+              <span id="daily-date-label" class="meta-text">Aujourd'hui</span>
+            </div>
+            <div>
+              <div class="action-card-title">Ascension quotidienne</div>
+              <div id="daily-status-text" class="action-card-sub">Même série pour tous · 7 manches</div>
+            </div>
+            <div class="daily-card-footer">
+              <span class="meta-text">⏱ 35s / question · Vocab &amp; Culture</span>
+              <span class="daily-go-cta">Jouer →</span>
+            </div>
+          </button>
+
+          <div class="action-card secondary-card">
+            <div class="action-card-top">
+              <span class="pixel-tag tag-celadon">MODE LIBRE</span>
+              <span class="meta-text">Entraînement infini</span>
+            </div>
+            <div class="free-options">
+              <div class="segmented" role="group" aria-label="Thème des questions">
+                <button class="seg-btn is-selected" data-theme="mixed" type="button">Mixte</button>
+                <button class="seg-btn" data-theme="vocab" type="button">Vocab</button>
+                <button class="seg-btn" data-theme="culture" type="button">Culture</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Mode de chrono">
+                <button class="seg-btn is-selected" data-timer="timed" type="button">Chrono 35s</button>
+                <button class="seg-btn" data-timer="relaxed" type="button">Détente ∞</button>
+              </div>
+            </div>
+            <button id="btn-free" class="btn-primary full-width" type="button">
+              Lancer l'ascension libre
+            </button>
+          </div>
+        </div>
+
+        <div class="home-footer-strip">
+          <div class="stat-pill">
+            <span class="stat-label">Record</span>
+            <strong id="stat-best-alt" class="stat-val pixel-num">0 m</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Série jour</span>
+            <strong id="stat-streak" class="stat-val pixel-num">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Dragons vus</span>
+            <strong id="stat-dragons" class="stat-val pixel-num">0/6</strong>
+          </div>
+          <button id="btn-open-bestiary-home" class="btn-ghost" type="button">
+            Voir les 6 dragons →
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: PLAYING -->
+      <section id="view-play" class="panel scroll-card hidden" aria-live="polite">
+        <div class="play-meta-row">
+          <span id="play-category-badge" class="pixel-tag tag-celadon">VOCABULAIRE</span>
+          <div class="timer-pill" id="timer-pill">
+            <span id="timer-text" class="pixel-num">35s</span>
+          </div>
+        </div>
+
+        <div class="timer-track" id="timer-track" aria-hidden="true">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+
+        <h2 id="prompt-question" class="prompt-question"></h2>
+        <p id="prompt-hint" class="prompt-hint"></p>
+
+        <form id="answer-form" class="answer-form" novalidate>
+          <div class="input-row">
+            <input
+              id="answer-input"
+              class="answer-input"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="send"
+              placeholder="Tape en 汉字 ou pinyin (ex: biangbiang)..."
+              aria-label="Ta réponse en chinois ou en pinyin"
+            >
+            <button id="btn-submit" class="btn-primary submit-btn" type="submit">
+              Envoyer
+            </button>
+          </div>
+        </form>
+
+        <div class="play-bottom-row">
+          <p id="input-feedback" class="input-feedback" role="status"></p>
+          <button id="btn-skip" class="btn-text-muted" type="button">Passer</button>
+        </div>
+      </section>
+
+      <!-- VIEW: ROUND REVEAL -->
+      <section id="view-reveal" class="panel scroll-card hidden" aria-live="polite">
+        <div class="reveal-header">
+          <div class="reveal-dragon-box">
+            <canvas id="reveal-dragon-canvas" width="160" height="108" aria-label="Dragon invoqué"></canvas>
+          </div>
+          <div class="reveal-tier-info">
+            <div class="reveal-tier-row">
+              <span id="reveal-tier-badge" class="pixel-tag">RARE</span>
+              <span id="reveal-pts" class="pixel-num reveal-pts">+60 pts · +600 m</span>
+            </div>
+            <h2 id="reveal-dragon-name" class="reveal-dragon-name"></h2>
+            <p id="reveal-dragon-lore" class="reveal-dragon-lore"></p>
+          </div>
+        </div>
+
+        <div id="reveal-answer-box" class="reveal-answer-box">
+          <div class="reveal-answer-main">
+            <span id="reveal-hanzi" class="reveal-hanzi" lang="zh-Hans"></span>
+            <span id="reveal-pinyin" class="reveal-pinyin"></span>
+          </div>
+          <div id="reveal-fr" class="reveal-fr"></div>
+          <div id="reveal-note" class="reveal-note hidden"></div>
+        </div>
+
+        <div class="reveal-rare-section">
+          <div class="reveal-rare-title">Pépites rares pour cette question :</div>
+          <ul id="reveal-rare-list" class="reveal-rare-list"></ul>
+        </div>
+
+        <button id="btn-next-round" class="btn-primary full-width" type="button">
+          Manche suivante →
+        </button>
+      </section>
+
+      <!-- VIEW: SUMMARY -->
+      <section id="view-summary" class="panel scroll-card hidden" aria-live="polite">
+        <div class="summary-hero">
+          <div class="summary-dragon-box">
+            <canvas id="summary-dragon-canvas" width="144" height="96" aria-label="Dragon gardien final"></canvas>
+          </div>
+          <div class="summary-stats">
+            <span class="pixel-tag tag-gold">ASCENSION TERMINÉE</span>
+            <h2 id="summary-altitude" class="summary-altitude pixel-num">0 m</h2>
+            <p id="summary-subtitle" class="summary-subtitle"></p>
+          </div>
+        </div>
+
+        <ul id="summary-rounds" class="summary-rounds"></ul>
+
+        <div class="summary-actions">
+          <button id="btn-share" class="btn-celadon" type="button">Copier le résultat</button>
+          <button id="btn-replay" class="btn-primary" type="button">Rejouer</button>
+          <button id="btn-home" class="btn-ghost" type="button">Accueil</button>
+        </div>
+        <p id="share-feedback" class="share-feedback" role="status"></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: BESTIAIRE DES DRAGONS -->
+  <div id="modal-bestiary" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bestiary-title">
+    <div class="modal-card scroll-card">
+      <div class="modal-header">
+        <div>
+          <p class="kicker-zh" lang="zh-Hans">神龙图鉴 · Mythologie chinoise</p>
+          <h2 id="bestiary-title" class="modal-title">Les 6 Dragons de Rareté</h2>
+        </div>
+        <button id="btn-close-bestiary" class="hud-btn icon-only" type="button" aria-label="Fermer le bestiaire">✕</button>
+      </div>
+      <p class="modal-intro">
+        Selon la rareté de ta réponse chinoise, tu invoques un dragon différent — de la petite carpe du Fleuve Jaune jusqu'au gigantesque Dragon Jaune Céleste.
+      </p>
+      <div id="bestiary-grid" class="bestiary-grid"></div>
+    </div>
+  </div>
+
+  <!-- Optional subtle toast for fullscreen info on iPadOS -->
+  <div id="toast-msg" class="toast-msg hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

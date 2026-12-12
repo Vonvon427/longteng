@@ -1,0 +1,19 @@
+{
+  "name": "龙腾 · Lóngténg — Ascension Dragon",
+  "short_name": "龙腾 Lóngténg",
+  "description": "Jeu de culture et vocabulaire chinois façon Krillion en pixel art avec ascension des biomes de Chine et dragons mythologiques.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131b2e",
+  "theme_color": "#c83e2b",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
