@@ -418,7 +418,7 @@ export function renderDragonPreview(canvas, tierId, time = 0) {
   ctx.fillRect(0, h - 18, w, 18);
   ctx.globalAlpha = 1;
 
-  drawDragon(ctx, Math.round(vw * 0.54), Math.round(vh * 0.54), tierId, time, {
+  drawDragon(ctx, Math.round(vw * 0.49), Math.round(vh * 0.54), tierId, time, {
     unit,
     direction: 1
   });

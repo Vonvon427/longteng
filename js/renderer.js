@@ -16,6 +16,7 @@ export class WorldRenderer {
     this.currentAltitude = 0;
     this.targetAltitude = 0;
     this.activeTierId = 'jiaolong';
+    this.dragonYRatio = 0.22;
     this.lastBiomeId = getBiomeForAltitude(0).id;
     this.announceEnabled = false;
 
@@ -29,6 +30,10 @@ export class WorldRenderer {
 
     this._initParticles();
     this.resize();
+  }
+
+  setDragonYRatio(ratio) {
+    this.dragonYRatio = Math.max(0.14, Math.min(0.42, ratio));
   }
 
   resize() {
@@ -97,7 +102,7 @@ export class WorldRenderer {
       const spd = 18 + Math.random() * 44;
       this.burstParticles.push({
         x: this.vw * 0.5,
-        y: this.vh * 0.34,
+        y: this.vh * this.dragonYRatio,
         vx: Math.cos(angle) * spd,
         vy: Math.sin(angle) * spd + 10,
         life: 1.0,
@@ -216,7 +221,7 @@ export class WorldRenderer {
 
     // 6. Live Mythological Dragon Avatar in the upper-center sky
     const dragonX = Math.round(vw * 0.5);
-    const dragonY = Math.round(vh * 0.34);
+    const dragonY = Math.round(vh * this.dragonYRatio);
     drawDragon(b, dragonX, dragonY, this.activeTierId, this.time, {
       unit: 1,
       direction: 1

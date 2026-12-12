@@ -158,6 +158,7 @@ class LongtengApp {
     this.syncSettingsUI();
     this.refreshHomeStats();
     this.world.snapAltitude(0);
+    this.world.setDragonYRatio(0.20);
     this.world.summonDragon('qinglong', 0);
     this.world.start();
     this.startPreviewLoop();
@@ -330,6 +331,7 @@ class LongtengApp {
     this.els.viewReveal.classList.toggle('hidden', name !== 'reveal');
     this.els.viewSummary.classList.toggle('hidden', name !== 'summary');
     this.els.hudRoundPill.classList.toggle('hidden', name !== 'play' && name !== 'reveal');
+    this.world.setDragonYRatio(name === 'home' ? 0.20 : 0.30);
   }
 
   goHome() {
@@ -713,7 +715,7 @@ class LongtengApp {
 
       card.innerHTML = `
         <div class="bestiary-canvas-wrap">
-          <canvas class="bestiary-canvas" width="160" height="84"></canvas>
+          <canvas class="bestiary-canvas" width="168" height="84"></canvas>
         </div>
         <div class="bestiary-head">
           <h3 class="bestiary-name"></h3>
