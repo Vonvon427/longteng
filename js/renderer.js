@@ -1,13 +1,13 @@
 // Full-bleed pixel-art world renderer with dragon takeoff animation & biome world transitions
 
-import { drawDragon } from './dragons.js?v=4';
+import { drawDragon } from './dragons.js?v=5';
 import {
   drawBiomeScenery,
   drawBiomeSceneryForBiome,
   getBiomeForAltitude,
   getSkyPalette,
   lerpColor
-} from './biomes.js?v=4';
+} from './biomes.js?v=5';
 
 export class WorldRenderer {
   constructor(canvas, { onBiomeChange, onAltitudeDisplay } = {}) {
@@ -393,9 +393,13 @@ export class WorldRenderer {
       const p = Math.max(0, Math.min(1, elapsed / duration));
       const skyT = Math.min(1, Math.max(0, (p - 0.15) / 0.70));
       const top = lerpColor(fromBiome.skyTop, toBiome.skyTop, skyT);
+      const fromMid = fromBiome.skyMid || lerpColor(fromBiome.skyTop, fromBiome.skyBottom, 0.5);
+      const toMid = toBiome.skyMid || lerpColor(toBiome.skyTop, toBiome.skyBottom, 0.5);
+      const mid = lerpColor(fromMid, toMid, skyT);
       const bottom = lerpColor(fromBiome.skyBottom, toBiome.skyBottom, skyT);
       const grad = b.createLinearGradient(0, 0, 0, vh);
       grad.addColorStop(0, top);
+      grad.addColorStop(0.54, mid);
       grad.addColorStop(1, bottom);
       b.fillStyle = grad;
       b.fillRect(-4, -4, vw + 8, vh + 8);
@@ -419,10 +423,11 @@ export class WorldRenderer {
       b.globalAlpha = 1;
       activeParticleBiome = toBiome;
     } else {
-      const { top, bottom, biome } = getSkyPalette(this.currentAltitude);
+      const { top, mid, bottom, biome } = getSkyPalette(this.currentAltitude);
       activeParticleBiome = biome;
       const grad = b.createLinearGradient(0, 0, 0, vh);
       grad.addColorStop(0, top);
+      if (mid) grad.addColorStop(0.54, mid);
       grad.addColorStop(1, bottom);
       b.fillStyle = grad;
       b.fillRect(-4, -4, vw + 8, vh + 8);

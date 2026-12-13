@@ -1,13 +1,15 @@
 // Banque combinée modulaire (Vocabulaire + Culture chinoise + extensions)
 
-import { VOCAB_PROMPTS as BASE_VOCAB_PROMPTS } from './prompts-vocab.js?v=4';
-import { CULTURE_PROMPTS as BASE_CULTURE_PROMPTS } from './prompts-culture.js?v=4';
-import { EXTRA_ANSWERS as EXTRA_ANSWERS_1, EXTRA_PROMPTS as EXTRA_PROMPTS_1 } from './prompts-expansion-1.js?v=4';
-import { EXTRA_ANSWERS_2, EXTRA_PROMPTS_2 } from './prompts-expansion-2.js?v=4';
+import { VOCAB_PROMPTS as BASE_VOCAB_PROMPTS } from './prompts-vocab.js?v=5';
+import { CULTURE_PROMPTS as BASE_CULTURE_PROMPTS } from './prompts-culture.js?v=5';
+import { EXTRA_ANSWERS as EXTRA_ANSWERS_1, EXTRA_PROMPTS as EXTRA_PROMPTS_1 } from './prompts-expansion-1.js?v=5';
+import { EXTRA_ANSWERS_2, EXTRA_PROMPTS_2 } from './prompts-expansion-2.js?v=5';
+import { EXTRA_ANSWERS_3, EXTRA_PROMPTS_3 } from './prompts-expansion-3.js?v=5';
 
 const EXPANSIONS = [
   { answers: EXTRA_ANSWERS_1, prompts: EXTRA_PROMPTS_1 },
   { answers: EXTRA_ANSWERS_2, prompts: EXTRA_PROMPTS_2 },
+  { answers: EXTRA_ANSWERS_3, prompts: EXTRA_PROMPTS_3 },
 ];
 
 function normKey(hanzi) {

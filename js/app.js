@@ -1,9 +1,9 @@
 // Main game controller for 龙腾 · Lóngténg
 
-import { DRAGON_TIERS, getDragonTierByPoints, renderDragonPreview } from './dragons.js?v=4';
-import { getBiomeForAltitude } from './biomes.js?v=4';
-import { WorldRenderer } from './renderer.js?v=4';
-import { soundFX } from './audio.js?v=4';
+import { DRAGON_TIERS, getDragonTierByPoints, renderDragonPreview } from './dragons.js?v=5';
+import { getBiomeForAltitude } from './biomes.js?v=5';
+import { WorldRenderer } from './renderer.js?v=5';
+import { soundFX } from './audio.js?v=5';
 import {
   matchAnswer,
   getSuggestions,
@@ -11,7 +11,7 @@ import {
   getDailyPrompts,
   getFreePrompts,
   getLocalDateKey
-} from './matcher.js?v=4';
+} from './matcher.js?v=5';
 
 const STORAGE_KEY = 'longteng_save_v1';
 const ROUND_SECONDS = 35;

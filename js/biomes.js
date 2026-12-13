@@ -7,11 +7,12 @@ export const BIOMES = [
     maxAlt: 1000,
     hanzi: '江南水乡',
     name: "Villages d'eau du Jiangnan",
-    skyTop: '#5697ad',
-    skyBottom: '#f2c89c',
-    mountainFar: '#6b9496',
-    mountainNear: '#395d63',
-    accent: '#c83e2b',
+    skyTop: '#285c82',
+    skyMid: '#6ba8b5',
+    skyBottom: '#f7cfa0',
+    mountainFar: '#598596',
+    mountainNear: '#2d5763',
+    accent: '#f06a4d',
     particleType: 'petals'
   },
   {
@@ -90,16 +91,22 @@ export function getBiomeForAltitude(altitude) {
   return BIOMES[0];
 }
 
-function hexToRgb(hex) {
-  const clean = hex.replace('#', '');
+function parseColor(col) {
+  if (typeof col === 'string' && col.startsWith('rgb')) {
+    const parts = col.match(/\d+/g);
+    if (parts && parts.length >= 3) {
+      return [Number(parts[0]), Number(parts[1]), Number(parts[2])];
+    }
+  }
+  const clean = String(col || '#000000').replace('#', '');
   const n = parseInt(clean, 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-export function lerpColor(hexA, hexB, t) {
+export function lerpColor(colA, colB, t) {
   const clamped = Math.max(0, Math.min(1, t));
-  const [r1, g1, b1] = hexToRgb(hexA);
-  const [r2, g2, b2] = hexToRgb(hexB);
+  const [r1, g1, b1] = parseColor(colA);
+  const [r2, g2, b2] = parseColor(colB);
   const r = Math.round(r1 + (r2 - r1) * clamped);
   const g = Math.round(g1 + (g2 - g1) * clamped);
   const b = Math.round(b1 + (b2 - b1) * clamped);
@@ -116,14 +123,17 @@ export function getSkyPalette(altitude) {
   const current = BIOMES[Math.max(0, idx)];
   const next = BIOMES[Math.min(BIOMES.length - 1, idx + 1)];
 
+  const curMid = current.skyMid || lerpColor(current.skyTop, current.skyBottom, 0.5);
   if (current === next) {
     return {
       top: current.skyTop,
+      mid: curMid,
       bottom: current.skyBottom,
       biome: current
     };
   }
 
+  const nextMid = next.skyMid || lerpColor(next.skyTop, next.skyBottom, 0.5);
   const span = Math.max(200, next.minAlt - current.minAlt);
   const progress = Math.max(0, Math.min(1, (altitude - current.minAlt) / span));
   // Ease transition mostly in top 35% of the zone so each biome feels distinct
@@ -131,6 +141,7 @@ export function getSkyPalette(altitude) {
 
   return {
     top: lerpColor(current.skyTop, next.skyTop, blend),
+    mid: lerpColor(curMid, nextMid, blend),
     bottom: lerpColor(current.skyBottom, next.skyBottom, blend),
     biome: current
   };
@@ -152,8 +163,10 @@ export function drawBiomeSceneryForBiome(ctx, vw, vh, biome, altitude, time, ext
   // Sun or Moon celestial body
   drawCelestialBody(ctx, vw, vh, biome, altitude, time);
 
-  // Far ridge silhouette
-  drawMountains(ctx, vw, vh, biome.mountainFar, 0.66, 18, 0.045, 1.3, parallaxY * 0.4, biome.id === 'guilin');
+  // Far ridge silhouette (Jiangnan renders its own multi-layered Shanshui horizons)
+  if (biome.id !== 'jiangnan') {
+    drawMountains(ctx, vw, vh, biome.mountainFar, 0.66, 18, 0.045, 1.3, parallaxY * 0.4, biome.id === 'guilin');
+  }
 
   // Biome-specific mid/foreground pixel art
   switch (biome.id) {
@@ -226,6 +239,52 @@ function drawCelestialBody(ctx, vw, vh, biome, altitude, time) {
     const sy = Math.round(vh * 0.3);
     ctx.fillStyle = '#ffbf70';
     ctx.fillRect(sx - 6, sy - 6, 12, 12);
+  } else if (biome.id === 'jiangnan') {
+    // Soft dawn clouds drifting gently across upper sky
+    const cloudConfigs = [
+      { baseX: 0.12, y: 0.14, w: 28, speed: 1.6 },
+      { baseX: 0.44, y: 0.10, w: 34, speed: 1.2 },
+      { baseX: 0.68, y: 0.28, w: 26, speed: 1.9 },
+      { baseX: 0.26, y: 0.33, w: 30, speed: 1.4 }
+    ];
+    for (const c of cloudConfigs) {
+      const cx = Math.round(((c.baseX * vw + time * c.speed) % (vw + 48)) - 24);
+      const cy = Math.round(vh * c.y);
+      ctx.fillStyle = 'rgba(232, 185, 156, 0.48)';
+      ctx.fillRect(cx + 2, cy + 4, c.w - 4, 3);
+      ctx.fillStyle = 'rgba(255, 246, 232, 0.72)';
+      ctx.fillRect(cx, cy + 2, c.w, 3);
+      ctx.fillRect(cx + 5, cy, c.w - 11, 3);
+    }
+
+    // Layered glowing dawn sun
+    const sx = Math.round(vw * 0.77);
+    const sy = Math.round(vh * 0.21);
+    ctx.fillStyle = 'rgba(255, 224, 150, 0.14)';
+    ctx.fillRect(sx - 15, sy - 15, 30, 30);
+    ctx.fillStyle = 'rgba(255, 230, 168, 0.26)';
+    ctx.fillRect(sx - 11, sy - 11, 22, 22);
+    ctx.fillStyle = 'rgba(255, 224, 152, 0.22)';
+    ctx.fillRect(sx - 22, sy - 1, 44, 2);
+    ctx.fillStyle = '#ffd68a';
+    ctx.fillRect(sx - 7, sy - 7, 14, 14);
+    ctx.fillStyle = '#fff8dc';
+    ctx.fillRect(sx - 5, sy - 5, 10, 10);
+
+    // 3 animated red-crowned cranes gliding across the upper sky
+    for (let i = 0; i < 3; i++) {
+      const bx = Math.round(((i * 34 + 18 + time * (3.2 + i * 0.4)) % (vw + 24)) - 12);
+      const by = Math.round(vh * (0.17 + i * 0.045) + Math.sin(time * 2.2 + i * 1.6) * 2);
+      const wing = Math.sin(time * 5.4 + i * 1.9) > 0 ? -1 : 1;
+      ctx.fillStyle = '#fff9f0';
+      ctx.fillRect(bx - 1, by, 4, 1);
+      ctx.fillRect(bx + 3, by - 1, 1, 1); // crane neck/head
+      ctx.fillStyle = '#243045';
+      ctx.fillRect(bx - 2, by + wing, 2, 1);
+      ctx.fillRect(bx + 1, by + wing, 2, 1);
+      ctx.fillStyle = '#d43d28';
+      ctx.fillRect(bx + 3, by - 2, 1, 1); // red crown pixel
+    }
   } else {
     // Warm sun / morning sun disc
     const sx = Math.round(vw * 0.78);
@@ -237,65 +296,328 @@ function drawCelestialBody(ctx, vw, vh, biome, altitude, time) {
   }
 }
 
+function mountainYAt(x, vh, baseRatio, amp, freq, phase, yShift, steep) {
+  const baseY = Math.round(vh * baseRatio + yShift);
+  const raw =
+    Math.sin(x * freq + phase) * 0.55 +
+    Math.sin(x * freq * 2.3 + phase * 2) * 0.3 +
+    Math.cos(x * freq * 0.5) * 0.15;
+  const shape = steep ? Math.pow(Math.abs(raw), 0.75) * Math.sign(raw) : raw;
+  return Math.round(baseY - Math.abs(shape) * amp);
+}
+
 function drawMountains(ctx, vw, vh, color, baseRatio, amp, freq, phase, yShift, steep) {
   ctx.fillStyle = color;
-  const baseY = Math.round(vh * baseRatio + yShift);
   for (let x = 0; x < vw; x++) {
-    const raw =
-      Math.sin(x * freq + phase) * 0.55 +
-      Math.sin(x * freq * 2.3 + phase * 2) * 0.3 +
-      Math.cos(x * freq * 0.5) * 0.15;
-    const shape = steep ? Math.pow(Math.abs(raw), 0.75) * Math.sign(raw) : raw;
-    const h = Math.round(baseY - Math.abs(shape) * amp);
+    const h = mountainYAt(x, vh, baseRatio, amp, freq, phase, yShift, steep);
     ctx.fillRect(x, h, 1, vh - h);
   }
 }
 
+function drawPixelPine(ctx, x, y, darkCol, lightCol) {
+  ctx.fillStyle = '#3d281c';
+  ctx.fillRect(x, y - 3, 2, 5);
+  ctx.fillStyle = darkCol;
+  ctx.fillRect(x - 3, y - 5, 8, 2);
+  ctx.fillRect(x - 2, y - 8, 6, 3);
+  ctx.fillRect(x - 1, y - 10, 4, 2);
+  ctx.fillStyle = lightCol;
+  ctx.fillRect(x - 1, y - 9, 2, 2);
+  ctx.fillRect(x - 2, y - 6, 3, 1);
+}
+
+function drawPeachBlossomTree(ctx, x, y) {
+  ctx.fillStyle = '#4f3124';
+  ctx.fillRect(x, y - 4, 2, 6);
+  ctx.fillStyle = '#e87aa0';
+  ctx.fillRect(x - 3, y - 7, 8, 4);
+  ctx.fillRect(x - 2, y - 9, 6, 3);
+  ctx.fillStyle = '#ffc7d9';
+  ctx.fillRect(x - 2, y - 8, 4, 2);
+  ctx.fillRect(x + 2, y - 6, 2, 2);
+}
+
+function drawJiangnanPagoda(ctx, cx, baseY, time) {
+  // Stone terrace + deep hill retaining foundation
+  ctx.fillStyle = '#8b939c';
+  ctx.fillRect(cx - 10, baseY - 3, 20, 3);
+  ctx.fillStyle = '#5c6570';
+  ctx.fillRect(cx - 11, baseY, 22, 8);
+  ctx.fillStyle = '#464f59';
+  ctx.fillRect(cx - 10, baseY + 3, 20, 5);
+
+  // Golden spire at top
+  const tiers = 5;
+  let y = baseY - 3;
+  for (let t = 0; t < tiers; t++) {
+    const w = 14 - t * 2;
+    const h = 6;
+    const left = Math.round(cx - w / 2);
+
+    // Warm cream & vermilion pagoda wall
+    ctx.fillStyle = '#f2e6cf';
+    ctx.fillRect(left, y - h, w, h);
+    ctx.fillStyle = '#b8402e';
+    ctx.fillRect(left + 1, y - h + 1, Math.max(1, w - 2), h - 2);
+
+    // Glowing lantern window
+    ctx.fillStyle = '#ffe07d';
+    ctx.fillRect(cx - 1, y - 4, 2, 3);
+
+    // Upturned slate eaves overhanging each story
+    const ew = w + 6;
+    const eLeft = Math.round(cx - ew / 2);
+    ctx.fillStyle = '#1c2538';
+    ctx.fillRect(eLeft, y - h - 2, ew, 2);
+    ctx.fillRect(eLeft - 1, y - h - 3, 2, 1);
+    ctx.fillRect(eLeft + ew - 1, y - h - 3, 2, 1);
+    ctx.fillStyle = '#33425e';
+    ctx.fillRect(eLeft + 2, y - h - 3, ew - 4, 1);
+
+    // Swaying corner lantern spark
+    const flicker = Math.sin(time * 4 + t) > 0 ? '#ffd859' : '#ff8c42';
+    ctx.fillStyle = flicker;
+    ctx.fillRect(eLeft, y - h, 1, 1);
+    ctx.fillRect(eLeft + ew - 1, y - h, 1, 1);
+
+    y -= h + 2;
+  }
+
+  // Tall golden finial spire
+  ctx.fillStyle = '#f4c542';
+  ctx.fillRect(cx - 1, y - 7, 2, 7);
+  ctx.fillStyle = '#fff5bd';
+  ctx.fillRect(cx - 1, y - 9, 2, 2);
+}
+
+function drawJiangnanPavilion(ctx, cx, baseY) {
+  ctx.fillStyle = '#8b939c';
+  ctx.fillRect(cx - 9, baseY - 2, 18, 2);
+  ctx.fillStyle = '#5c6570';
+  ctx.fillRect(cx - 10, baseY, 20, 7);
+  // Crimson pillars
+  ctx.fillStyle = '#a83424';
+  ctx.fillRect(cx - 6, baseY - 9, 2, 7);
+  ctx.fillRect(cx + 4, baseY - 9, 2, 7);
+  // Warm interior lantern glow
+  ctx.fillStyle = '#ffdf78';
+  ctx.fillRect(cx - 1, baseY - 8, 2, 2);
+  // Double upturned curved roof
+  ctx.fillStyle = '#1c2538';
+  ctx.fillRect(cx - 10, baseY - 11, 20, 2);
+  ctx.fillRect(cx - 11, baseY - 12, 2, 1);
+  ctx.fillRect(cx + 9, baseY - 12, 2, 1);
+  ctx.fillRect(cx - 7, baseY - 14, 14, 3);
+  ctx.fillStyle = '#f4c542';
+  ctx.fillRect(cx - 1, baseY - 16, 2, 2);
+}
+
 function drawJiangnan(ctx, vw, vh, pY, time) {
-  const waterY = Math.round(vh * 0.78 + pY * 0.6);
-  // Canal water
-  ctx.fillStyle = '#2c687a';
+  // Layer 1: Far misty Shanshui peaks + feathered morning valley mist
+  drawMountains(ctx, vw, vh, '#648fa0', 0.49, 20, 0.042, 0.8, pY * 0.25, false);
+  for (let x = 0; x < vw; x += 6) {
+    const mistY = Math.round(vh * 0.49 + pY * 0.28 + Math.sin(x * 0.07 + time * 0.4) * 3);
+    ctx.fillStyle = 'rgba(255, 244, 224, 0.16)';
+    ctx.fillRect(x, mistY - 2, 6, 10);
+    ctx.fillStyle = 'rgba(255, 241, 218, 0.24)';
+    ctx.fillRect(x + 1, mistY, 4, 5);
+  }
+
+  // Layer 2: Mid jade-teal ridges + 5-tier Pagoda (left) + Waterside Pavilion (right) grounded flush on hilltops
+  drawMountains(ctx, vw, vh, '#3b6a77', 0.57, 15, 0.052, 2.2, pY * 0.38, false);
+  const pagodaX = Math.round(vw * 0.14);
+  const pagodaY = mountainYAt(pagodaX, vh, 0.57, 15, 0.052, 2.2, pY * 0.38, false) + 2;
+  drawJiangnanPagoda(ctx, pagodaX, pagodaY, time);
+
+  const pavX = Math.round(vw * 0.83);
+  const pavY = mountainYAt(pavX, vh, 0.57, 15, 0.052, 2.2, pY * 0.38, false) + 2;
+  drawJiangnanPavilion(ctx, pavX, pavY);
+
+  // Layer 3: Near pine-crested riverbanks & peach blossoms anchored to ridge heights
+  drawMountains(ctx, vw, vh, '#244b55', 0.65, 11, 0.068, 3.6, pY * 0.48, false);
+  const pinePositions = [0.06, 0.31, 0.64];
+  for (const r of pinePositions) {
+    const tx = Math.round(vw * r);
+    const ty = mountainYAt(tx, vh, 0.65, 11, 0.068, 3.6, pY * 0.48, false) + 2;
+    drawPixelPine(ctx, tx, ty, '#16383b', '#2b6156');
+  }
+  const peachPositions = [0.37, 0.91];
+  for (const r of peachPositions) {
+    const tx = Math.round(vw * r);
+    const ty = mountainYAt(tx, vh, 0.65, 11, 0.068, 3.6, pY * 0.48, false) + 2;
+    drawPeachBlossomTree(ctx, tx, ty);
+  }
+
+  // Layer 4: Canal water & reflections
+  const waterY = Math.round(vh * 0.71 + pY * 0.55);
+  ctx.fillStyle = '#276277';
   ctx.fillRect(0, waterY, vw, vh - waterY);
-  // Shimmering water lines
-  ctx.fillStyle = '#7fc2cf';
-  for (let i = 0; i < 12; i++) {
-    const wx = ((i * 31 + Math.floor(time * 6)) % (vw - 12));
-    const wy = waterY + 4 + (i % 4) * 5;
-    if (wy < vh) ctx.fillRect(wx, wy, 7, 1);
+  ctx.fillStyle = '#1d4d61';
+  ctx.fillRect(0, waterY + Math.max(8, Math.round((vh - waterY) * 0.48)), vw, vh - waterY);
+
+  // Stone canal embankments left & right
+  ctx.fillStyle = '#6f7b85';
+  ctx.fillRect(0, waterY - 2, vw, 3);
+  ctx.fillStyle = '#9aa5ae';
+  ctx.fillRect(0, waterY - 2, vw, 1);
+
+  // Dawn sun golden reflection column on canal water
+  const sunX = Math.round(vw * 0.77);
+  for (let row = 0; row < 8; row++) {
+    const ry = waterY + 3 + row * 4;
+    if (ry >= vh) break;
+    const rw = Math.max(4, 16 - row * 1);
+    const rx = sunX - Math.round(rw / 2) + Math.round(Math.sin(time * 2.6 + row) * 2);
+    ctx.fillStyle = row % 2 === 0 ? 'rgba(255, 224, 152, 0.55)' : 'rgba(255, 240, 198, 0.35)';
+    ctx.fillRect(rx, ry, rw, 1);
   }
 
-  // White-wall Jiangnan houses & dark upturned roofs along left & right
-  const housePositions = [Math.round(vw * 0.1), Math.round(vw * 0.26), Math.round(vw * 0.74)];
-  for (const hx of housePositions) {
-    const hy = waterY - 14;
-    // White walls
-    ctx.fillStyle = '#f2ead8';
-    ctx.fillRect(hx, hy, 22, 14);
-    // Wooden door / window
+  // Animated water ripples
+  ctx.fillStyle = '#8cd3de';
+  for (let i = 0; i < 14; i++) {
+    const wx = ((i * 29 + Math.floor(time * 6.5)) % Math.max(16, vw - 12));
+    const wy = waterY + 5 + (i % 5) * 5;
+    if (wy < vh) ctx.fillRect(wx, wy, 6 + (i % 3) * 2, 1);
+  }
+
+  // Floating lotus lily pads on left and right margins
+  const pads = [
+    [Math.round(vw * 0.08), waterY + 11],
+    [Math.round(vw * 0.13), waterY + 15],
+    [Math.round(vw * 0.89), waterY + 12],
+    [Math.round(vw * 0.82), waterY + 17]
+  ];
+  for (let i = 0; i < pads.length; i++) {
+    const [lx, ly] = pads[i];
+    if (ly + 2 < vh) {
+      ctx.fillStyle = '#36825c';
+      ctx.fillRect(lx - 3, ly, 6, 2);
+      if (i % 2 === 0) {
+        ctx.fillStyle = '#ffa6c1';
+        ctx.fillRect(lx - 1, ly - 1, 2, 1);
+      }
+    }
+  }
+
+  // Horse-head wall Jiangnan houses (马头墙) with glowing windows & lantern reflections
+  const housePositions = [
+    Math.round(vw * 0.04),
+    Math.round(vw * 0.20),
+    Math.round(vw * 0.70),
+    Math.round(vw * 0.85)
+  ];
+  for (let idx = 0; idx < housePositions.length; idx++) {
+    const hx = housePositions[idx];
+    const hw = idx % 2 === 0 ? 24 : 20;
+    const hh = idx % 2 === 0 ? 15 : 13;
+    const hy = waterY - hh - 2;
+
+    // Whitewash walls & subtle side shadow
+    ctx.fillStyle = '#f6eedb';
+    ctx.fillRect(hx, hy, hw, hh);
+    ctx.fillStyle = '#ddd0b4';
+    ctx.fillRect(hx + hw - 4, hy, 4, hh);
+
+    // Stepped Horse-Head Gable Walls (马头墙) on edges
+    ctx.fillStyle = '#f6eedb';
+    ctx.fillRect(hx - 2, hy - 3, 3, hh + 3);
+    ctx.fillRect(hx + hw - 1, hy - 3, 3, hh + 3);
+    ctx.fillStyle = '#1c2538';
+    ctx.fillRect(hx - 3, hy - 4, 4, 2);
+    ctx.fillRect(hx + hw - 1, hy - 4, 4, 2);
+
+    // Dark curved tile roof
+    ctx.fillStyle = '#1c2538';
+    ctx.fillRect(hx - 2, hy - 3, hw + 4, 3);
+    ctx.fillRect(hx + 2, hy - 6, hw - 4, 3);
+    ctx.fillStyle = '#33425e';
+    ctx.fillRect(hx + 4, hy - 6, hw - 8, 1);
+
+    // Wooden door & warm glowing lantern windows
     ctx.fillStyle = '#5e3422';
-    ctx.fillRect(hx + 8, hy + 6, 5, 8);
-    // Curved dark tile roof
-    ctx.fillStyle = '#1f283b';
-    ctx.fillRect(hx - 3, hy - 3, 28, 3);
-    ctx.fillRect(hx - 4, hy - 4, 3, 2);
-    ctx.fillRect(hx + 23, hy - 4, 3, 2);
-    ctx.fillRect(hx + 1, hy - 6, 20, 3);
-    // Swaying red lantern
+    ctx.fillRect(hx + Math.round(hw * 0.42), hy + hh - 8, 5, 8);
+    ctx.fillStyle = '#ffd46e';
+    ctx.fillRect(hx + 3, hy + 4, 4, 4);
+    ctx.fillRect(hx + hw - 8, hy + 4, 3, 3);
+
+    // Swaying vermilion lantern + glowing water reflection dot below
     const sway = Math.round(Math.sin(time * 3 + hx) * 1);
-    ctx.fillStyle = '#c83e2b';
-    ctx.fillRect(hx + 2 + sway, hy + 1, 3, 4);
-    ctx.fillStyle = '#ffd15c';
-    ctx.fillRect(hx + 3 + sway, hy + 2, 1, 2);
+    const lx = hx + 1 + sway;
+    ctx.fillStyle = '#d43d28';
+    ctx.fillRect(lx, hy + 1, 3, 4);
+    ctx.fillStyle = '#ffe073';
+    ctx.fillRect(lx + 1, hy + 2, 1, 2);
+    if (waterY + 6 < vh) {
+      ctx.fillStyle = 'rgba(255, 160, 72, 0.55)';
+      ctx.fillRect(lx, waterY + 3, 3, 1);
+      ctx.fillStyle = 'rgba(212, 61, 40, 0.45)';
+      ctx.fillRect(lx + 1, waterY + 6, 2, 1);
+    }
   }
 
-  // Stone arch bridge in center
-  const bx = Math.round(vw * 0.45);
-  const by = waterY - 6;
-  ctx.fillStyle = '#9aa1a8';
-  ctx.fillRect(bx, by, 30, 6);
-  ctx.fillRect(bx + 4, by - 3, 22, 3);
-  ctx.fillStyle = '#2c687a';
-  ctx.fillRect(bx + 8, by + 1, 14, 5);
+  // Graceful Stone Moon Bridge in center + reflection
+  const bx = Math.round(vw * 0.42);
+  const bw = 36;
+  const by = waterY - 7;
+  ctx.fillStyle = '#878f98';
+  ctx.fillRect(bx, by, bw, 7);
+  ctx.fillRect(bx + 5, by - 3, bw - 10, 3);
+  ctx.fillStyle = '#c5ccd3';
+  ctx.fillRect(bx + 2, by - 1, bw - 4, 1);
+  ctx.fillRect(bx + 6, by - 4, bw - 12, 1);
+  // Stone railing balusters
+  for (let p = 2; p <= bw - 3; p += 5) {
+    ctx.fillRect(bx + p, by - 5, 1, 2);
+  }
+  // Open water arch + reflection arc
+  ctx.fillStyle = '#205568';
+  ctx.fillRect(bx + 10, by + 1, bw - 20, 6);
+  ctx.fillRect(bx + 12, by - 1, bw - 24, 2);
+  if (waterY + 6 < vh) {
+    ctx.fillStyle = 'rgba(197, 204, 211, 0.28)';
+    ctx.fillRect(bx + 7, waterY + 2, bw - 14, 1);
+    ctx.fillRect(bx + 11, waterY + 4, bw - 22, 1);
+  }
+
+  // Gliding traditional black-awning boat (乌篷船)
+  const boatX = Math.round(((time * 6.5) % (vw + 34)) - 17);
+  const boatY = waterY + 7 + Math.round(Math.sin(time * 2.4) * 1);
+  if (boatY + 4 < vh) {
+    ctx.fillStyle = '#4f2c1c';
+    ctx.fillRect(boatX, boatY, 16, 2);
+    ctx.fillRect(boatX - 2, boatY - 1, 3, 1);
+    ctx.fillRect(boatX + 15, boatY - 1, 3, 1);
+    // Curved dark woven awning canopy
+    ctx.fillStyle = '#1b2232';
+    ctx.fillRect(boatX + 4, boatY - 4, 8, 4);
+    ctx.fillStyle = '#313d54';
+    ctx.fillRect(boatX + 5, boatY - 5, 6, 1);
+    // Glowing bow lantern & water wake
+    ctx.fillStyle = '#ffd25c';
+    ctx.fillRect(boatX + 15, boatY - 3, 1, 2);
+    ctx.fillStyle = 'rgba(182, 232, 240, 0.65)';
+    ctx.fillRect(boatX - 7, boatY + 1, 5, 1);
+  }
+
+  // Framing weeping willows along far left and right edges
+  const willowSides = [
+    { x: 0, dir: 1 },
+    { x: vw - 1, dir: -1 }
+  ];
+  for (const w of willowSides) {
+    const trunkTop = Math.round(vh * 0.56 + pY * 0.4);
+    ctx.fillStyle = '#3d281c';
+    ctx.fillRect(w.dir > 0 ? 0 : vw - 4, trunkTop + 4, 4, 28);
+    ctx.fillStyle = '#3e7d5a';
+    ctx.fillRect(w.dir > 0 ? 0 : vw - 14, trunkTop, 14, 8);
+    ctx.fillStyle = '#64ad76';
+    for (let s = 0; s < 5; s++) {
+      const fx = w.dir > 0 ? 2 + s * 3 : vw - 3 - s * 3;
+      const sway = Math.round(Math.sin(time * 2.1 + s) * 1);
+      const len = 10 + (s % 3) * 4;
+      ctx.fillRect(fx + sway, trunkTop + 7, 1, len);
+    }
+  }
 }
 
 function drawBambooTerraces(ctx, vw, vh, pY, time) {

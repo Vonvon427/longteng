@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import { PROMPTS } from '../js/prompts.js';
 import { matchAnswer, getSuggestions, getDailyPrompts, getFreePrompts, pickRareExamples } from '../js/matcher.js';
 import { DRAGON_TIERS, getDragonTierByPoints } from '../js/dragons.js';
-import { BIOMES, getBiomeForAltitude, drawBiomeSceneryForBiome } from '../js/biomes.js';
+import { BIOMES, getBiomeForAltitude, getSkyPalette, drawBiomeSceneryForBiome } from '../js/biomes.js';
 
 console.log(`Loaded ${PROMPTS.length} prompts.`);
-assert.ok(PROMPTS.length >= 96, `Expected at least 96 prompts, got ${PROMPTS.length}`);
+assert.ok(PROMPTS.length >= 114, `Expected at least 114 prompts, got ${PROMPTS.length}`);
 
 const vocabCount = PROMPTS.filter((p) => p.category === 'vocab').length;
 const cultureCount = PROMPTS.filter((p) => p.category === 'culture').length;
 console.log(`Categories -> vocab: ${vocabCount}, culture: ${cultureCount}`);
-assert.ok(vocabCount >= 45, `Expected >= 45 vocab prompts, got ${vocabCount}`);
-assert.ok(cultureCount >= 50, `Expected >= 50 culture prompts, got ${cultureCount}`);
+assert.ok(vocabCount >= 55, `Expected >= 55 vocab prompts, got ${vocabCount}`);
+assert.ok(cultureCount >= 59, `Expected >= 59 culture prompts, got ${cultureCount}`);
 
 const seenIds = new Set();
 let totalAnswers = 0;
@@ -47,7 +47,7 @@ for (const prompt of PROMPTS) {
 }
 
 console.log(`Total graded answers across all prompts: ${totalAnswers}`);
-assert.ok(totalAnswers >= 3200, `Expected >= 3200 total answers, got ${totalAnswers}`);
+assert.ok(totalAnswers >= 4000, `Expected >= 4000 total answers, got ${totalAnswers}`);
 
 // Test BiangBiang noodles aliases, Hanzi, and French wrappers
 const dishesPrompt = PROMPTS.find((p) => p.id === 'cul-dishes-noodles');
@@ -220,4 +220,23 @@ for (const input of ['bouddhisme', 'taoïsme']) {
   assert.equal(m.matched, true, `Expected "${input}" to match in cul-religion-beliefs`);
 }
 
-console.log('ALL V4 VERIFICATION CHECKS PASSED!');
+// Test V5 deeper China & thematic vocab prompts + 3-stop sky palette
+assert.ok(getSkyPalette(0).mid, 'Starting Jiangnan sky must provide middle stop');
+
+const legendsPrompt = PROMPTS.find((p) => p.id === 'cul-chinese-legends-tales');
+assert.equal(matchAnswer(legendsPrompt, 'Mulan', { allowFrench: true }).matched, true);
+assert.equal(matchAnswer(legendsPrompt, 'baishezhuan', { allowFrench: true }).matched, true);
+
+const teaCeremonyPrompt = PROMPTS.find((p) => p.id === 'cul-tea-ceremony-ware');
+assert.equal(matchAnswer(teaCeremonyPrompt, 'gaiwan', { allowFrench: true }).matched, true);
+assert.equal(matchAnswer(teaCeremonyPrompt, '茶宠', { allowFrench: false }).matched, true);
+
+const handRadPrompt = PROMPTS.find((p) => p.id === 'voc-hand-radical');
+assert.equal(matchAnswer(handRadPrompt, 'dǎ', { allowFrench: false }).matched, true);
+assert.equal(matchAnswer(handRadPrompt, '拥抱', { allowFrench: false }).matched, true);
+
+const tastePrompt = PROMPTS.find((p) => p.id === 'voc-sweet-tastes-cooking');
+assert.equal(matchAnswer(tastePrompt, 'tián', { allowFrench: false }).matched, true);
+assert.equal(matchAnswer(tastePrompt, '五味俱全', { allowFrench: false }).answer.points, 100);
+
+console.log('ALL V5 VERIFICATION CHECKS PASSED!');
