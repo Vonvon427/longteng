@@ -137,13 +137,17 @@ export function getSkyPalette(altitude) {
 }
 
 /**
- * Draw layered pixel-art scenery for a biome onto virtual pixel grid (vw x vh).
+ * Draw layered pixel-art scenery for an explicit biome onto virtual pixel grid (vw x vh).
  */
-export function drawBiomeScenery(ctx, vw, vh, altitude, time) {
-  const biome = getBiomeForAltitude(altitude);
+export function drawBiomeSceneryForBiome(ctx, vw, vh, biome, altitude, time, extraOffsetY = 0) {
   const zoneSpan = Math.max(800, biome.maxAlt - biome.minAlt);
   const localProgress = Math.max(0, Math.min(1.2, (altitude - biome.minAlt) / zoneSpan));
   const parallaxY = Math.round(localProgress * 22);
+
+  ctx.save();
+  if (extraOffsetY) {
+    ctx.translate(0, Math.round(extraOffsetY));
+  }
 
   // Sun or Moon celestial body
   drawCelestialBody(ctx, vw, vh, biome, altitude, time);
@@ -173,6 +177,16 @@ export function drawBiomeScenery(ctx, vw, vh, altitude, time) {
       drawTiangong(ctx, vw, vh, altitude, parallaxY, time);
       break;
   }
+
+  ctx.restore();
+}
+
+/**
+ * Draw layered pixel-art scenery for a biome onto virtual pixel grid (vw x vh).
+ */
+export function drawBiomeScenery(ctx, vw, vh, altitude, time) {
+  const biome = getBiomeForAltitude(altitude);
+  drawBiomeSceneryForBiome(ctx, vw, vh, biome, altitude, time, 0);
 }
 
 function drawCelestialBody(ctx, vw, vh, biome, altitude, time) {

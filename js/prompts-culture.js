@@ -47,11 +47,11 @@ export const CULTURE_PROMPTS = [
       a('回锅肉', 'huíguōròu', 'porc cuit deux fois au wok', 85, { trad: '回鍋肉', aliases: ['huiguorou'] }),
       a('北京炸酱面', 'Běijīng zhájiàngmiàn', 'nouilles pékinoises zha jiang', 85, { trad: '北京炸醬麵' }),
       a('佛跳墙', 'Fótiàoqiáng', '« Bouddha saute par-dessus le mur » (mijoté impérial du Fujian)', 100, { trad: '佛跳牆', aliases: ['fotiaoqiang'], frAliases: ['bouddha saute par dessus le mur'] }),
-      a('肠粉', 'chángfěn', 'rouleaux de pâte de riz vapeur cantonais', 100, { trad: '腸粉', aliases: ['changfen'] }),
-      a('过桥米线', 'guòqiáo mǐxiàn', 'vermicelles de riz « traversant le pont » du Yunnan', 100, { trad: '過橋米線', aliases: ['guoqiao mixian'], frAliases: ['nouilles traversant le pont'] }),
-      a('臭豆腐', 'chòudòufu', 'tofu fermenté (spécialité de Changsha)', 100, { aliases: ['chou doufu'], frAliases: ['tofu puant'] }),
-      a('螺蛳粉', 'luósīfěn', 'nouilles aux pousses de bambou fermentées du Guangxi', 100, { trad: '螺螄粉', aliases: ['luosifen'] }),
-      a('东坡肉', 'Dōngpōròu', 'porc Dongpo (Hangzhou)', 100, { trad: '東坡肉', aliases: ['dongporou'] }),
+      a('肠粉', 'chángfěn', 'rouleaux de pâte de riz vapeur cantonais', 85, { trad: '腸粉', aliases: ['changfen'] }),
+      a('过桥米线', 'guòqiáo mǐxiàn', 'vermicelles de riz « traversant le pont » du Yunnan', 85, { trad: '過橋米線', aliases: ['guoqiao mixian'], frAliases: ['nouilles traversant le pont'] }),
+      a('臭豆腐', 'chòudòufu', 'tofu fermenté (spécialité de Changsha)', 85, { aliases: ['chou doufu'], frAliases: ['tofu puant'] }),
+      a('螺蛳粉', 'luósīfěn', 'nouilles aux pousses de bambou fermentées du Guangxi', 85, { trad: '螺螄粉', aliases: ['luosifen'] }),
+      a('东坡肉', 'Dōngpōròu', 'porc Dongpo (Hangzhou)', 85, { trad: '東坡肉', aliases: ['dongporou'] }),
       a('叫花鸡', 'jiàohuājī', 'poulet du mendiant cuit en croûte d’argile', 100, { trad: '叫花雞', aliases: ['jiaohuaji'], frAliases: ['poulet du mendiant'] })
     ]
   },
@@ -88,13 +88,13 @@ export const CULTURE_PROMPTS = [
       a('大理', 'Dàlǐ', 'Dali (cité historique du Yunnan)', 85),
       a('珠海', 'Zhūhǎi', 'Zhuhai', 85),
       a('洛阳', 'Luòyáng', 'Luoyang (ancienne capitale impériale)', 85, { trad: '洛陽' }),
-      a('敦煌', 'Dūnhuáng', 'Dunhuang (grottes de Mogao sur la Route de la Soie)', 100),
-      a('景德镇', 'Jǐngdézhèn', 'Jingdezhen (capitale mondiale de la porcelaine)', 100, { trad: '景德鎮' }),
-      a('丽江', 'Lìjiāng', 'Lijiang (vieille ville Naxi)', 100, { trad: '麗江' }),
+      a('敦煌', 'Dūnhuáng', 'Dunhuang (grottes de Mogao sur la Route de la Soie)', 85),
+      a('景德镇', 'Jǐngdézhèn', 'Jingdezhen (capitale mondiale de la porcelaine)', 85, { trad: '景德鎮' }),
+      a('丽江', 'Lìjiāng', 'Lijiang (vieille ville Naxi)', 85, { trad: '麗江' }),
       a('喀什', 'Kāshí', 'Kachgar (oasis millénaire du Xinjiang)', 100, { aliases: ['kashgar'] }),
-      a('平遥', 'Píngyáo', 'Pingyao (cité médiévale fortifiée)', 100, { trad: '平遙' }),
-      a('乌镇', 'Wūzhèn', 'Wuzhen (village d’eau historique du Jiangnan)', 100, { trad: '烏鎮' }),
-      a('凤凰古城', 'Fènghuáng', 'Fenghuang (cité ancienne sur pilotis)', 100, { trad: '鳳凰古城', aliases: ['fenghuang'] })
+      a('平遥', 'Píngyáo', 'Pingyao (cité médiévale fortifiée)', 85, { trad: '平遙' }),
+      a('乌镇', 'Wūzhèn', 'Wuzhen (village d’eau historique du Jiangnan)', 85, { trad: '烏鎮' }),
+      a('凤凰古城', 'Fènghuáng', 'Fenghuang (cité ancienne sur pilotis)', 85, { trad: '鳳凰古城', aliases: ['fenghuang'] })
     ]
   },
   {
@@ -126,12 +126,12 @@ export const CULTURE_PROMPTS = [
       a('江西', 'Jiāngxī', 'Jiangxi', 85),
       a('辽宁', 'Liáoníng', 'Liaoning', 85, { trad: '遼寧' }),
       a('黑龙江', 'Hēilóngjiāng', 'Heilongjiang (« Fleuve du Dragon Noir »)', 85, { trad: '黑龍江' }),
-      a('甘肃', 'Gānsù', 'Gansu (corridor de la Route de la Soie)', 100, { trad: '甘肅' }),
-      a('贵州', 'Guìzhōu', 'Guizhou', 100, { trad: '貴州' }),
+      a('甘肃', 'Gānsù', 'Gansu (corridor de la Route de la Soie)', 85, { trad: '甘肅' }),
+      a('贵州', 'Guìzhōu', 'Guizhou', 85, { trad: '貴州' }),
       a('青海', 'Qīnghǎi', 'Qinghai (plateau tibétain)', 100),
       a('宁夏', 'Níngxià', 'Ningxia', 100, { trad: '寧夏' }),
-      a('安徽', 'Ānhuī', 'Anhui (monts Huangshan)', 100),
-      a('吉林', 'Jílín', 'Jilin', 100)
+      a('安徽', 'Ānhuī', 'Anhui (monts Huangshan)', 85),
+      a('吉林', 'Jílín', 'Jilin', 85)
     ]
   },
   {
@@ -157,10 +157,10 @@ export const CULTURE_PROMPTS = [
       a('西汉', 'Xīhàn', 'Han occidentaux', 85, { trad: '西漢' }),
       a('东汉', 'Dōnghàn', 'Han orientaux', 85, { trad: '東漢' }),
       a('南宋', 'Nánsòng', 'Song du Sud', 85),
-      a('南北朝', 'Nánběicháo', 'Dynasties du Nord et du Sud', 100),
-      a('辽朝', 'Liáocháo', 'dynastie Liao (Khitan)', 100, { trad: '遼朝', aliases: ['liao'], frAliases: ['liao'] }),
+      a('南北朝', 'Nánběicháo', 'Dynasties du Nord et du Sud', 85),
+      a('辽朝', 'Liáocháo', 'dynastie Liao (Khitan)', 85, { trad: '遼朝', aliases: ['liao'], frAliases: ['liao'] }),
       a('西夏', 'Xīxià', 'dynastie des Xia occidentaux', 100, { frAliases: ['xia occidentaux'] }),
-      a('五代十国', 'Wǔdài Shíguó', 'Cinq Dynasties et Dix Royaumes', 100, { trad: '五代十國', aliases: ['wudai shiguo'], frAliases: ['cinq dynasties'] }),
+      a('五代十国', 'Wǔdài Shíguó', 'Cinq Dynasties et Dix Royaumes', 85, { trad: '五代十國', aliases: ['wudai shiguo'], frAliases: ['cinq dynasties'] }),
       a('新朝', 'Xīncháo', 'dynastie Xin (Wang Mang)', 100)
     ]
   },
@@ -182,9 +182,9 @@ export const CULTURE_PROMPTS = [
       a('冬至', 'Dōngzhì', 'Solstice d’hiver (tangyuan / raviolis)', 85, { frAliases: ['solstice dhiver'] }),
       a('小年', 'Xiǎonián', 'Petit Nouvel An (offrandes au dieu du foyer)', 85),
       a('双十一', 'Shuāngshíyī', 'Fête des célibataires (Double 11)', 85, { trad: '雙十一', frAliases: ['fete des celibataires', 'double 11'] }),
-      a('腊八节', 'Làbājié', 'Fête de Laba (bouillie aux 8 trésors)', 100, { trad: '臘八節', aliases: ['laba'], frAliases: ['laba'] }),
-      a('中元节', 'Zhōngyuánjié', 'Fête des Fantômes affamés (lanternes flottantes)', 100, { trad: '中元節', aliases: ['zhongyuan', 'guijie'], frAliases: ['fete des fantomes', 'fantomes'] }),
-      a('泼水节', 'Pōshuǐjié', 'Fête de l’eau du peuple Dai (Yunnan)', 100, { trad: '潑水節', aliases: ['poshui'], frAliases: ['fete de leau'] }),
+      a('腊八节', 'Làbājié', 'Fête de Laba (bouillie aux 8 trésors)', 85, { trad: '臘八節', aliases: ['laba'], frAliases: ['laba'] }),
+      a('中元节', 'Zhōngyuánjié', 'Fête des Fantômes affamés (lanternes flottantes)', 85, { trad: '中元節', aliases: ['zhongyuan', 'guijie'], frAliases: ['fete des fantomes', 'fantomes'] }),
+      a('泼水节', 'Pōshuǐjié', 'Fête de l’eau du peuple Dai (Yunnan)', 85, { trad: '潑水節', aliases: ['poshui'], frAliases: ['fete de leau'] }),
       a('龙抬头', 'Lóng Táitóu', '« Le Dragon lève la tête » (2e jour du 2e mois)', 100, { trad: '龍抬頭', aliases: ['longtaitou'] }),
       a('花朝节', 'Huāzhāojié', 'Fête de l’anniversaire des fleurs', 100, { trad: '花朝節' })
     ]
@@ -212,12 +212,12 @@ export const CULTURE_PROMPTS = [
       a('大雁塔', 'Dàyàntǎ', 'Grande Pagode de l’Oie Sauvage (Xi’an)', 85, { frAliases: ['pagode de loie sauvage'] }),
       a('黄鹤楼', 'Huánghèlóu', 'Tour de la Grue Jaune (Wuhan)', 85, { trad: '黃鶴樓', frAliases: ['tour de la grue jaune'] }),
       a('三峡大坝', 'Sānxiá Dàbà', 'Barrage des Trois Gorges', 85, { trad: '三峽大壩', frAliases: ['trois gorges'] }),
-      a('莫高窟', 'Mògāokū', 'Grottes de Mogao (Dunhuang)', 100, { frAliases: ['grottes de mogao'] }),
+      a('莫高窟', 'Mògāokū', 'Grottes de Mogao (Dunhuang)', 85, { frAliases: ['grottes de mogao'] }),
       a('悬空寺', 'Xuánkōngsì', 'Monastère suspendu du Mont Heng (Shanxi)', 100, { trad: '懸空寺', frAliases: ['temple suspendu'], note: 'Accroché à une falaise abrupte depuis plus de 1 500 ans.' }),
-      a('福建土楼', 'Fújiàn Tǔlóu', 'Tulou du Fujian (maisons circulaires en terre)', 100, { trad: '福建土樓', aliases: ['tulou'] }),
+      a('福建土楼', 'Fújiàn Tǔlóu', 'Tulou du Fujian (maisons circulaires en terre)', 85, { trad: '福建土樓', aliases: ['tulou'] }),
       a('都江堰', 'Dūjiāngyàn', 'Système d’irrigation antique de Dujiangyan', 100),
-      a('龙门石窟', 'Lóngmén Shíkū', 'Grottes de Longmen (Luoyang)', 100, { trad: '龍門石窟', frAliases: ['grottes de longmen'] }),
-      a('港珠澳大桥', 'Gǎng-Zhū-Ào Dàqiáo', 'Pont Hong Kong–Zhuhai–Macao', 100, { trad: '港珠澳大橋' })
+      a('龙门石窟', 'Lóngmén Shíkū', 'Grottes de Longmen (Luoyang)', 85, { trad: '龍門石窟', frAliases: ['grottes de longmen'] }),
+      a('港珠澳大桥', 'Gǎng-Zhū-Ào Dàqiáo', 'Pont Hong Kong–Zhuhai–Macao', 85, { trad: '港珠澳大橋' })
     ]
   },
   {
@@ -241,9 +241,9 @@ export const CULTURE_PROMPTS = [
       a('猫', 'māo', 'Chat (absent du zodiaque selon la légende !)', 85, { frAliases: ['chat'], note: 'Piégé par le Rat qui ne le réveilla pas pour la course céleste de l’Empereur de Jade !' }),
       a('卯兔', 'mǎotù', 'Lapin de la branche terrestre Mǎo', 100),
       a('辰龙', 'chénlóng', 'Dragon de la branche terrestre Chén', 100, { trad: '辰龍' }),
-      a('子鼠', 'zǐshǔ', 'Rat de la branche terrestre Zǐ', 100),
+      a('子鼠', 'zǐshǔ', 'Rat de la branche terrestre Zǐ', 85),
       a('丑牛', 'chǒuniú', 'Buffle de la branche terrestre Chǒu', 100),
-      a('寅虎', 'yínhǔ', 'Tigre de la branche terrestre Yín', 100)
+      a('寅虎', 'yínhǔ', 'Tigre de la branche terrestre Yín', 85)
     ]
   },
   {
@@ -270,10 +270,10 @@ export const CULTURE_PROMPTS = [
       a('围棋', 'wéiqí', 'jeu de go (né en Chine)', 85, { trad: '圍棋', frAliases: ['go', 'jeu de go'] }),
       a('笛子', 'dízi', 'flûte traversière en bambou (dizi)', 85, { frAliases: ['flute en bambou'] }),
       a('刺绣', 'cìxiù', 'broderie de soie (Su Xiu)', 85, { trad: '刺繡', frAliases: ['broderie'] }),
-      a('古琴', 'gǔqín', 'guqin (cithare des lettrés à 7 cordes)', 100, { note: 'Instrument favori des sages lettrés de la Chine ancienne.' }),
-      a('皮影戏', 'píyǐngxì', 'théâtre d’ombres chinoises', 100, { trad: '皮影戲', frAliases: ['ombres chinoises'] }),
-      a('川剧变脸', 'Chuānjù biànliǎn', 'changement de masque instantané du Sichuan', 100, { trad: '川劇變臉', aliases: ['bianlian'], frAliases: ['changement de masque'] }),
-      a('唢呐', 'suǒnà', 'suona (hautbois traditionnel éclatant)', 100, { trad: '嗩吶' }),
+      a('古琴', 'gǔqín', 'guqin (cithare des lettrés à 7 cordes)', 85, { note: 'Instrument favori des sages lettrés de la Chine ancienne.' }),
+      a('皮影戏', 'píyǐngxì', 'théâtre d’ombres chinoises', 85, { trad: '皮影戲', frAliases: ['ombres chinoises'] }),
+      a('川剧变脸', 'Chuānjù biànliǎn', 'changement de masque instantané du Sichuan', 85, { trad: '川劇變臉', aliases: ['bianlian'], frAliases: ['changement de masque'] }),
+      a('唢呐', 'suǒnà', 'suona (hautbois traditionnel éclatant)', 85, { trad: '嗩吶' }),
       a('篆刻', 'zhuànkè', 'gravure de sceaux en pierre', 100),
       a('景泰蓝', 'Jǐngtàilán', 'émaux cloisonnés de Pékin', 100, { trad: '景泰藍', frAliases: ['cloisonne'] })
     ]
@@ -299,11 +299,11 @@ export const CULTURE_PROMPTS = [
       a('黄茶', 'huángchá', 'thé jaune (rarissime thé impérial)', 85, { trad: '黃茶' }),
       a('花茶', 'huāchá', 'thé aux fleurs', 85),
       a('玫瑰花茶', 'méiguīhuāchá', 'thé aux boutons de rose', 85),
-      a('大红袍', 'Dàhóngpáo', 'Da Hong Pao (« Grande Robe Rouge », monts Wuyi)', 100, { trad: '大紅袍', frAliases: ['grande robe rouge'] }),
-      a('白毫银针', 'Báiháo Yínzhēn', 'Aiguilles d’Argent (grand thé blanc du Fujian)', 100, { trad: '白毫銀針', aliases: ['yinzhen'], frAliases: ['aiguilles dargent'] }),
-      a('正山小种', 'Zhèngshān Xiǎozhǒng', 'Lapsang Souchong (thé noir fumé au pin)', 100, { trad: '正山小種', aliases: ['lapsang souchong'], frAliases: ['lapsang souchong', 'the fume'] }),
-      a('毛峰', 'Máofēng', 'Huangshan Maofeng (thé vert des Monts Jaunes)', 100),
-      a('白牡丹', 'Báimǔdan', 'Pivoine Blanche (thé blanc)', 100, { frAliases: ['pivoine blanche'] }),
+      a('大红袍', 'Dàhóngpáo', 'Da Hong Pao (« Grande Robe Rouge », monts Wuyi)', 85, { trad: '大紅袍', frAliases: ['grande robe rouge'] }),
+      a('白毫银针', 'Báiháo Yínzhēn', 'Aiguilles d’Argent (grand thé blanc du Fujian)', 85, { trad: '白毫銀針', aliases: ['yinzhen'], frAliases: ['aiguilles dargent'] }),
+      a('正山小种', 'Zhèngshān Xiǎozhǒng', 'Lapsang Souchong (thé noir fumé au pin)', 85, { trad: '正山小種', aliases: ['lapsang souchong'], frAliases: ['lapsang souchong', 'the fume'] }),
+      a('毛峰', 'Máofēng', 'Huangshan Maofeng (thé vert des Monts Jaunes)', 85),
+      a('白牡丹', 'Báimǔdan', 'Pivoine Blanche (thé blanc)', 85, { frAliases: ['pivoine blanche'] }),
       a('安吉白茶', 'Ānjí Báichá', 'Thé blanc d’Anji', 100)
     ]
   },
@@ -328,11 +328,11 @@ export const CULTURE_PROMPTS = [
       a('太湖', 'Tàihú', 'Lac Tai (Jiangsu)', 85),
       a('黑龙江', 'Hēilóngjiāng', 'Fleuve Amour (Heilongjiang)', 85, { trad: '黑龍江', frAliases: ['fleuve amour'] }),
       a('嵩山', 'Sōngshān', 'Mont Song (mont de Shaolin)', 85),
-      a('洱海', 'Ěrhǎi', 'Lac Erhai (Dali, Yunnan)', 100, { aliases: ['erhai'] }),
-      a('青海湖', 'Qīnghǎihú', 'Lac Qinghai (plus grand lac salé de Chine)', 100),
-      a('峨眉山', 'Éméishān', 'Mont Emei', 100),
-      a('天山', 'Tiānshān', 'Monts Tian Shan', 100),
-      a('九寨沟', 'Jiǔzhàigōu', 'Vallée de Jiuzhaigou (lacs turquoise)', 100, { trad: '九寨溝' }),
+      a('洱海', 'Ěrhǎi', 'Lac Erhai (Dali, Yunnan)', 85, { aliases: ['erhai'] }),
+      a('青海湖', 'Qīnghǎihú', 'Lac Qinghai (plus grand lac salé de Chine)', 85),
+      a('峨眉山', 'Éméishān', 'Mont Emei', 85),
+      a('天山', 'Tiānshān', 'Monts Tian Shan', 85),
+      a('九寨沟', 'Jiǔzhàigōu', 'Vallée de Jiuzhaigou (lacs turquoise)', 85, { trad: '九寨溝' }),
       a('昆仑山', 'Kūnlúnshān', 'Monts Kunlun', 100, { trad: '崑崙山' }),
       a('雅鲁藏布江', 'Yǎlǔzàngbùjiāng', 'Fleuve Yarlung Tsangpo (Brahmapoutre tibétain)', 100)
     ]
@@ -361,11 +361,11 @@ export const CULTURE_PROMPTS = [
       a('女娲', 'Nǚwā', 'Nüwa (déesse créatrice qui répara le ciel)', 85, { trad: '女媧', aliases: ['nvwa', 'nuwa'] }),
       a('武则天', 'Wǔ Zétiān', 'Wu Zetian (unique impératrice régnante de Chine)', 85, { trad: '武則天' }),
       a('关羽', 'Guān Yǔ', 'Guan Yu (héros loyal des Trois Royaumes)', 85, { trad: '關羽' }),
-      a('盘古', 'Pángǔ', 'Pangu (géant créateur qui sépara le ciel et la terre)', 100, { trad: '盤古' }),
-      a('嫦娥', 'Cháng’é', 'Chang’e (déesse de la Lune)', 100, { aliases: ['change'] }),
+      a('盘古', 'Pángǔ', 'Pangu (géant créateur qui sépara le ciel et la terre)', 85, { trad: '盤古' }),
+      a('嫦娥', 'Cháng’é', 'Chang’e (déesse de la Lune)', 85, { aliases: ['change'] }),
       a('大禹', 'Dà Yǔ', 'Yu le Grand (dompteur des inondations)', 100, { aliases: ['dayu'] }),
-      a('杜甫', 'Dù Fǔ', 'Du Fu (poète-sage des Tang)', 100),
-      a('郑和', 'Zhèng Hé', 'Zheng He (grand amiral explorateur des Ming)', 100, { trad: '鄭和' }),
+      a('杜甫', 'Dù Fǔ', 'Du Fu (poète-sage des Tang)', 85),
+      a('郑和', 'Zhèng Hé', 'Zheng He (grand amiral explorateur des Ming)', 85, { trad: '鄭和' }),
       a('屈原', 'Qū Yuán', 'Qu Yuan (poète à l’origine des Bateaux-Dragons)', 100)
     ]
   },
@@ -397,10 +397,10 @@ export const CULTURE_PROMPTS = [
       a('滴滴', 'Dīdī', 'Didi (VTC chinois)', 85, { aliases: ['didi'] }),
       a('海尔', 'Hǎi’ěr', 'Haier', 85, { trad: '海爾', aliases: ['haier'] }),
       a('泡泡玛特', 'Pàopào Mǎtè', 'Pop Mart (figurines Labubu)', 100, { trad: '泡泡瑪特', aliases: ['popmart'], frAliases: ['labubu', 'pop mart'] }),
-      a('瑞幸咖啡', 'Ruìxìng Kāfēi', 'Luckin Coffee', 100, { aliases: ['luckin', 'ruixing'] }),
-      a('蜜雪冰城', 'Mìxuě Bīngchéng', 'Mixue (chaîne culte de glaces et thés glacés)', 100, { aliases: ['mixue'] }),
-      a('老干妈', 'Lǎogānmā', 'Lao Gan Ma (célèbre sauce pimentée croustillante)', 100, { trad: '老乾媽', aliases: ['laoganma'] }),
-      a('大白兔', 'Dàbáitù', 'Bonbons au lait Grand Lapin Blanc (White Rabbit)', 100, { frAliases: ['white rabbit'] })
+      a('瑞幸咖啡', 'Ruìxìng Kāfēi', 'Luckin Coffee', 85, { aliases: ['luckin', 'ruixing'] }),
+      a('蜜雪冰城', 'Mìxuě Bīngchéng', 'Mixue (chaîne culte de glaces et thés glacés)', 85, { aliases: ['mixue'] }),
+      a('老干妈', 'Lǎogānmā', 'Lao Gan Ma (célèbre sauce pimentée croustillante)', 85, { trad: '老乾媽', aliases: ['laoganma'] }),
+      a('大白兔', 'Dàbáitù', 'Bonbons au lait Grand Lapin Blanc (White Rabbit)', 85, { frAliases: ['white rabbit'] })
     ]
   },
   {
@@ -428,11 +428,11 @@ export const CULTURE_PROMPTS = [
       a('蚝油', 'háoyóu', 'sauce huître', 85, { trad: '蠔油', frAliases: ['sauce huitre'] }),
       a('桂皮', 'guìpí', 'cannelle chinoise (cassia)', 85, { frAliases: ['cannelle'] }),
       a('海鲜酱', 'hǎixiānjiàng', 'sauce hoisin', 85, { trad: '海鮮醬', frAliases: ['sauce hoisin', 'hoisin'] }),
-      a('豆瓣酱', 'dòubànjiàng', 'pâte de fèves fermentées pimentée (Pixian)', 100, { trad: '豆瓣醬', frAliases: ['pate de piment'] }),
-      a('五香粉', 'wǔxiāngfěn', 'poudre des cinq épices', 100, { frAliases: ['cinq epices', '5 epices'] }),
+      a('豆瓣酱', 'dòubànjiàng', 'pâte de fèves fermentées pimentée (Pixian)', 85, { trad: '豆瓣醬', frAliases: ['pate de piment'] }),
+      a('五香粉', 'wǔxiāngfěn', 'poudre des cinq épices', 85, { frAliases: ['cinq epices', '5 epices'] }),
       a('陈皮', 'chénpí', 'écorce de mandarine séchée vieillie', 100, { trad: '陳皮', frAliases: ['ecorce de mandarine'] }),
       a('腐乳', 'fǔrǔ', 'tofu fermenté crémeux', 100),
-      a('枸杞', 'gǒuqǐ', 'baies de goji', 100, { frAliases: ['goji', 'baies de goji'] })
+      a('枸杞', 'gǒuqǐ', 'baies de goji', 85, { frAliases: ['goji', 'baies de goji'] })
     ]
   },
   {
@@ -456,11 +456,11 @@ export const CULTURE_PROMPTS = [
       a('葱油饼', 'cōngyóubǐng', 'galette feuilletée à la ciboule', 85, { trad: '蔥油餅', frAliases: ['galette a la ciboule'] }),
       a('凤梨酥', 'fènglísū', 'sablé fourré à l’ananas', 85, { trad: '鳳梨酥', frAliases: ['gateau a lananas'] }),
       a('年糕', 'niángāo', 'gâteau de riz gluant du Nouvel An', 85, { frAliases: ['gateau de riz'] }),
-      a('桂花糕', 'guìhuāgāo', 'gâteau parfumé aux fleurs d’osmanthus', 100),
+      a('桂花糕', 'guìhuāgāo', 'gâteau parfumé aux fleurs d’osmanthus', 85),
       a('驴打滚', 'lǘdǎgǔn', 'roulés de riz gluant et haricots rouges poudrés au soja', 100, { trad: '驢打滾', aliases: ['lvdagun', 'ludagun'] }),
-      a('糖画', 'tánghuà', 'sculpture en sucre filé (dragons, phénix...)', 100, { trad: '糖畫', frAliases: ['sucre file'] }),
+      a('糖画', 'tánghuà', 'sculpture en sucre filé (dragons, phénix...)', 85, { trad: '糖畫', frAliases: ['sucre file'] }),
       a('双皮奶', 'shuāngpínǎi', 'flan lacté à double peau de Shunde', 100, { trad: '雙皮奶' }),
-      a('杏仁豆腐', 'xìngrén dòufu', 'flan frais aux amandes (tofu d’amande)', 100, { frAliases: ['tofu damande', 'flan aux amandes'] })
+      a('杏仁豆腐', 'xìngrén dòufu', 'flan frais aux amandes (tofu d’amande)', 85, { frAliases: ['tofu damande', 'flan aux amandes'] })
     ]
   },
   {
@@ -485,9 +485,9 @@ export const CULTURE_PROMPTS = [
       a('守株待兔', 'shǒuzhū-dàitù', 'attendre passivement la chance', 85, { aliases: ['shouzhu daitu'] }),
       a('百闻不如一见', 'bǎiwén bùrú yíjiàn', 'mieux vaut voir une fois qu’entendre cent fois', 85, { trad: '百聞不如一見' }),
       a('鲤鱼跃龙门', 'lǐyú yuè lóngmén', 'la carpe saute par-dessus la Porte du Dragon', 100, { trad: '鯉魚躍龍門', aliases: ['liyu yue longmen'] }),
-      a('卧虎藏龙', 'wòhǔ-cánglóng', 'Tigre et Dragon (talents cachés)', 100, { trad: '臥虎藏龍', aliases: ['wohu canglong'] }),
-      a('井底之蛙', 'jǐngdǐ-zhīwā', 'vision étroite (« grenouille au fond d’un puits »)', 100, { aliases: ['jingdi zhiwa'], frAliases: ['grenouille au fond du puits'] }),
-      a('对牛弹琴', 'duìniú-tánqín', 'parler dans le vide (« jouer du luth devant une vache »)', 100, { trad: '對牛彈琴', aliases: ['duiniu tanqin'] }),
+      a('卧虎藏龙', 'wòhǔ-cánglóng', 'Tigre et Dragon (talents cachés)', 85, { trad: '臥虎藏龍', aliases: ['wohu canglong'] }),
+      a('井底之蛙', 'jǐngdǐ-zhīwā', 'vision étroite (« grenouille au fond d’un puits »)', 85, { aliases: ['jingdi zhiwa'], frAliases: ['grenouille au fond du puits'] }),
+      a('对牛弹琴', 'duìniú-tánqín', 'parler dans le vide (« jouer du luth devant une vache »)', 85, { trad: '對牛彈琴', aliases: ['duiniu tanqin'] }),
       a('破釜沉舟', 'pòfǔ-chénzhōu', 'brûler ses vaisseaux (détermination totale)', 100)
     ]
   },
@@ -539,12 +539,12 @@ export const CULTURE_PROMPTS = [
       a('鹿', 'lù', 'cerf (prospérité et avancement)', 85, { frAliases: ['cerf'] }),
       a('财神', 'Cáishén', 'Caishen (Dieu de la richesse)', 85, { trad: '財神', frAliases: ['dieu de la richesse', 'caishen'] }),
       a('金橘', 'jīnjú', 'kumquat (or et chance)', 85, { frAliases: ['kumquat'] }),
-      a('金蟾', 'jīnchán', 'crapaud d’or à trois pattes (Jinchan)', 100, { frAliases: ['crapaud', 'crapaud a trois pattes', 'grenouille a trois pattes', 'crapaud dor'] }),
-      a('貔貅', 'píxiū', 'pixiu (gardien céleste qui attire la richesse)', 100),
-      a('八卦', 'bāguà', 'les Huit Trigrammes du Yi Jing', 100, { frAliases: ['huit trigrammes'] }),
-      a('如意', 'rúyì', 'sceptre porte-bonheur Ruyi (« selon vos souhaits »)', 100, { frAliases: ['sceptre ruyi'] }),
-      a('朱雀', 'Zhūquè', 'Oiseau Vermillon du Sud (gardien cardinal)', 100, { frAliases: ['oiseau vermillon'] }),
-      a('福禄寿', 'Fú-Lù-Shòu', 'les Trois Étoiles (Bonheur, Prospérité, Longévité)', 100, { trad: '福祿壽', aliases: ['fulushou'], frAliases: ['trois etoiles'] }),
+      a('金蟾', 'jīnchán', 'crapaud d’or à trois pattes (Jinchan)', 85, { frAliases: ['crapaud', 'crapaud a trois pattes', 'grenouille a trois pattes', 'crapaud dor'] }),
+      a('貔貅', 'píxiū', 'pixiu (gardien céleste qui attire la richesse)', 85),
+      a('八卦', 'bāguà', 'les Huit Trigrammes du Yi Jing', 85, { frAliases: ['huit trigrammes'] }),
+      a('如意', 'rúyì', 'sceptre porte-bonheur Ruyi (« selon vos souhaits »)', 85, { frAliases: ['sceptre ruyi'] }),
+      a('朱雀', 'Zhūquè', 'Oiseau Vermillon du Sud (gardien cardinal)', 85, { frAliases: ['oiseau vermillon'] }),
+      a('福禄寿', 'Fú-Lù-Shòu', 'les Trois Étoiles (Bonheur, Prospérité, Longévité)', 85, { trad: '福祿壽', aliases: ['fulushou'], frAliases: ['trois etoiles'] }),
       a('玉璧', 'yùbì', 'disque de jade céleste Bi', 100, { frAliases: ['disque de jade'] }),
       a('罗盘', 'luópán', 'boussole géomantique Feng Shui (Luopan)', 100, { trad: '羅盤', frAliases: ['boussole feng shui'] })
     ]
@@ -572,9 +572,9 @@ export const CULTURE_PROMPTS = [
       a('易经', 'Yìjīng', 'Yi Jing (Classique des Changements)', 85, { trad: '易經', aliases: ['iching'], frAliases: ['yi king'] }),
       a('中庸', 'Zhōngyōng', 'Juste Milieu confucéen', 85, { frAliases: ['juste milieu'] }),
       a('修炼', 'xiūliàn', 'cultivation spirituelle et martiale (xianxia)', 85, { trad: '修煉' }),
-      a('江湖', 'jiānghú', 'Jianghu (« fleuves et lacs », monde des chevaliers errants)', 100),
-      a('轻功', 'qīnggōng', 'qinggong (art martial de légèreté et de bond dans les airs)', 100, { trad: '輕功' }),
-      a('天人合一', 'tiān-rén héyī', 'harmonie entre le Ciel et l’Humain', 100, { aliases: ['tianren heyi'] }),
+      a('江湖', 'jiānghú', 'Jianghu (« fleuves et lacs », monde des chevaliers errants)', 85),
+      a('轻功', 'qīnggōng', 'qinggong (art martial de légèreté et de bond dans les airs)', 85, { trad: '輕功' }),
+      a('天人合一', 'tiān-rén héyī', 'harmonie entre le Ciel et l’Humain', 85, { aliases: ['tianren heyi'] }),
       a('内丹', 'nèidān', 'alchimie interne taoïste', 100, { trad: '內丹' }),
       a('墨家', 'Mòjiā', 'mohisme (école de Mozi)', 100)
     ]
@@ -598,11 +598,11 @@ export const CULTURE_PROMPTS = [
       a('黄龙', 'Huánglóng', 'Dragon Jaune Céleste', 85, { trad: '黃龍', frAliases: ['dragon jaune'] }),
       a('伏藏龙', 'Fúcánglóng', 'Dragon des Trésors souterrains', 85, { trad: '伏藏龍', frAliases: ['dragon des tresors'] }),
       a('白龙马', 'Báilóngmǎ', 'Cheval-Dragon Blanc (compagnon de Xuanzang)', 85, { trad: '白龍馬' }),
-      a('应龙', 'Yìnglóng', 'Dragon Ailé Primordial', 100, { trad: '應龍', frAliases: ['dragon aile'] }),
+      a('应龙', 'Yìnglóng', 'Dragon Ailé Primordial', 85, { trad: '應龍', frAliases: ['dragon aile'] }),
       a('烛龙', 'Zhúlóng', 'Dragon-Torche (qui crée le jour en ouvrant les yeux)', 100, { trad: '燭龍', frAliases: ['dragon torche'] }),
-      a('龙井茶', 'Lóngjǐngchá', 'Thé Puits du Dragon', 100, { trad: '龍井茶' }),
+      a('龙井茶', 'Lóngjǐngchá', 'Thé Puits du Dragon', 85, { trad: '龍井茶' }),
       a('虬龙', 'qiúlóng', 'jeune dragon cornu', 100, { trad: '虯龍' }),
-      a('龙生九子', 'Lóng shēng jiǔ zǐ', 'Les Neuf Fils du Dragon', 100, { aliases: ['long sheng jiu zi'], frAliases: ['neuf fils du dragon'] })
+      a('龙生九子', 'Lóng shēng jiǔ zǐ', 'Les Neuf Fils du Dragon', 85, { aliases: ['long sheng jiu zi'], frAliases: ['neuf fils du dragon'] })
     ]
   },
   {
@@ -627,9 +627,9 @@ export const CULTURE_PROMPTS = [
       a('胡同', 'hútòng', 'hutong (ruelle traditionnelle)', 85),
       a('石拱桥', 'shígǒngqiáo', 'pont en arc de pierre', 85, { trad: '石拱橋', frAliases: ['pont en pierre'] }),
       a('斗拱', 'dǒugǒng', 'assemblage bois sans clous sous les toits', 100, { note: 'Permet aux toits anciens de résister aux séismes sans aucun clou !' }),
-      a('飞檐', 'fēiyán', 'avant-toits courbés vers le ciel (« ailes volantes »)', 100, { trad: '飛檐', frAliases: ['toit courbe'] }),
-      a('土楼', 'tǔlóu', 'habitat collectif fortifié en terre (Fujian)', 100, { trad: '土樓' }),
-      a('吊脚楼', 'diàojiǎolóu', 'maison sur pilotis à flanc de colline', 100, { trad: '吊腳樓', frAliases: ['maison sur pilotis'] }),
+      a('飞檐', 'fēiyán', 'avant-toits courbés vers le ciel (« ailes volantes »)', 85, { trad: '飛檐', frAliases: ['toit courbe'] }),
+      a('土楼', 'tǔlóu', 'habitat collectif fortifié en terre (Fujian)', 85, { trad: '土樓' }),
+      a('吊脚楼', 'diàojiǎolóu', 'maison sur pilotis à flanc de colline', 85, { trad: '吊腳樓', frAliases: ['maison sur pilotis'] }),
       a('影壁', 'yǐngbì', 'mur-écran protecteur à l’entrée (contre les esprits)', 100)
     ]
   },
@@ -656,10 +656,10 @@ export const CULTURE_PROMPTS = [
       a('水浒传', 'Shuǐhǔzhuàn', 'Au bord de l’eau', 85, { trad: '水滸傳', aliases: ['shuihuzhuan'], frAliases: ['au bord de leau'] }),
       a('偏旁部首', 'piānpáng bùshǒu', 'radicaux / clés des caractères', 85, { frAliases: ['cle', 'radical', 'radicaux'] }),
       a('甲骨文', 'jiǎgǔwén', 'inscriptions oraculaires sur os et carapaces', 100, { frAliases: ['ecriture oraculaire'], note: 'Plus ancienne forme connue d’écriture chinoise (-1200 av. J.-C.).' }),
-      a('文房四宝', 'wénfáng sìbǎo', 'les Quatre Trésors du lettré (pinceau, encre, papier, pierre)', 100, { trad: '文房四寶', aliases: ['wenfang sibao'], frAliases: ['quatre tresors du lettre'] }),
-      a('楷书', 'kǎishū', 'style calligraphique régulier', 100, { trad: '楷書' }),
+      a('文房四宝', 'wénfáng sìbǎo', 'les Quatre Trésors du lettré (pinceau, encre, papier, pierre)', 85, { trad: '文房四寶', aliases: ['wenfang sibao'], frAliases: ['quatre tresors du lettre'] }),
+      a('楷书', 'kǎishū', 'style calligraphique régulier', 85, { trad: '楷書' }),
       a('草书', 'cǎoshū', 'style calligraphique cursif (« herbe folle »)', 100, { trad: '草書' }),
-      a('三字经', 'Sānzìjīng', 'Classique des Trois Caractères', 100, { trad: '三字經' })
+      a('三字经', 'Sānzìjīng', 'Classique des Trois Caractères', 85, { trad: '三字經' })
     ]
   },
   {
@@ -685,8 +685,8 @@ export const CULTURE_PROMPTS = [
       a('豆腐', 'dòufu', 'tofu (inventé sous les Han !)', 85),
       a('独轮车', 'dúlúnchē', 'brouette', 85, { trad: '獨輪車', frAliases: ['brouette'] }),
       a('地动仪', 'dìdòngyí', 'sismoscope de Zhang Heng (132 ap. J.-C.)', 100, { trad: '地動儀', frAliases: ['sismoscope'], note: 'Huit dragons de bronze lâchaient une bille pour indiquer la direction du séisme.' }),
-      a('活字印刷', 'huózì yìnshuā', 'caractères mobiles d’imprimerie (Bi Sheng, 1040)', 100, { aliases: ['huozi yinshua'], frAliases: ['caracteres mobiles'] }),
-      a('青铜器', 'qīngtóngqì', 'bronzes rituels Shang & Zhou', 100, { trad: '青銅器', frAliases: ['bronze'] }),
+      a('活字印刷', 'huózì yìnshuā', 'caractères mobiles d’imprimerie (Bi Sheng, 1040)', 85, { aliases: ['huozi yinshua'], frAliases: ['caracteres mobiles'] }),
+      a('青铜器', 'qīngtóngqì', 'bronzes rituels Shang & Zhou', 85, { trad: '青銅器', frAliases: ['bronze'] }),
       a('水密隔舱', 'shuǐmì gécāng', 'cloisons étanches des jonques chinoises', 100, { trad: '水密隔艙' })
     ]
   },
@@ -710,10 +710,10 @@ export const CULTURE_PROMPTS = [
       a('哪吒之魔童降世', 'Nézhā', 'Nezha (film d’animation culte)', 85, { aliases: ['nezha'] }),
       a('张艺谋', 'Zhāng Yìmóu', 'Zhang Yimou (réalisateur de Hero)', 85, { trad: '張藝謀' }),
       a('周星驰', 'Zhōu Xīngchí', 'Stephen Chow', 85, { trad: '周星馳', frAliases: ['stephen chow'] }),
-      a('王家卫', 'Wáng Jiāwèi', 'Wong Kar-wai', 100, { trad: '王家衛', aliases: ['wongkarwai'], frAliases: ['wong kar wai'] }),
+      a('王家卫', 'Wáng Jiāwèi', 'Wong Kar-wai', 85, { trad: '王家衛', aliases: ['wongkarwai'], frAliases: ['wong kar wai'] }),
       a('大闹天宫', 'Dànào Tiāngōng', 'Le Roi des Singes bouleverse le Ciel (1961)', 100, { trad: '大鬧天宮', aliases: ['danao tiangong'] }),
-      a('重庆森林', 'Chóngqìng Sēnlín', 'Chungking Express', 100, { trad: '重慶森林', aliases: ['chongqing senlin'], frAliases: ['chungking express'] }),
-      a('大红灯笼高高挂', 'Dàhóng Dēnglong Gāogāo Guà', 'Épouses et Concubines', 100, { trad: '大紅燈籠高高掛', frAliases: ['epouses et concubines'] })
+      a('重庆森林', 'Chóngqìng Sēnlín', 'Chungking Express', 85, { trad: '重慶森林', aliases: ['chongqing senlin'], frAliases: ['chungking express'] }),
+      a('大红灯笼高高挂', 'Dàhóng Dēnglong Gāogāo Guà', 'Épouses et Concubines', 85, { trad: '大紅燈籠高高掛', frAliases: ['epouses et concubines'] })
     ]
   },
   {
@@ -740,8 +740,8 @@ export const CULTURE_PROMPTS = [
       a('全红婵', 'Quán Hóngchán', 'Quan Hongchan (prodige du plongeon)', 85, { trad: '全紅嬋' }),
       a('蹴鞠', 'cùjū', 'cuju (ancêtre antique du football sous les Han)', 100, { note: 'Reconnu par la FIFA comme la plus ancienne forme documentée de football !' }),
       a('投壶', 'tóuhú', 'touhu (jeu de lancer de flèches antique des banquets)', 100, { trad: '投壺' }),
-      a('摔跤', 'shuāijiāo', 'shuaijiao (lutte traditionnelle chinoise)', 100),
-      a('郑钦文', 'Zhèng Qīnwén', 'Zheng Qinwen (championne olympique de tennis)', 100, { trad: '鄭欽文' })
+      a('摔跤', 'shuāijiāo', 'shuaijiao (lutte traditionnelle chinoise)', 85),
+      a('郑钦文', 'Zhèng Qīnwén', 'Zheng Qinwen (championne olympique de tennis)', 85, { trad: '鄭欽文' })
     ]
   },
   {
@@ -765,11 +765,11 @@ export const CULTURE_PROMPTS = [
       a('戈壁', 'Gēbì', 'Désert de Gobi', 85, { aliases: ['gobi'], frAliases: ['gobi'] }),
       a('喀什', 'Kāshí', 'Kachgar', 85, { aliases: ['kashgar'] }),
       a('塔克拉玛干', 'Tǎkèlāmǎgān', 'Désert du Taklamakan', 85, { frAliases: ['taklamakan'] }),
-      a('吐鲁番', 'Tǔlǔfān', 'Tourfan (oasis des vignes et monts de feu)', 100, { aliases: ['turpan'] }),
+      a('吐鲁番', 'Tǔlǔfān', 'Tourfan (oasis des vignes et monts de feu)', 85, { aliases: ['turpan'] }),
       a('阳关', 'Yángguān', 'Passe de Yangguan (porte vers l’Ouest)', 100, { trad: '陽關' }),
       a('张骞', 'Zhāng Qiān', 'Zhang Qian (explorateur envoyé par les Han en -138)', 100, { trad: '張騫' }),
-      a('月牙泉', 'Yuèyáquán', 'Source du Croissant de Lune (oasis dans les dunes)', 100, { frAliases: ['croissant de lune'] }),
-      a('嘉峪关', 'Jiāyùguān', 'Passe de Jiayuguan (bout ouest de la Grande Muraille)', 100, { trad: '嘉峪關' })
+      a('月牙泉', 'Yuèyáquán', 'Source du Croissant de Lune (oasis dans les dunes)', 85, { frAliases: ['croissant de lune'] }),
+      a('嘉峪关', 'Jiāyùguān', 'Passe de Jiayuguan (bout ouest de la Grande Muraille)', 85, { trad: '嘉峪關' })
     ]
   },
   {
@@ -792,11 +792,11 @@ export const CULTURE_PROMPTS = [
       a('祝融', 'Zhùróng', 'Rover martien Zhurong (dieu du feu)', 85, { aliases: ['zhurong'] }),
       a('天眼', 'Tiānyǎn', 'Radiotélescope géant FAST (« Œil du Ciel », Guizhou)', 85, { aliases: ['tianyan', 'fast'], frAliases: ['oeil du ciel', 'telescope fast'] }),
       a('钱学森', 'Qián Xuésēn', 'Qian Xuesen (père de l’astronautique chinoise)', 85, { trad: '錢學森' }),
-      a('墨子号', 'Mòzǐhào', 'Satellite quantique Micius (Mozi)', 100, { trad: '墨子號', aliases: ['mozi', 'mozihao'], frAliases: ['micius'] }),
-      a('杨利伟', 'Yáng Lìwěi', 'Yang Liwei (1er taïkonaute chinois, 2003)', 100, { trad: '楊利偉', aliases: ['yangliwei'] }),
-      a('东方红一号', 'Dōngfānghóng Yīhào', 'Dong Fang Hong 1 (1er satellite chinois, 1970)', 100, { trad: '東方紅一號', aliases: ['dongfanghong'] }),
+      a('墨子号', 'Mòzǐhào', 'Satellite quantique Micius (Mozi)', 85, { trad: '墨子號', aliases: ['mozi', 'mozihao'], frAliases: ['micius'] }),
+      a('杨利伟', 'Yáng Lìwěi', 'Yang Liwei (1er taïkonaute chinois, 2003)', 85, { trad: '楊利偉', aliases: ['yangliwei'] }),
+      a('东方红一号', 'Dōngfānghóng Yīhào', 'Dong Fang Hong 1 (1er satellite chinois, 1970)', 85, { trad: '東方紅一號', aliases: ['dongfanghong'] }),
       a('羲和号', 'Xīhéhào', 'Télescope solaire Xihe', 100, { trad: '羲和號', aliases: ['xihe'] }),
-      a('鹊桥', 'Quèqiáo', 'Satellite relais Queqiao (« Pont des Pies »)', 100, { trad: '鵲橋' })
+      a('鹊桥', 'Quèqiáo', 'Satellite relais Queqiao (« Pont des Pies »)', 85, { trad: '鵲橋' })
     ]
   },
   {
@@ -819,11 +819,11 @@ export const CULTURE_PROMPTS = [
       a('民歌', 'míngē', 'chanson folklorique traditionnelle', 85),
       a('周深', 'Zhōu Shēn', 'Zhou Shen (chanteur à la voix cristalline)', 85),
       a('谭盾', 'Tán Dùn', 'Tan Dun (compositeur oscarisé de Tigre et Dragon)', 85, { trad: '譚盾' }),
-      a('昆曲', 'Kūnqǔ', 'Opéra Kunqu (classé à l’UNESCO)', 100, { aliases: ['kunqu'] }),
+      a('昆曲', 'Kūnqǔ', 'Opéra Kunqu (classé à l’UNESCO)', 85, { aliases: ['kunqu'] }),
       a('高山流水', 'Gāoshān Liúshuǐ', '« Hautes montagnes et eaux courantes » (mélodie mythique au guqin)', 100, { aliases: ['gaoshan liushui'] }),
-      a('凤凰传奇', 'Fènghuáng Chuánqí', 'Phoenix Legend (duo culte de C-pop)', 100, { trad: '鳳凰傳奇', aliases: ['fenghuang chuanqi'], frAliases: ['phoenix legend'] }),
+      a('凤凰传奇', 'Fènghuáng Chuánqí', 'Phoenix Legend (duo culte de C-pop)', 85, { trad: '鳳凰傳奇', aliases: ['fenghuang chuanqi'], frAliases: ['phoenix legend'] }),
       a('十面埋伏', 'Shímiàn Máifú', '« Embuscade de tous côtés » (chef-d’œuvre au pipa)', 100, { aliases: ['shimian maifu'] }),
-      a('梁祝', 'Liáng Zhù', 'Concerto des Amants Papillons (Liang Shanbo & Zhu Yingtai)', 100, { frAliases: ['amants papillons'] })
+      a('梁祝', 'Liáng Zhù', 'Concerto des Amants Papillons (Liang Shanbo & Zhu Yingtai)', 85, { frAliases: ['amants papillons'] })
     ]
   },
   {
@@ -847,10 +847,10 @@ export const CULTURE_PROMPTS = [
       a('年兽', 'Niánshòu', 'Monstre Nian (effrayé par le rouge et les pétards)', 85, { trad: '年獸', aliases: ['nian'], frAliases: ['monstre nian', 'nian'] }),
       a('鲲鹏', 'Kūnpéng', 'Kunpeng (poisson géant devenant oiseau roc)', 85, { trad: '鯤鵬', frAliases: ['kunpeng'] }),
       a('应龙', 'Yìnglóng', 'Yinglong (dragon ailé primordial)', 85, { trad: '應龍' }),
-      a('饕餮', 'Tāotiè', 'Taotie (monstre glouton gravé sur les bronzes)', 100, { frAliases: ['taotie'] }),
+      a('饕餮', 'Tāotiè', 'Taotie (monstre glouton gravé sur les bronzes)', 85, { frAliases: ['taotie'] }),
       a('白泽', 'Báizé', 'Baize (bête sage connaissant 11 520 créatures)', 100, { trad: '白澤' }),
       a('精卫', 'Jīngwèi', 'Oiseau Jingwei (qui veut combler la mer de cailloux)', 100, { trad: '精衛' }),
-      a('三足金乌', 'Sānzú Jīnwū', 'Corbeau d’or à trois pattes du Soleil', 100, { trad: '三足金烏', frAliases: ['corbeau a trois pattes'] })
+      a('三足金乌', 'Sānzú Jīnwū', 'Corbeau d’or à trois pattes du Soleil', 85, { trad: '三足金烏', frAliases: ['corbeau a trois pattes'] })
     ]
   },
   {
@@ -872,9 +872,9 @@ export const CULTURE_PROMPTS = [
       a('青龙偃月刀', 'Qīnglóng Yǎnyuèdāo', 'guandao (hallebarde du Dragon Azur de Guan Yu)', 85, { trad: '青龍偃月刀', aliases: ['guandao'], frAliases: ['hallebarde', 'guandao'] }),
       a('三节棍', 'sānjiégùn', 'bâton en trois sections', 85, { trad: '三節棍', frAliases: ['baton trois sections'] }),
       a('镖', 'biāo', 'fléchette lancée (anqi)', 85, { trad: '鏢', aliases: ['feibiao'] }),
-      a('九节鞭', 'jiǔjiébiān', 'chaîne-fouet à neuf sections', 100, { trad: '九節鞭', frAliases: ['chaine fouet'] }),
-      a('流星锤', 'liúxīngchuí', 'marteau météore (poids sur corde)', 100, { trad: '流星錘', frAliases: ['marteau meteore'] }),
-      a('方天画戟', 'Fāngtiān Huàjǐ', 'hallebarde céleste de Lü Bu', 100, { trad: '方天畫戟' }),
+      a('九节鞭', 'jiǔjiébiān', 'chaîne-fouet à neuf sections', 85, { trad: '九節鞭', frAliases: ['chaine fouet'] }),
+      a('流星锤', 'liúxīngchuí', 'marteau météore (poids sur corde)', 85, { trad: '流星錘', frAliases: ['marteau meteore'] }),
+      a('方天画戟', 'Fāngtiān Huàjǐ', 'hallebarde céleste de Lü Bu', 85, { trad: '方天畫戟' }),
       a('峨眉刺', 'Éméicì', 'aiguilles rotatives du Mont Emei', 100)
     ]
   },
@@ -897,9 +897,9 @@ export const CULTURE_PROMPTS = [
       a('八宝饭', 'bābǎofàn', 'riz sucré aux Huit Trésors', 85, { trad: '八寶飯', frAliases: ['riz aux huit tresors'] }),
       a('狮子头', 'shīzitóu', 'boulettes « Tête de Lion » braisées', 85, { trad: '獅子頭', frAliases: ['tete de lion'] }),
       a('腊八粥', 'làbāzhōu', 'bouillie aux huit grains de Laba', 85, { trad: '臘八粥' }),
-      a('发糕', 'fāgāo', 'gâteau vapeur de la prospérité', 100, { trad: '發糕' }),
+      a('发糕', 'fāgāo', 'gâteau vapeur de la prospérité', 85, { trad: '發糕' }),
       a('盆菜', 'púncài', 'marmite festive cantonaises (Poon Choi)', 100, { aliases: ['poonchoi'] }),
-      a('青团', 'qīngtuán', 'boulettes vertes à l’armoise de Qingming', 100, { trad: '青糰' }),
+      a('青团', 'qīngtuán', 'boulettes vertes à l’armoise de Qingming', 85, { trad: '青糰' }),
       a('糖瓜', 'tángguā', 'bonbon malté offert au Dieu du Foyer', 100)
     ]
   },
@@ -923,7 +923,7 @@ export const CULTURE_PROMPTS = [
       a('米酒', 'mǐjiǔ', 'vin doux de riz fermenté', 85, { frAliases: ['vin de riz'] }),
       a('桂花酒', 'guìhuājiǔ', 'liqueur aux fleurs d’osmanthus', 85),
       a('女儿红', 'Nǚ’érhóng', 'Nu’erhong (vin de riz enterré à la naissance d’une fille)', 100, { trad: '女兒紅', aliases: ['nuerhong'], note: 'Célèbre réponse rare de Krillion aussi : déterré le jour du mariage !' }),
-      a('竹叶青酒', 'Zhúyèqīng Jiǔ', 'liqueur verte médicinale aux feuilles de bambou', 100, { trad: '竹葉青酒' }),
+      a('竹叶青酒', 'Zhúyèqīng Jiǔ', 'liqueur verte médicinale aux feuilles de bambou', 85, { trad: '竹葉青酒' }),
       a('马奶酒', 'mǎnǎijiǔ', 'airag (lait de jument fermenté de Mongolie-Intérieure)', 100, { trad: '馬奶酒' })
     ]
   },
@@ -948,8 +948,8 @@ export const CULTURE_PROMPTS = [
       a('壶口瀑布', 'Húkǒu Pùbù', 'Chutes de Hukou sur le Fleuve Jaune', 85, { trad: '壺口瀑布' }),
       a('元阳梯田', 'Yuányáng Tītián', 'Rizières en terrasses de Yuanyang', 100, { trad: '元陽梯田', frAliases: ['rizieres en terrasses'] }),
       a('拙政园', 'Zhuōzhèngyuán', 'Jardin de l’Humble Administrateur (Suzhou)', 100, { trad: '拙政園', frAliases: ['humble administrateur'] }),
-      a('黄龙', 'Huánglóng', 'Bassins calcaires dorés de Huanglong (Sichuan)', 100, { trad: '黃龍' }),
-      a('武夷山', 'Wǔyíshān', 'Monts Wuyi (thé et gorges)', 100)
+      a('黄龙', 'Huánglóng', 'Bassins calcaires dorés de Huanglong (Sichuan)', 85, { trad: '黃龍' }),
+      a('武夷山', 'Wǔyíshān', 'Monts Wuyi (thé et gorges)', 85)
     ]
   },
   {
@@ -972,10 +972,10 @@ export const CULTURE_PROMPTS = [
       a('漆器', 'qīqì', 'laque chinoise', 85, { frAliases: ['laque'] }),
       a('景泰蓝', 'Jǐngtàilán', 'émaux cloisonnés', 85, { trad: '景泰藍', frAliases: ['cloisonne'] }),
       a('宣纸', 'xuānzhǐ', 'papier Xuan pour calligraphie', 85, { trad: '宣紙' }),
-      a('紫砂壶', 'zǐshāhú', 'théière en argile violette de Yixing', 100, { trad: '紫砂壺', frAliases: ['theiere yixing'] }),
+      a('紫砂壶', 'zǐshāhú', 'théière en argile violette de Yixing', 85, { trad: '紫砂壺', frAliases: ['theiere yixing'] }),
       a('唐三彩', 'Tángsāncǎi', 'céramiques tricolores de la dynastie Tang', 100),
-      a('鼻烟壶', 'bíyānhú', 'flacon à priser peint de l’intérieur', 100, { trad: '鼻煙壺' }),
-      a('苏绣', 'Sūxiù', 'broderie double face de Suzhou', 100, { trad: '蘇繡' })
+      a('鼻烟壶', 'bíyānhú', 'flacon à priser peint de l’intérieur', 85, { trad: '鼻煙壺' }),
+      a('苏绣', 'Sūxiù', 'broderie double face de Suzhou', 85, { trad: '蘇繡' })
     ]
   },
   {
@@ -1000,9 +1000,9 @@ export const CULTURE_PROMPTS = [
       a('艾灸', 'àijiǔ', 'moxibustion (armoise chauffée)', 85, { frAliases: ['moxibustion'] }),
       a('菊花', 'júhuā', 'fleur de chrysanthème (rafraîchissante)', 85),
       a('刮痧', 'guāshā', 'gua sha (raclage doux de la peau)', 85, { frAliases: ['gua sha'] }),
-      a('把脉', 'bǎmài', 'prise du pouls traditionnel', 100, { trad: '把脈', frAliases: ['prise du pouls'] }),
+      a('把脉', 'bǎmài', 'prise du pouls traditionnel', 85, { trad: '把脈', frAliases: ['prise du pouls'] }),
       a('本草纲目', 'Běncǎo Gāngmù', 'Compendium de matière médicale (Li Shizhen)', 100, { trad: '本草綱目' }),
-      a('冬虫夏草', 'dōngchóng-xiàcǎo', 'cordyceps chinois', 100),
+      a('冬虫夏草', 'dōngchóng-xiàcǎo', 'cordyceps chinois', 85),
       a('黄帝内经', 'Huángdì Nèijīng', 'Classique interne de l’Empereur Jaune', 100, { trad: '黃帝內經' })
     ]
   },
@@ -1025,9 +1025,9 @@ export const CULTURE_PROMPTS = [
       a('纳西族', 'Nàxīzú', 'Naxi (Lijiang, écriture pictographique Dongba)', 85, { trad: '納西族', aliases: ['naxi'] }),
       a('彝族', 'Yízú', 'Yi (Fête des Torches)', 85, { aliases: ['yi'] }),
       a('白族', 'Báizú', 'Bai (Dali, Yunnan)', 85, { aliases: ['bai'] }),
-      a('哈尼族', 'Hānízú', 'Hani (bâtisseurs des rizières de Yuanyang)', 100, { aliases: ['hani'] }),
-      a('土家族', 'Tǔjiāzú', 'Tujia (Hunan & Zhangjiajie)', 100, { aliases: ['tujia'] }),
-      a('布依族', 'Bùyīzú', 'Bouyei (Guizhou)', 100, { aliases: ['buyi'] }),
+      a('哈尼族', 'Hānízú', 'Hani (bâtisseurs des rizières de Yuanyang)', 85, { aliases: ['hani'] }),
+      a('土家族', 'Tǔjiāzú', 'Tujia (Hunan & Zhangjiajie)', 85, { aliases: ['tujia'] }),
+      a('布依族', 'Bùyīzú', 'Bouyei (Guizhou)', 85, { aliases: ['buyi'] }),
       a('侗族', 'Dòngzú', 'Dong (ponts couverts en bois sans clous)', 100, { aliases: ['dong'] })
     ]
   },
@@ -1051,10 +1051,10 @@ export const CULTURE_PROMPTS = [
       a('二十四节气', 'Èrshísì Jiéqì', 'les 24 périodes solaires (UNESCO)', 85, { trad: '二十四節氣', frAliases: ['24 periodes solaires'] }),
       a('春分', 'Chūnfēn', 'Équinoxe de printemps', 85, { frAliases: ['equinoxe de printemps'] }),
       a('秋分', 'Qiūfēn', 'Équinoxe d’automne', 85, { frAliases: ['equinoxe dautomne'] }),
-      a('闰月', 'rùnyuè', 'mois intercalaire lunaire', 100, { trad: '閏月', frAliases: ['mois intercalaire'] }),
+      a('闰月', 'rùnyuè', 'mois intercalaire lunaire', 85, { trad: '閏月', frAliases: ['mois intercalaire'] }),
       a('天干地支', 'Tiāngān Dìzhī', 'Tronc célestes et Branches terrestres (cycle de 60 ans)', 100, { frAliases: ['cycle sexagesimal'] }),
-      a('清明', 'Qīngmíng', 'Période solaire de la Pure Clarté', 100),
-      a('立春', 'Lìchūn', 'Début du printemps solaire', 100)
+      a('清明', 'Qīngmíng', 'Période solaire de la Pure Clarté', 85),
+      a('立春', 'Lìchūn', 'Début du printemps solaire', 85)
     ]
   }
 ];

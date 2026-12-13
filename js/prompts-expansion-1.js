@@ -247,7 +247,7 @@ export const EXTRA_ANSWERS = {
     a('熄火', 'xīhuǒ', 'éteindre le feu / caler', 60),
     a('火烧', 'huǒshāo', 'galette cuite au four pékinoise', 85, { trad: '火燒' }),
     a('星火', 'xīnghuǒ', 'petite étincelle', 85),
-    a('火候', 'huǒhou', 'maîtrise de la cuisson', 100),
+    a('火候', 'huǒhou', 'maîtrise de la cuisson', 85),
     a('薪火', 'xīnhuǒ', 'flamme transmise', 100),
   ],
   'voc-emotions': [
@@ -257,7 +257,7 @@ export const EXTRA_ANSWERS = {
     a('欣喜', 'xīnxǐ', 'ravi / enchanté', 85),
     a('忐忑', 'tǎntè', 'avoir le trac', 85),
     a('泰然', 'tàirán', 'serein et imperturbable', 100),
-    a('兴高采烈', 'xìnggāocǎiliè', 'radieux / fou de joie', 100, { trad: '興高采烈' }),
+    a('兴高采烈', 'xìnggāocǎiliè', 'radieux / fou de joie', 85, { trad: '興高采烈' }),
   ],
   'voc-food-basics': [
     a('水果', 'shuǐguǒ', 'fruit', 10, { frAliases: ['fruits'] }),
@@ -610,7 +610,7 @@ export const EXTRA_ANSWERS = {
     a('莲子', 'liánzǐ', 'graines de lotus', 30, { trad: '蓮子' }),
     a('茯苓', 'fúlíng', 'champignon poria', 85),
     a('三七', 'sānqī', 'plante Panax notoginseng', 85),
-    a('六味地黄丸', 'Liùwèi Dìhuángwán', 'pilules aux six herbes', 100, { trad: '六味地黃丸' }),
+    a('六味地黄丸', 'Liùwèi Dìhuángwán', 'pilules aux six herbes', 85, { trad: '六味地黃丸' }),
     a('望闻问切', 'wàngwénwènqiè', 'les quatre examens de médecine chinoise', 100, { trad: '望聞問切' }),
   ],
   'cul-minorities-ethnic': [

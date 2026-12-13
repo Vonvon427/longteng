@@ -1,6 +1,6 @@
 // Answer normalization (Hanzi, Pinyin, French), fuzzy matching, and deterministic daily/free prompt pickers
 
-import { PROMPTS } from './prompts.js';
+import { PROMPTS } from './prompts.js?v=4';
 
 // Common French words so we can show a gentle hint when French is disabled on vocab/zh_only rounds
 const FRENCH_NUDGE_WORDS = new Set([

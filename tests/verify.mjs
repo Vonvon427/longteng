@@ -2,16 +2,16 @@ import assert from 'node:assert/strict';
 import { PROMPTS } from '../js/prompts.js';
 import { matchAnswer, getSuggestions, getDailyPrompts, getFreePrompts, pickRareExamples } from '../js/matcher.js';
 import { DRAGON_TIERS, getDragonTierByPoints } from '../js/dragons.js';
-import { BIOMES, getBiomeForAltitude } from '../js/biomes.js';
+import { BIOMES, getBiomeForAltitude, drawBiomeSceneryForBiome } from '../js/biomes.js';
 
 console.log(`Loaded ${PROMPTS.length} prompts.`);
-assert.ok(PROMPTS.length >= 84, `Expected at least 84 prompts, got ${PROMPTS.length}`);
+assert.ok(PROMPTS.length >= 96, `Expected at least 96 prompts, got ${PROMPTS.length}`);
 
 const vocabCount = PROMPTS.filter((p) => p.category === 'vocab').length;
 const cultureCount = PROMPTS.filter((p) => p.category === 'culture').length;
 console.log(`Categories -> vocab: ${vocabCount}, culture: ${cultureCount}`);
-assert.ok(vocabCount >= 40, `Expected >= 40 vocab prompts, got ${vocabCount}`);
-assert.ok(cultureCount >= 40, `Expected >= 40 culture prompts, got ${cultureCount}`);
+assert.ok(vocabCount >= 45, `Expected >= 45 vocab prompts, got ${vocabCount}`);
+assert.ok(cultureCount >= 50, `Expected >= 50 culture prompts, got ${cultureCount}`);
 
 const seenIds = new Set();
 let totalAnswers = 0;
@@ -41,10 +41,13 @@ for (const prompt of PROMPTS) {
   for (const t of requiredTiers) {
     assert.ok(tierPresence.has(t), `Prompt ${prompt.id} is missing tier ${t}`);
   }
+
+  const count100 = prompt.answers.filter((a) => a.points === 100).length;
+  assert.ok(count100 >= 1 && count100 <= 3, `Prompt ${prompt.id} must have 1..3 answers at 100 pts (got ${count100})`);
 }
 
 console.log(`Total graded answers across all prompts: ${totalAnswers}`);
-assert.ok(totalAnswers >= 2400, `Expected >= 2400 total answers, got ${totalAnswers}`);
+assert.ok(totalAnswers >= 3200, `Expected >= 3200 total answers, got ${totalAnswers}`);
 
 // Test BiangBiang noodles aliases, Hanzi, and French wrappers
 const dishesPrompt = PROMPTS.find((p) => p.id === 'cul-dishes-noodles');
@@ -196,4 +199,25 @@ assert.ok(sugTypo.some((s) => s.hanzi === '橘子' && s.isTypoFallback === true)
 
 assert.deepEqual(getSuggestions(animalPrompt, 'a', { allowFrench: true }), [], 'Single Latin letter returns []');
 
-console.log('ALL V3 VERIFICATION CHECKS PASSED!');
+// Test V4 general China culture prompts & biome transition export
+assert.equal(typeof drawBiomeSceneryForBiome, 'function', 'drawBiomeSceneryForBiome must be exported');
+
+const basicsPrompt = PROMPTS.find((p) => p.id === 'cul-china-basics');
+for (const input of ['panda', 'grande muraille', 'baguettes']) {
+  const m = matchAnswer(basicsPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected "${input}" to match in cul-china-basics`);
+}
+
+const dailyLifePrompt = PROMPTS.find((p) => p.id === 'cul-daily-life-china');
+for (const input of ['wechat', 'eau chaude', 'qr code']) {
+  const m = matchAnswer(dailyLifePrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected "${input}" to match in cul-daily-life-china`);
+}
+
+const religionPrompt = PROMPTS.find((p) => p.id === 'cul-religion-beliefs');
+for (const input of ['bouddhisme', 'taoïsme']) {
+  const m = matchAnswer(religionPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected "${input}" to match in cul-religion-beliefs`);
+}
+
+console.log('ALL V4 VERIFICATION CHECKS PASSED!');

@@ -55,11 +55,11 @@ export const VOCAB_PROMPTS = [
       a('刺猬', 'cìwei', 'hérisson', 85),
       a('犀牛', 'xīniú', 'rhinocéros', 85),
       a('穿山甲', 'chuānshānjiǎ', 'pangolin', 100, { note: 'Littéralement « qui perce la montagne en armure ».' }),
-      a('鸭嘴兽', 'yāzuǐshòu', 'ornithorynque', 100, { trad: '鴨嘴獸' }),
+      a('鸭嘴兽', 'yāzuǐshòu', 'ornithorynque', 85, { trad: '鴨嘴獸' }),
       a('白鱀豚', 'báijìtún', 'dauphin de Chine (baiji)', 100, { aliases: ['baijitun'] }),
-      a('雪豹', 'xuěbào', 'panthère des neiges', 100),
-      a('小熊猫', 'xiǎoxióngmāo', 'panda roux', 100, { trad: '小熊貓' }),
-      a('朱鹮', 'zhūhuán', 'ibis nippon', 100, { trad: '朱䴉' })
+      a('雪豹', 'xuěbào', 'panthère des neiges', 85),
+      a('小熊猫', 'xiǎoxióngmāo', 'panda roux', 85, { trad: '小熊貓' }),
+      a('朱鹮', 'zhūhuán', 'ibis nippon', 85, { trad: '朱䴉' })
     ]
   },
   {
@@ -99,12 +99,12 @@ export const VOCAB_PROMPTS = [
       a('苦瓜', 'kǔguā', 'margose / melon amer', 85),
       a('莲藕', 'lián’ǒu', 'racine de lotus', 85, { trad: '蓮藕', aliases: ['lianou', 'ou'] }),
       a('榴莲', 'liúlián', 'durian', 85, { trad: '榴蓮' }),
-      a('杨梅', 'yángméi', 'arbouse chinoise (waxberry)', 100, { trad: '楊梅' }),
-      a('山竹', 'shānzhú', 'mangoustan', 100),
+      a('杨梅', 'yángméi', 'arbouse chinoise (waxberry)', 85, { trad: '楊梅' }),
+      a('山竹', 'shānzhú', 'mangoustan', 85),
       a('佛手柑', 'fóshǒugān', 'main de Bouddha (cédrat)', 100, { note: 'Agrume parfumé en forme de main offert au Nouvel An.' }),
       a('荸荠', 'bíqi', 'châtaigne d’eau', 100, { trad: '荸薺' }),
-      a('金橘', 'jīnjú', 'kumquat', 100),
-      a('龙眼', 'lóngyǎn', 'longane (« œil de dragon »)', 100, { trad: '龍眼' })
+      a('金橘', 'jīnjú', 'kumquat', 85),
+      a('龙眼', 'lóngyǎn', 'longane (« œil de dragon »)', 85, { trad: '龍眼' })
     ]
   },
   {
@@ -137,11 +137,11 @@ export const VOCAB_PROMPTS = [
       a('杏色', 'xìngsè', 'abricot', 85),
       a('橄榄绿', 'gǎnlǎnlǜ', 'vert olive', 85, { trad: '橄欖綠', aliases: ['ganlanlv'] }),
       a('天青', 'tiānqīng', 'bleu ciel céladon (porcelaine Ru)', 100, { aliases: ['tianqingse'] }),
-      a('朱红', 'zhūhóng', 'vermillon (cinabre impérial)', 100, { trad: '朱紅', aliases: ['zhusha'] }),
-      a('玄色', 'xuánsè', 'noir profond / mystique', 100, { note: 'Couleur primordiale du ciel cosmique dans le taoïsme.' }),
+      a('朱红', 'zhūhóng', 'vermillon (cinabre impérial)', 85, { trad: '朱紅', aliases: ['zhusha'] }),
+      a('玄色', 'xuánsè', 'noir profond / mystique', 85, { note: 'Couleur primordiale du ciel cosmique dans le taoïsme.' }),
       a('藕荷色', 'ǒuhésè', 'lilas pâle (fleur de lotus)', 100),
-      a('胭脂红', 'yānzhīhóng', 'carmin (fard impérial)', 100, { trad: '胭脂紅' }),
-      a('琥珀色', 'hǔpòsè', 'ambre', 100)
+      a('胭脂红', 'yānzhīhóng', 'carmin (fard impérial)', 85, { trad: '胭脂紅' }),
+      a('琥珀色', 'hǔpòsè', 'ambre', 85)
     ]
   },
   {
@@ -175,11 +175,11 @@ export const VOCAB_PROMPTS = [
       a('椰汁', 'yēzhī', 'eau / lait de coco', 85),
       a('香槟', 'xiāngbīn', 'champagne', 85, { trad: '香檳' }),
       a('酸奶', 'suānnǎi', 'yaourt à boire', 85),
-      a('普洱茶', 'pǔ’ěrchá', 'thé fermenté Pu-erh du Yunnan', 100, { aliases: ['puercha', 'puer'] }),
-      a('黄酒', 'huángjiǔ', 'vin jaune de riz (Shaoxing)', 100, { note: 'Brassé depuis plus de 2 500 ans au Zhejiang.' }),
-      a('桂花酒', 'guìhuājiǔ', 'alcool parfumé à l’osmanthus', 100),
+      a('普洱茶', 'pǔ’ěrchá', 'thé fermenté Pu-erh du Yunnan', 85, { aliases: ['puercha', 'puer'] }),
+      a('黄酒', 'huángjiǔ', 'vin jaune de riz (Shaoxing)', 85, { note: 'Brassé depuis plus de 2 500 ans au Zhejiang.' }),
+      a('桂花酒', 'guìhuājiǔ', 'alcool parfumé à l’osmanthus', 85),
       a('竹叶青', 'zhúyèqīng', 'thé ou liqueur aux feuilles de bambou', 100, { trad: '竹葉青' }),
-      a('米酒', 'mǐjiǔ', 'vin doux de riz fermenté', 100)
+      a('米酒', 'mǐjiǔ', 'vin doux de riz fermenté', 85)
     ]
   },
   {
@@ -211,12 +211,12 @@ export const VOCAB_PROMPTS = [
       a('表哥', 'biǎogē', 'cousin maternel / de tante plus âgé', 85, { frAliases: ['cousin'] }),
       a('表妹', 'biǎomèi', 'cousine plus jeune', 85, { frAliases: ['cousine'] }),
       a('孙子', 'sūnzi', 'petit-fils', 85, { trad: '孫子' }),
-      a('伯父', 'bófù', 'oncle (aîné du père)', 100),
-      a('姑姑', 'gūgu', 'tante paternelle', 100),
-      a('岳父', 'yuèfù', 'beau-père (père de l’épouse)', 100, { note: 'La parenté chinoise distingue côté paternel et maternel !' }),
-      a('外甥', 'wàisheng', 'neveu (fils de la sœur)', 100),
-      a('侄女', 'zhínǚ', 'nièce (fille du frère)', 100, { aliases: ['zhinv', 'zhinu'] }),
-      a('堂兄', 'tángxiōng', 'cousin paternel plus âgé', 100)
+      a('伯父', 'bófù', 'oncle (aîné du père)', 85),
+      a('姑姑', 'gūgu', 'tante paternelle', 85),
+      a('岳父', 'yuèfù', 'beau-père (père de l’épouse)', 85, { note: 'La parenté chinoise distingue côté paternel et maternel !' }),
+      a('外甥', 'wàisheng', 'neveu (fils de la sœur)', 85),
+      a('侄女', 'zhínǚ', 'nièce (fille du frère)', 85, { aliases: ['zhinv', 'zhinu'] }),
+      a('堂兄', 'tángxiōng', 'cousin paternel plus âgé', 85)
     ]
   },
   {
@@ -253,10 +253,10 @@ export const VOCAB_PROMPTS = [
       a('源', 'yuán', 'source / origine', 85, { aliases: ['laiyuan'] }),
       a('漂', 'piào', 'flotter / joli (漂亮)', 85, { aliases: ['piaoliang'] }),
       a('浪', 'làng', 'vague / écume', 85, { aliases: ['langhua'] }),
-      a('瀑布', 'pùbù', 'cascade', 100),
-      a('澎湃', 'péngpài', 'déferlant / fougueux (vagues)', 100),
+      a('瀑布', 'pùbù', 'cascade', 85),
+      a('澎湃', 'péngpài', 'déferlant / fougueux (vagues)', 85),
       a('沧桑', 'cāngsāng', 'vicissitudes du temps (« mers changées en mûriers »)', 100, { trad: '滄桑' }),
-      a('涟漪', 'liányī', 'ondulations sur l’eau', 100, { trad: '漣漪' }),
+      a('涟漪', 'liányī', 'ondulations sur l’eau', 85, { trad: '漣漪' }),
       a('澄澈', 'chéngchè', 'limpide et cristallin', 100)
     ]
   },
@@ -289,11 +289,11 @@ export const VOCAB_PROMPTS = [
       a('休', 'xiū', 'se reposer (homme 人 adossé à un arbre 木)', 85, { aliases: ['xiuxi'] }),
       a('竹', 'zhú', 'bambou', 85, { aliases: ['zhuzi'] }),
       a('桂', 'guì', 'osmanthus / cannellier', 85, { aliases: ['guihua'] }),
-      a('樱', 'yīng', 'cerisier', 100, { trad: '櫻', aliases: ['yinghua'] }),
+      a('樱', 'yīng', 'cerisier', 85, { trad: '櫻', aliases: ['yinghua'] }),
       a('梧桐', 'wútóng', 'sterculier (arbre où se pose le phénix)', 100, { note: 'Dans la tradition chinoise, seul le phénix Fenghuang se pose sur le wutong.' }),
-      a('枫叶', 'fēngyè', 'feuille d’érable', 100, { trad: '楓葉', aliases: ['feng'] }),
-      a('柏树', 'bǎishù', 'cyprès', 100, { trad: '柏樹', aliases: ['bai'] }),
-      a('银杏', 'yínxìng', 'ginkgo biloba', 100, { trad: '銀杏' }),
+      a('枫叶', 'fēngyè', 'feuille d’érable', 85, { trad: '楓葉', aliases: ['feng'] }),
+      a('柏树', 'bǎishù', 'cyprès', 85, { trad: '柏樹', aliases: ['bai'] }),
+      a('银杏', 'yínxìng', 'ginkgo biloba', 85, { trad: '銀杏' }),
       a('紫檀', 'zǐtán', 'bois de santal rouge précieux', 100)
     ]
   },
@@ -327,11 +327,11 @@ export const VOCAB_PROMPTS = [
       a('怀念', 'huáiniàn', 'regretter / avoir la nostalgie de', 85, { trad: '懷念' }),
       a('惭愧', 'cánkuì', 'honteux / embarrassé', 85, { trad: '慚愧' }),
       a('惊', 'jīng', 'surpris / effrayé', 85, { trad: '驚', aliases: ['jingya'] }),
-      a('慷慨', 'kāngkǎi', 'généreux / magnanime', 100),
-      a('慈悲', 'cíbēi', 'compassion (bouddhisme)', 100),
+      a('慷慨', 'kāngkǎi', 'généreux / magnanime', 85),
+      a('慈悲', 'cíbēi', 'compassion (bouddhisme)', 85),
       a('恬静', 'tiánjìng', 'paisible et serein', 100, { trad: '恬靜' }),
       a('忐忑', 'tǎntè', 'anxieux / le cœur qui bat fort (haut 上 + bas 下)', 100, { note: 'Chef-d’œuvre graphique : littéralement le cœur qui monte et descend !' }),
-      a('恍惚', 'huǎnghū', 'distrait / dans un rêve éveillé', 100)
+      a('恍惚', 'huǎnghū', 'distrait / dans un rêve éveillé', 85)
     ]
   },
   {
@@ -362,10 +362,10 @@ export const VOCAB_PROMPTS = [
       a('大雁塔', 'Dàyàntǎ', 'Grande Pagode de l’Oie Sauvage (Xi’an)', 85),
       a('大理', 'Dàlǐ', 'Dali (cité historique du Yunnan)', 85),
       a('大米', 'dàmǐ', 'riz décortiqué', 85),
-      a('大红袍', 'Dàhóngpáo', 'Da Hong Pao (thé oolong légendaire des monts Wuyi)', 100, { trad: '大紅袍' }),
+      a('大红袍', 'Dàhóngpáo', 'Da Hong Pao (thé oolong légendaire des monts Wuyi)', 85, { trad: '大紅袍' }),
       a('大展宏图', 'dàzhǎn-hóngtú', 'déployer de grands projets (chengyu)', 100, { trad: '大展宏圖', aliases: ['dazhan hongtu'] }),
-      a('大漠', 'dàmò', 'grand désert (poésie Tang)', 100),
-      a('大闹天宫', 'Dànào Tiāngōng', 'Le Roi des Singes bouleverse le Ciel', 100, { trad: '大鬧天宮', aliases: ['danao tiangong'] }),
+      a('大漠', 'dàmò', 'grand désert (poésie Tang)', 85),
+      a('大闹天宫', 'Dànào Tiāngōng', 'Le Roi des Singes bouleverse le Ciel', 85, { trad: '大鬧天宮', aliases: ['danao tiangong'] }),
       a('大千世界', 'dàqiān shìjiè', 'le vaste monde infini', 100)
     ]
   },
@@ -398,9 +398,9 @@ export const VOCAB_PROMPTS = [
       a('天然', 'tiānrán', 'naturel', 85),
       a('天下', 'tiānxià', 'tout sous le ciel / le monde', 85),
       a('天鹅', 'tiān’é', 'cygne', 85, { trad: '天鵝', aliases: ['tiane'] }),
-      a('天宫', 'Tiāngōng', 'Palais céleste / station spatiale chinoise', 100, { trad: '天宮' }),
-      a('天涯', 'tiānyá', 'horizon / bout du monde', 100),
-      a('天山', 'Tiānshān', 'Monts Célestes (Tian Shan)', 100),
+      a('天宫', 'Tiāngōng', 'Palais céleste / station spatiale chinoise', 85, { trad: '天宮' }),
+      a('天涯', 'tiānyá', 'horizon / bout du monde', 85),
+      a('天山', 'Tiānshān', 'Monts Célestes (Tian Shan)', 85),
       a('天衣无缝', 'tiānyī-wúfèng', 'parfait, sans faille (« robe céleste sans couture »)', 100, { trad: '天衣無縫', aliases: ['tianyi wufeng'] }),
       a('天府之国', 'Tiānfǔ zhī Guó', 'Terre d’abondance (surnom du Sichuan)', 100, { trad: '天府之國', aliases: ['tianfu zhiguo'] })
     ]
@@ -432,11 +432,11 @@ export const VOCAB_PROMPTS = [
       a('滑板车', 'huábǎnchē', 'trottinette', 85, { trad: '滑板車' }),
       a('救护车', 'jiùhùchē', 'ambulance', 85, { trad: '救護車' }),
       a('消防车', 'xiāofángchē', 'camion de pompiers', 85, { trad: '消防車' }),
-      a('火箭', 'huǒjiàn', 'fusée', 100),
-      a('热气球', 'rèqìqiú', 'montgolfière', 100, { trad: '熱氣球' }),
+      a('火箭', 'huǒjiàn', 'fusée', 85),
+      a('热气球', 'rèqìqiú', 'montgolfière', 85, { trad: '熱氣球' }),
       a('磁悬浮', 'cíxuánfú', 'train à sustentation magnétique (Maglev)', 100, { aliases: ['cixuanfulieche'], frAliases: ['maglev'] }),
       a('乌篷船', 'wūpéngchuán', 'barque traditionnelle noire de Shaoxing', 100, { trad: '烏篷船' }),
-      a('潜水艇', 'qiánshuǐtǐng', 'sous-marin', 100, { trad: '潛水艇' })
+      a('潜水艇', 'qiánshuǐtǐng', 'sous-marin', 85, { trad: '潛水艇' })
     ]
   },
   {
@@ -471,10 +471,10 @@ export const VOCAB_PROMPTS = [
       a('胳膊', 'gēbo', 'bras', 85),
       a('嘴唇', 'zuǐchún', 'lèvres', 85),
       a('脊椎', 'jǐzhuī', 'colonne vertébrale', 100),
-      a('手腕', 'shǒuwàn', 'poignet', 100),
-      a('脚踝', 'jiǎohuái', 'cheville', 100, { trad: '腳踝' }),
+      a('手腕', 'shǒuwàn', 'poignet', 85),
+      a('脚踝', 'jiǎohuái', 'cheville', 85, { trad: '腳踝' }),
       a('太阳穴', 'tàiyángxué', 'tempe (point d’acupuncture)', 100, { trad: '太陽穴' }),
-      a('指甲', 'zhǐjia', 'ongle', 100)
+      a('指甲', 'zhǐjia', 'ongle', 85)
     ]
   },
   {
@@ -514,9 +514,9 @@ export const VOCAB_PROMPTS = [
       a('探索', 'tànsuǒ', 'explorer', 85),
       a('冥想', 'míngxiǎng', 'méditer', 85),
       a('翱翔', 'áoxiáng', 'planer majestueusement dans les cieux', 100),
-      a('聆听', 'língtīng', 'écouter attentivement', 100, { trad: '聆聽' }),
+      a('聆听', 'língtīng', 'écouter attentivement', 85, { trad: '聆聽' }),
       a('酝酿', 'yùnniàng', 'fermenter / mûrir une idée', 100, { trad: '醞釀' }),
-      a('腾飞', 'téngfēi', 'prendre son essor (comme un dragon)', 100, { trad: '騰飛' })
+      a('腾飞', 'téngfēi', 'prendre son essor (comme un dragon)', 85, { trad: '騰飛' })
     ]
   },
   {
@@ -550,11 +550,11 @@ export const VOCAB_PROMPTS = [
       a('沙漠', 'shāmò', 'désert', 85),
       a('地震', 'dìzhèn', 'tremblement de terre / séisme', 85),
       a('瀑布', 'pùbù', 'cascade', 85),
-      a('冰川', 'bīngchuān', 'glacier', 100),
+      a('冰川', 'bīngchuān', 'glacier', 85),
       a('极光', 'jíguāng', 'aurore polaire / boréale', 100, { trad: '極光' }),
-      a('晨露', 'chénlù', 'rosée du matin', 100),
+      a('晨露', 'chénlù', 'rosée du matin', 85),
       a('祥云', 'xiángyún', 'nuage auspicieux (motif dragon)', 100, { trad: '祥雲' }),
-      a('霜', 'shuāng', 'givre / gelée blanche', 100)
+      a('霜', 'shuāng', 'givre / gelée blanche', 85)
     ]
   },
   {
@@ -586,10 +586,10 @@ export const VOCAB_PROMPTS = [
       a('腰带', 'yāodài', 'ceinture', 85, { trad: '腰帶' }),
       a('西装', 'xīzhuāng', 'costume / tailleur', 85, { trad: '西裝' }),
       a('斗笠', 'dǒulì', 'chapeau conique en bambou', 100),
-      a('丝绸', 'sīchóu', 'soie', 100, { trad: '絲綢' }),
+      a('丝绸', 'sīchóu', 'soie', 85, { trad: '絲綢' }),
       a('绣花鞋', 'xiùhuāxié', 'chaussons brodés traditionnels', 100, { trad: '繡花鞋' }),
-      a('中山装', 'Zhōngshānzhuāng', 'costume Zhongshan (col Mao)', 100, { trad: '中山裝' }),
-      a('唐装', 'Tángzhuāng', 'veste traditionnelle Tangzhuang', 100, { trad: '唐裝' })
+      a('中山装', 'Zhōngshānzhuāng', 'costume Zhongshan (col Mao)', 85, { trad: '中山裝' }),
+      a('唐装', 'Tángzhuāng', 'veste traditionnelle Tangzhuang', 85, { trad: '唐裝' })
     ]
   },
   {
@@ -620,11 +620,11 @@ export const VOCAB_PROMPTS = [
       a('翻译', 'fānyì', 'traducteur / interprète', 85, { trad: '翻譯' }),
       a('飞行员', 'fēixíngyuán', 'pilote d’avion', 85, { trad: '飛行員' }),
       a('消防员', 'xiāofángyuán', 'pompier', 85, { trad: '消防員' }),
-      a('宇航员', 'yǔhángyuán', 'astronaute / taïkonaute', 100, { trad: '宇航員', aliases: ['hangtianyuan'] }),
-      a('书法家', 'shūfǎjiā', 'calligraphe', 100, { trad: '書法家' }),
+      a('宇航员', 'yǔhángyuán', 'astronaute / taïkonaute', 85, { trad: '宇航員', aliases: ['hangtianyuan'] }),
+      a('书法家', 'shūfǎjiā', 'calligraphe', 85, { trad: '書法家' }),
       a('茶艺师', 'cháyìshī', 'maître de thé', 100, { trad: '茶藝師' }),
       a('考古学家', 'kǎogǔxuéjiā', 'archéologue', 100, { trad: '考古學家' }),
-      a('外交官', 'wàijiāoguān', 'diplomate', 100)
+      a('外交官', 'wàijiāoguān', 'diplomate', 85)
     ]
   },
   {
@@ -657,10 +657,10 @@ export const VOCAB_PROMPTS = [
       a('故宫', 'Gùgōng', 'Cité Interdite (Ancien Palais)', 85, { trad: '故宮' }),
       a('广场', 'guǎngchǎng', 'place publique', 85, { trad: '廣場' }),
       a('动物园', 'dòngwùyuán', 'zoo', 85, { trad: '動物園' }),
-      a('胡同', 'hútòng', 'hutong (ruelle traditionnelle pékinoise)', 100),
+      a('胡同', 'hútòng', 'hutong (ruelle traditionnelle pékinoise)', 85),
       a('客栈', 'kèzhàn', 'auberge traditionnelle', 100, { trad: '客棧' }),
       a('天文台', 'tiānwéntái', 'observatoire astronomique', 100, { trad: '天文臺' }),
-      a('四合院', 'sìhéyuàn', 'maison pékinoise à cour carrée', 100)
+      a('四合院', 'sìhéyuàn', 'maison pékinoise à cour carrée', 85)
     ]
   },
   {
@@ -693,9 +693,9 @@ export const VOCAB_PROMPTS = [
       a('枕头', 'zhěntou', 'oreiller', 85, { trad: '枕頭' }),
       a('牙刷', 'yáshuā', 'brosse à dents', 85),
       a('蜡烛', 'làzhú', 'bougie', 85, { trad: '蠟燭' }),
-      a('毛笔', 'máobǐ', 'pinceau de calligraphie', 100, { trad: '毛筆' }),
+      a('毛笔', 'máobǐ', 'pinceau de calligraphie', 85, { trad: '毛筆' }),
       a('砚台', 'yàntai', 'pierre à encre', 100, { trad: '硯臺' }),
-      a('算盘', 'suànpán', 'boulier chinois', 100, { trad: '算盤' }),
+      a('算盘', 'suànpán', 'boulier chinois', 85, { trad: '算盤' }),
       a('印章', 'yìnzhāng', 'sceau rouge (tampon calligraphié)', 100)
     ]
   },
@@ -731,9 +731,9 @@ export const VOCAB_PROMPTS = [
       a('壮观', 'zhuàngguān', 'spectaculaire / grandiose', 85, { trad: '壯觀' }),
       a('温柔', 'wēnróu', 'doux / tendre', 85),
       a('勇敢', 'yǒnggǎn', 'courageux', 85),
-      a('辉煌', 'huīhuáng', 'resplendissant / glorieux', 100, { trad: '輝煌' }),
+      a('辉煌', 'huīhuáng', 'resplendissant / glorieux', 85, { trad: '輝煌' }),
       a('浩瀚', 'hàohàn', 'immense / vaste (comme le ciel)', 100),
-      a('悠远', 'yōuyuǎn', 'lointain et profond dans le temps', 100, { trad: '悠遠' }),
+      a('悠远', 'yōuyuǎn', 'lointain et profond dans le temps', 85, { trad: '悠遠' }),
       a('巍峨', 'wēi’é', 'majestueux et imposant (montagne)', 100, { aliases: ['weie'] })
     ]
   },
@@ -764,11 +764,11 @@ export const VOCAB_PROMPTS = [
       a('山海关', 'Shānhǎiguān', 'Passe de Shanhaiguan (« où la Grande Muraille touche la mer »)', 85, { trad: '山海關' }),
       a('山茶花', 'shāncháhuā', 'camélia', 85),
       a('山药', 'shānyào', 'igname de Chine', 85, { trad: '山藥' }),
-      a('华山', 'Huàshān', 'Mont Hua (célèbre pour ses sentiers vertigineux)', 100, { trad: '華山' }),
-      a('峨眉山', 'Éméishān', 'Mont Emei (mont sacré du Sichuan)', 100),
+      a('华山', 'Huàshān', 'Mont Hua (célèbre pour ses sentiers vertigineux)', 85, { trad: '華山' }),
+      a('峨眉山', 'Éméishān', 'Mont Emei (mont sacré du Sichuan)', 85),
       a('昆仑山', 'Kūnlúnshān', 'Monts Kunlun (berceau mythique du taoïsme)', 100, { trad: '崑崙山' }),
       a('山海经', 'Shānhǎijīng', 'Classique des Montagnes et des Mers (bestiaire mythique)', 100, { trad: '山海經' }),
-      a('山楂', 'shānzhā', 'aubépine (fruit du tanghulu)', 100)
+      a('山楂', 'shānzhā', 'aubépine (fruit du tanghulu)', 85)
     ]
   },
   {
@@ -799,10 +799,10 @@ export const VOCAB_PROMPTS = [
       a('万里长城', 'Wànlǐ Chángchéng', 'La Grande Muraille de dix mille li', 85, { trad: '萬里長城', aliases: ['wanli changcheng'] }),
       a('百分之百', 'bǎifēn zhī bǎi', 'à cent pour cent', 85, { aliases: ['baifenzhibai'] }),
       a('四季', 'sìjì', 'les quatre saisons', 85),
-      a('一心一意', 'yìxīn-yíyì', 'de tout cœur', 100, { aliases: ['yixin yiyi'] }),
-      a('一举两得', 'yìjǔ-liǎngdé', 'faire d’une pierre deux coups', 100, { trad: '一舉兩得', aliases: ['yiju liangde'] }),
+      a('一心一意', 'yìxīn-yíyì', 'de tout cœur', 85, { aliases: ['yixin yiyi'] }),
+      a('一举两得', 'yìjǔ-liǎngdé', 'faire d’une pierre deux coups', 85, { trad: '一舉兩得', aliases: ['yiju liangde'] }),
       a('九霄云外', 'jiǔxiāo-yúnwài', 'au-delà des neuf cieux', 100, { trad: '九霄雲外', aliases: ['jiuxiao yunwai'] }),
-      a('五湖四海', 'wǔhú-sìhǎi', 'des quatre coins du monde (« 5 lacs et 4 mers »)', 100, { aliases: ['wuhu sihai'] }),
+      a('五湖四海', 'wǔhú-sìhǎi', 'des quatre coins du monde (« 5 lacs et 4 mers »)', 85, { aliases: ['wuhu sihai'] }),
       a('三思而行', 'sānsī-érxíng', 'réfléchir à trois fois avant d’agir', 100, { aliases: ['sansi erxing'] })
     ]
   },
@@ -839,9 +839,9 @@ export const VOCAB_PROMPTS = [
       a('端午', 'Duānwǔ', 'cinquième jour du cinquième mois lunaire', 85),
       a('季节', 'jìjié', 'saison', 85, { trad: '季節' }),
       a('刹那', 'chànà', 'un instant fugace (ksana)', 100, { trad: '剎那' }),
-      a('白昼', 'báizhòu', 'plein jour', 100, { trad: '白晝' }),
-      a('永恒', 'yǒnghéng', 'éternité', 100, { trad: '永恆' }),
-      a('光阴', 'guāngyīn', 'le temps qui passe (« lumière et ombre »)', 100, { trad: '光陰' })
+      a('白昼', 'báizhòu', 'plein jour', 85, { trad: '白晝' }),
+      a('永恒', 'yǒnghéng', 'éternité', 85, { trad: '永恆' }),
+      a('光阴', 'guāngyīn', 'le temps qui passe (« lumière et ombre »)', 85, { trad: '光陰' })
     ]
   },
   {
@@ -873,11 +873,11 @@ export const VOCAB_PROMPTS = [
       a('滑板', 'huábǎn', 'skateboard', 85),
       a('钓鱼', 'diàoyú', 'pêche', 85, { trad: '釣魚' }),
       a('烹饪', 'pēngrèn', 'cuisine / gastronomie', 85),
-      a('射箭', 'shèjiàn', 'tir à l’arc', 100),
+      a('射箭', 'shèjiàn', 'tir à l’arc', 85),
       a('赛龙舟', 'sài lóngzhōu', 'course de bateaux-dragons', 100, { trad: '賽龍舟', aliases: ['sailongzhou'] }),
-      a('舞狮', 'wǔshī', 'danse du lion', 100, { trad: '舞獅' }),
+      a('舞狮', 'wǔshī', 'danse du lion', 85, { trad: '舞獅' }),
       a('观星', 'guānxīng', 'observation des étoiles', 100, { trad: '觀星' }),
-      a('击剑', 'jījiàn', 'escrime', 100, { trad: '擊劍' })
+      a('击剑', 'jījiàn', 'escrime', 85, { trad: '擊劍' })
     ]
   },
   {
@@ -904,9 +904,9 @@ export const VOCAB_PROMPTS = [
       a('火星', 'Huǒxīng', 'planète Mars (« étoile de feu »)', 85),
       a('火把', 'huǒbǎ', 'torche', 85),
       a('火灾', 'huǒzāi', 'incendie', 85, { trad: '火災' }),
-      a('烟火', 'yānhuǒ', 'feu d’artifice / fumée de foyer humain', 100, { trad: '煙火' }),
-      a('萤火虫', 'yínghuǒchóng', 'luciole', 100, { trad: '螢火蟲' }),
-      a('篝火', 'gōuhuǒ', 'feu de camp', 100),
+      a('烟火', 'yānhuǒ', 'feu d’artifice / fumée de foyer humain', 85, { trad: '煙火' }),
+      a('萤火虫', 'yínghuǒchóng', 'luciole', 85, { trad: '螢火蟲' }),
+      a('篝火', 'gōuhuǒ', 'feu de camp', 85),
       a('烽火台', 'fēnghuǒtái', 'tour à signaux de feu (Grande Muraille)', 100, { trad: '烽火臺' }),
       a('火树银花', 'huǒshù-yínhuā', 'nuits illuminées de lanternes et feux d’artifice', 100, { trad: '火樹銀花', aliases: ['huoshu yinhua'] })
     ]
@@ -939,11 +939,11 @@ export const VOCAB_PROMPTS = [
       a('后悔', 'hòuhuǐ', 'regretter', 85, { trad: '後悔' }),
       a('羡慕', 'xiànmù', 'envier / admirer', 85, { trad: '羨慕' }),
       a('孤独', 'gūdú', 'solitaire', 85, { trad: '孤獨' }),
-      a('欣慰', 'xīnwèi', 'réconforté et ravi', 100),
+      a('欣慰', 'xīnwèi', 'réconforté et ravi', 85),
       a('惆怅', 'chóuchàng', 'mélancolique', 100, { trad: '惆悵' }),
       a('豁达', 'huòdá', 'ouvert d’esprit et philosophe', 100, { trad: '豁達' }),
-      a('憧憬', 'chōngjǐng', 'aspirer avec espoir et émerveillement', 100),
-      a('惬意', 'qièyì', 'paisiblement satisfait', 100, { trad: '愜意' })
+      a('憧憬', 'chōngjǐng', 'aspirer avec espoir et émerveillement', 85),
+      a('惬意', 'qièyì', 'paisiblement satisfait', 85, { trad: '愜意' })
     ]
   },
   {
@@ -978,9 +978,9 @@ export const VOCAB_PROMPTS = [
       a('核桃', 'hétao', 'noix', 85),
       a('芝麻', 'zhīma', 'sésame', 85),
       a('松茸', 'sōngróng', 'champignon matsutake (trésor du Yunnan)', 100),
-      a('燕窝', 'yànwō', 'nid d’hirondelle (mets impérial)', 100, { trad: '燕窩' }),
+      a('燕窝', 'yànwō', 'nid d’hirondelle (mets impérial)', 85, { trad: '燕窩' }),
       a('冬虫夏草', 'dōngchóng-xiàcǎo', 'cordyceps du plateau tibétain', 100, { aliases: ['dongchong xiacao'] }),
-      a('海参', 'hǎishēn', 'concombre de mer', 100, { trad: '海參' })
+      a('海参', 'hǎishēn', 'concombre de mer', 85, { trad: '海參' })
     ]
   },
   {
@@ -1011,10 +1011,10 @@ export const VOCAB_PROMPTS = [
       a('西北', 'xīběi', 'nord-ouest', 85),
       a('中央', 'zhōngyāng', 'centre / central', 85),
       a('角落', 'jiǎoluò', 'coin / recoin', 85),
-      a('垂直', 'chuízhí', 'vertical / perpendiculaire', 100),
-      a('平行', 'píngxíng', 'parallèle', 100),
+      a('垂直', 'chuízhí', 'vertical / perpendiculaire', 85),
+      a('平行', 'píngxíng', 'parallèle', 85),
       a('四面八方', 'sìmiàn-bāfāng', 'dans toutes les directions (« 4 côtés, 8 directions »)', 100, { aliases: ['simian bafang'] }),
-      a('地平线', 'dìpíngxiàn', 'horizon', 100, { trad: '地平線' })
+      a('地平线', 'dìpíngxiàn', 'horizon', 85, { trad: '地平線' })
     ]
   },
   {
@@ -1046,9 +1046,9 @@ export const VOCAB_PROMPTS = [
       a('书架', 'shūjià', 'étagère / bibliothèque', 85, { trad: '書架' }),
       a('地毯', 'dìtǎn', 'tapis', 85),
       a('屏风', 'píngfēng', 'paravent traditionnel', 100, { trad: '屏風' }),
-      a('门槛', 'ménkǎn', 'seuil de porte (en bois surélevé)', 100, { trad: '門檻' }),
+      a('门槛', 'ménkǎn', 'seuil de porte (en bois surélevé)', 85, { trad: '門檻' }),
       a('天井', 'tiānjǐng', 'puits de lumière (cour miniature centrale)', 100),
-      a('阁楼', 'gélóu', 'grenier / mezzanine', 100, { trad: '閣樓' })
+      a('阁楼', 'gélóu', 'grenier / mezzanine', 85, { trad: '閣樓' })
     ]
   },
   {
@@ -1079,10 +1079,10 @@ export const VOCAB_PROMPTS = [
       a('奖学金', 'jiǎngxuéjīn', 'bourse d’études', 85, { trad: '獎學金' }),
       a('图书馆', 'túshūguǎn', 'bibliothèque', 85, { trad: '圖書館' }),
       a('笔记', 'bǐjì', 'notes de cours', 85, { trad: '筆記' }),
-      a('高考', 'Gāokǎo', 'Gaokao (examen national d’entrée à l’université)', 100, { note: 'Épreuve célèbre dans toute la Chine au mois de juin.' }),
+      a('高考', 'Gāokǎo', 'Gaokao (examen national d’entrée à l’université)', 85, { note: 'Épreuve célèbre dans toute la Chine au mois de juin.' }),
       a('状元', 'zhuàngyuán', 'major absolu aux examens impériaux', 100, { trad: '狀元' }),
-      a('学霸', 'xuébà', 'intello / élève brillant', 100, { trad: '學霸' }),
-      a('博士', 'bóshì', 'docteur / doctorat', 100)
+      a('学霸', 'xuébà', 'intello / élève brillant', 85, { trad: '學霸' }),
+      a('博士', 'bóshì', 'docteur / doctorat', 85)
     ]
   },
   {
@@ -1113,9 +1113,9 @@ export const VOCAB_PROMPTS = [
       a('竹子', 'zhúzi', 'bambou', 85),
       a('皮革', 'pígé', 'cuir', 85),
       a('翡翠', 'fěicuì', 'jadéite (jade vert impérial)', 100),
-      a('琥珀', 'hǔpò', 'ambre', 100),
-      a('水晶', 'shuǐjīng', 'cristal de roche', 100),
-      a('大理石', 'dàlǐshí', 'marbre (litt. « pierre de Dali »)', 100),
+      a('琥珀', 'hǔpò', 'ambre', 85),
+      a('水晶', 'shuǐjīng', 'cristal de roche', 85),
+      a('大理石', 'dàlǐshí', 'marbre (litt. « pierre de Dali »)', 85),
       a('琉璃', 'liúli', 'verre émaillé coloré traditionnel', 100)
     ]
   },
@@ -1144,10 +1144,10 @@ export const VOCAB_PROMPTS = [
       a('辛苦了', 'xīnkǔ le', 'merci pour votre dur travail', 85, { aliases: ['xinkule'] }),
       a('一路顺风', 'yílù shùnfēng', 'bon voyage (« bon vent tout du long »)', 85, { trad: '一路順風', aliases: ['yilu shunfeng'] }),
       a('保重', 'bǎozhòng', 'prends soin de toi', 85),
-      a('哪里哪里', 'nǎli nǎli', 'mais non, vous me flattez (modestie)', 100, { trad: '哪裡哪裡', aliases: ['nalinali'] }),
-      a('请多关照', 'qǐng duō guānzhào', 'merci d’avance pour votre bienveillance', 100, { trad: '請多關照', aliases: ['qing duo guanzhao'] }),
+      a('哪里哪里', 'nǎli nǎli', 'mais non, vous me flattez (modestie)', 85, { trad: '哪裡哪裡', aliases: ['nalinali'] }),
+      a('请多关照', 'qǐng duō guānzhào', 'merci d’avance pour votre bienveillance', 85, { trad: '請多關照', aliases: ['qing duo guanzhao'] }),
       a('久仰大名', 'jiǔyǎng dàmíng', 'enchanté (j’ai tant entendu parler de vous)', 100, { aliases: ['jiuyang daming'] }),
-      a('慢走', 'mànzǒu', 'au revoir (fais bonne route)', 100)
+      a('慢走', 'mànzǒu', 'au revoir (fais bonne route)', 85)
     ]
   },
   {
@@ -1179,9 +1179,9 @@ export const VOCAB_PROMPTS = [
       a('咬', 'yǎo', 'mordre', 85),
       a('咽', 'yàn', 'avaler', 85),
       a('吟', 'yín', 'réciter un poème en chantonnant', 100),
-      a('咏', 'yǒng', 'chanter / célébrer en vers', 100, { trad: '詠' }),
+      a('咏', 'yǒng', 'chanter / célébrer en vers', 85, { trad: '詠' }),
       a('喧哗', 'xuānhuá', 'tumulte / brouhaha', 100, { trad: '喧嘩' }),
-      a('唤醒', 'huànxǐng', 'éveiller / appeler', 100, { trad: '喚醒' })
+      a('唤醒', 'huànxǐng', 'éveiller / appeler', 85, { trad: '喚醒' })
     ]
   },
   {
@@ -1211,9 +1211,9 @@ export const VOCAB_PROMPTS = [
       a('仙', 'xiān', 'immortel taoïste / fée', 85, { aliases: ['shenxian'] }),
       a('佛', 'Fó', 'Bouddha', 85),
       a('伴', 'bàn', 'compagnon', 85, { aliases: ['huoban'] }),
-      a('儒', 'Rú', 'lettré confucéen', 100, { aliases: ['rujia'] }),
-      a('仪', 'yí', 'rite / instrument (地动仪)', 100, { trad: '儀' }),
-      a('傲', 'ào', 'fier / orgueilleux (骄傲)', 100),
+      a('儒', 'Rú', 'lettré confucéen', 85, { aliases: ['rujia'] }),
+      a('仪', 'yí', 'rite / instrument (地动仪)', 85, { trad: '儀' }),
+      a('傲', 'ào', 'fier / orgueilleux (骄傲)', 85),
       a('傀儡', 'kuǐlěi', 'marionnette', 100)
     ]
   },
@@ -1245,8 +1245,8 @@ export const VOCAB_PROMPTS = [
       a('漫画', 'mànhuà', 'bande dessinée / manhua', 85, { trad: '漫畫' }),
       a('广播', 'guǎngbō', 'radio / diffusion', 85, { trad: '廣播' }),
       a('交响乐', 'jiāoxiǎngyuè', 'symphonie', 100, { trad: '交響樂' }),
-      a('雕塑', 'diāosù', 'sculpture', 100),
-      a('戏剧', 'xìjù', 'théâtre / art dramatique', 100, { trad: '戲劇' }),
+      a('雕塑', 'diāosù', 'sculpture', 85),
+      a('戏剧', 'xìjù', 'théâtre / art dramatique', 85, { trad: '戲劇' }),
       a('水墨画', 'shuǐmòhuà', 'lavis à l’encre de Chine', 100, { trad: '水墨畫' })
     ]
   },
@@ -1272,9 +1272,9 @@ export const VOCAB_PROMPTS = [
       a('明日', 'míngrì', 'demain (soutenu)', 85),
       a('旭日', 'xùrì', 'soleil levant radieux', 85),
       a('烈日', 'lièrì', 'soleil brûlant', 85),
-      a('日食', 'rìshí', 'éclipse solaire', 100),
+      a('日食', 'rìshí', 'éclipse solaire', 85),
       a('日晷', 'rìguǐ', 'cadran solaire antique', 100),
-      a('风和日丽', 'fēnghé-rìlì', 'temps radieux et brise douce', 100, { trad: '風和日麗', aliases: ['fenghe rili'] }),
+      a('风和日丽', 'fēnghé-rìlì', 'temps radieux et brise douce', 85, { trad: '風和日麗', aliases: ['fenghe rili'] }),
       a('度日如年', 'dùrì-rúnián', 'chaque jour paraît durer une année', 100, { aliases: ['duri runian'] })
     ]
   },
@@ -1303,10 +1303,10 @@ export const VOCAB_PROMPTS = [
       a('泰国', 'Tàiguó', 'Thaïlande', 85, { trad: '泰國' }),
       a('越南', 'Yuènán', 'Vietnam', 85),
       a('普通话', 'Pǔtōnghuà', 'mandarin standard', 85, { trad: '普通話' }),
-      a('比利时', 'Bǐlìshí', 'Belgique', 100, { trad: '比利時' }),
-      a('摩洛哥', 'Móluògē', 'Maroc', 100),
+      a('比利时', 'Bǐlìshí', 'Belgique', 85, { trad: '比利時' }),
+      a('摩洛哥', 'Móluògē', 'Maroc', 85),
       a('冰岛', 'Bīngdǎo', 'Islande', 100, { trad: '冰島' }),
-      a('粤语', 'Yuèyǔ', 'cantonais', 100, { trad: '粵語' })
+      a('粤语', 'Yuèyǔ', 'cantonais', 85, { trad: '粵語' })
     ]
   },
   {
@@ -1332,9 +1332,9 @@ export const VOCAB_PROMPTS = [
       a('钱包', 'qiánbāo', 'portefeuille', 85, { trad: '錢包' }),
       a('收据', 'shōujù', 'reçu / ticket de caisse', 85, { trad: '收據' }),
       a('发票', 'fāpiào', 'facture officielle', 85, { trad: '發票' }),
-      a('讨价还价', 'tǎojià-huánjià', 'marchander', 100, { trad: '討價還價', aliases: ['taojia huanjia'] }),
-      a('扫码支付', 'sǎomǎ zhīfù', 'paiement par QR code', 100, { aliases: ['saoma zhifu'] }),
-      a('汇率', 'huìlǜ', 'taux de change', 100, { trad: '匯率', aliases: ['huilv', 'huilu'] }),
+      a('讨价还价', 'tǎojià-huánjià', 'marchander', 85, { trad: '討價還價', aliases: ['taojia huanjia'] }),
+      a('扫码支付', 'sǎomǎ zhīfù', 'paiement par QR code', 85, { aliases: ['saoma zhifu'] }),
+      a('汇率', 'huìlǜ', 'taux de change', 85, { trad: '匯率', aliases: ['huilv', 'huilu'] }),
       a('物美价廉', 'wùměi-jiàlián', 'excellent rapport qualité-prix', 100, { trad: '物美價廉', aliases: ['wumei jialian'] })
     ]
   }

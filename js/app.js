@@ -1,9 +1,9 @@
 // Main game controller for 龙腾 · Lóngténg
 
-import { DRAGON_TIERS, getDragonTierByPoints, renderDragonPreview } from './dragons.js';
-import { getBiomeForAltitude } from './biomes.js';
-import { WorldRenderer } from './renderer.js';
-import { soundFX } from './audio.js';
+import { DRAGON_TIERS, getDragonTierByPoints, renderDragonPreview } from './dragons.js?v=4';
+import { getBiomeForAltitude } from './biomes.js?v=4';
+import { WorldRenderer } from './renderer.js?v=4';
+import { soundFX } from './audio.js?v=4';
 import {
   matchAnswer,
   getSuggestions,
@@ -11,7 +11,7 @@ import {
   getDailyPrompts,
   getFreePrompts,
   getLocalDateKey
-} from './matcher.js';
+} from './matcher.js?v=4';
 
 const STORAGE_KEY = 'longteng_save_v1';
 const ROUND_SECONDS = 35;
@@ -73,6 +73,7 @@ class LongtengApp {
       hudRoundPill: document.getElementById('hud-round-pill'),
       hudBiome: document.getElementById('hud-biome'),
       biomeBanner: document.getElementById('biome-banner'),
+      biomeBannerKicker: document.getElementById('biome-banner-kicker'),
       biomeBannerTitle: document.getElementById('biome-banner-title'),
 
       btnBestiary: document.getElementById('btn-bestiary'),
@@ -115,6 +116,7 @@ class LongtengApp {
       inputFeedback: document.getElementById('input-feedback'),
       btnSkip: document.getElementById('btn-skip'),
 
+      revealDragonBox: document.querySelector('.reveal-dragon-box'),
       revealDragonCanvas: document.getElementById('reveal-dragon-canvas'),
       revealTierBadge: document.getElementById('reveal-tier-badge'),
       revealPts: document.getElementById('reveal-pts'),
@@ -145,6 +147,7 @@ class LongtengApp {
     this.timerInterval = null;
     this.bannerTimeout = null;
     this.toastTimeout = null;
+    this.climbTimeout = null;
     this.bestiaryCanvases = [];
 
     this.session = null;
@@ -692,12 +695,25 @@ class LongtengApp {
     this.world.summonDragon(tier.id, tier.meters);
     this.world.setTargetAltitude(this.session.altitude, true);
 
+    if (tier.meters > 0 && this.els.hudAltitude) {
+      this.els.hudAltitude.classList.remove('is-climbing');
+      void this.els.hudAltitude.offsetWidth;
+      this.els.hudAltitude.classList.add('is-climbing');
+      clearTimeout(this.climbTimeout);
+      this.climbTimeout = setTimeout(() => {
+        this.els.hudAltitude.classList.remove('is-climbing');
+      }, 1200);
+    }
+
     this.renderRoundReveal(prompt, matchedAnswer, tier, status);
     this.switchView('reveal');
   }
 
   renderRoundReveal(prompt, matchedAnswer, tier, status) {
     this.revealTierId = tier.id;
+    if (this.els.revealDragonBox) {
+      this.els.revealDragonBox.classList.toggle('is-rare', tier.points >= 60);
+    }
     this.els.revealTierBadge.textContent = `${tier.tierLabel.toUpperCase()} · ${tier.hanzi}`;
     this.els.revealTierBadge.className = `pixel-tag ${tier.tagClass}`;
     this.els.revealPts.textContent = `+${tier.points} pts · +${tier.meters} m`;
@@ -943,12 +959,19 @@ class LongtengApp {
 
   showBiomeBanner(biome) {
     soundFX.playBiomeUnlock();
+    const banner = this.els.biomeBanner;
+    banner.style.setProperty('--biome-accent', biome.accent || '#f4c542');
+    if (this.els.biomeBannerKicker) {
+      this.els.biomeBannerKicker.textContent = `Nouveau monde · ${biome.minAlt.toLocaleString('fr-FR')} m+`;
+    }
     this.els.biomeBannerTitle.textContent = `${biome.hanzi} · ${biome.name}`;
-    this.els.biomeBanner.classList.remove('hidden');
+    banner.classList.remove('hidden');
+    // Restart banner animation cleanly on consecutive transitions
+    void banner.offsetWidth;
     clearTimeout(this.bannerTimeout);
     this.bannerTimeout = setTimeout(() => {
-      this.els.biomeBanner.classList.add('hidden');
-    }, 3200);
+      banner.classList.add('hidden');
+    }, 3400);
   }
 
   showToast(msg) {
