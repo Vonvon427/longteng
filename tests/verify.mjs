@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { PROMPTS } from '../js/prompts.js';
-import { matchAnswer, getDailyPrompts, getFreePrompts, pickRareExamples } from '../js/matcher.js';
+import { matchAnswer, getSuggestions, getDailyPrompts, getFreePrompts, pickRareExamples } from '../js/matcher.js';
 import { DRAGON_TIERS, getDragonTierByPoints } from '../js/dragons.js';
 import { BIOMES, getBiomeForAltitude } from '../js/biomes.js';
 
 console.log(`Loaded ${PROMPTS.length} prompts.`);
-assert.ok(PROMPTS.length >= 40, `Expected at least 40 prompts, got ${PROMPTS.length}`);
+assert.ok(PROMPTS.length >= 84, `Expected at least 84 prompts, got ${PROMPTS.length}`);
 
 const vocabCount = PROMPTS.filter((p) => p.category === 'vocab').length;
 const cultureCount = PROMPTS.filter((p) => p.category === 'culture').length;
 console.log(`Categories -> vocab: ${vocabCount}, culture: ${cultureCount}`);
-assert.ok(vocabCount >= 20, `Expected >= 20 vocab prompts, got ${vocabCount}`);
-assert.ok(cultureCount >= 20, `Expected >= 20 culture prompts, got ${cultureCount}`);
+assert.ok(vocabCount >= 40, `Expected >= 40 vocab prompts, got ${vocabCount}`);
+assert.ok(cultureCount >= 40, `Expected >= 40 culture prompts, got ${cultureCount}`);
 
 const seenIds = new Set();
 let totalAnswers = 0;
@@ -21,6 +21,9 @@ for (const prompt of PROMPTS) {
   assert.ok(prompt.id && !seenIds.has(prompt.id), `Duplicate or missing prompt id: ${prompt.id}`);
   seenIds.add(prompt.id);
   assert.ok(prompt.question && prompt.hint, `Missing question/hint on ${prompt.id}`);
+  assert.ok(prompt.hint.length <= 72, `Hint too long (${prompt.hint.length} chars) on ${prompt.id}: ${prompt.hint}`);
+  assert.ok(!/hanzi\s+ou\s+pinyin/i.test(prompt.hint), `Redundant format prefix in hint on ${prompt.id}: ${prompt.hint}`);
+  assert.ok(!prompt.hint.includes('...'), `Multi-example ellipsis found in hint on ${prompt.id}: ${prompt.hint}`);
   assert.ok(Array.isArray(prompt.answers) && prompt.answers.length > 0, `Empty answers on ${prompt.id}`);
 
   const tierPresence = new Set();
@@ -29,6 +32,8 @@ for (const prompt of PROMPTS) {
     assert.ok(typeof ans.pinyin === 'string' && ans.pinyin.trim().length > 0, `Empty pinyin in ${prompt.id}`);
     assert.ok(typeof ans.fr === 'string' && ans.fr.trim().length > 0, `Empty fr in ${prompt.id}`);
     assert.ok(requiredTiers.includes(ans.points), `Invalid tier ${ans.points} in ${prompt.id}/${ans.hanzi}`);
+    const selfMatch = matchAnswer(prompt, ans.hanzi, { allowFrench: false });
+    assert.ok(selfMatch.matched && selfMatch.answer.hanzi === ans.hanzi, `Self-match failed in ${prompt.id} for ${ans.hanzi}`);
     tierPresence.add(ans.points);
     totalAnswers++;
   }
@@ -39,7 +44,7 @@ for (const prompt of PROMPTS) {
 }
 
 console.log(`Total graded answers across all prompts: ${totalAnswers}`);
-assert.ok(totalAnswers >= 1750, `Expected >= 1750 total answers, got ${totalAnswers}`);
+assert.ok(totalAnswers >= 2400, `Expected >= 2400 total answers, got ${totalAnswers}`);
 
 // Test BiangBiang noodles aliases, Hanzi, and French wrappers
 const dishesPrompt = PROMPTS.find((p) => p.id === 'cul-dishes-noodles');
@@ -164,4 +169,31 @@ assert.equal(getDragonTierByPoints(100).id, 'huanglong');
 assert.equal(getBiomeForAltitude(0).id, 'jiangnan');
 assert.equal(getBiomeForAltitude(6500).id, 'tiangong');
 
-console.log('ALL V2 VERIFICATION CHECKS PASSED!');
+// Test V3 autocomplete suggestions (getSuggestions)
+const sugBiang = getSuggestions(dishesPrompt, 'biang', { allowFrench: true });
+assert.ok(sugBiang.length >= 1 && sugBiang.length <= 5, 'biang suggestions length within 1..5');
+assert.ok(sugBiang.some((s) => s.hanzi === 'BiangBiang面' && s.isTypoFallback === false), 'biang includes BiangBiang面');
+
+const sugOranFr = getSuggestions(luckyPrompt, 'oran', { allowFrench: true });
+assert.ok(sugOranFr.length >= 1 && sugOranFr.some((s) => s.hanzi === '橘子'), 'oran includes 橘子 when allowFrench=true');
+const sugOranNoFr = getSuggestions(luckyPrompt, 'oran', { allowFrench: false });
+assert.deepEqual(sugOranNoFr, [], 'oran returns [] when allowFrench=false');
+
+const sugEight = getSuggestions(luckyPrompt, '8', { allowFrench: true });
+assert.ok(sugEight.length >= 1 && sugEight.some((s) => s.hanzi === '八'), '8 suggests 八');
+
+const sugCat = getSuggestions(animalPrompt, '猫', { allowFrench: false });
+assert.ok(sugCat.length >= 1 && sugCat.length <= 5 && sugCat[0].hanzi === '猫', '猫 suggests 猫 first');
+for (const item of sugCat) {
+  assert.equal(item.fr, null, 'French translation hidden when allowFrench=false');
+  assert.equal('points' in item, false, 'Suggestion must not expose points');
+  assert.equal('tier' in item, false, 'Suggestion must not expose tier');
+}
+
+const sugTypo = getSuggestions(luckyPrompt, 'mandarime', { allowFrench: true });
+assert.ok(sugTypo.length >= 1 && sugTypo.length <= 3, 'Typo fallback returns 1..3 items');
+assert.ok(sugTypo.some((s) => s.hanzi === '橘子' && s.isTypoFallback === true), 'mandarime suggests 橘子 with isTypoFallback=true');
+
+assert.deepEqual(getSuggestions(animalPrompt, 'a', { allowFrench: true }), [], 'Single Latin letter returns []');
+
+console.log('ALL V3 VERIFICATION CHECKS PASSED!');

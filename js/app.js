@@ -6,6 +6,7 @@ import { WorldRenderer } from './renderer.js';
 import { soundFX } from './audio.js';
 import {
   matchAnswer,
+  getSuggestions,
   pickRareExamples,
   getDailyPrompts,
   getFreePrompts,
@@ -108,6 +109,7 @@ class LongtengApp {
       promptQuestion: document.getElementById('prompt-question'),
       promptHint: document.getElementById('prompt-hint'),
       answerForm: document.getElementById('answer-form'),
+      autocompleteList: document.getElementById('autocomplete-list'),
       answerInput: document.getElementById('answer-input'),
       btnSubmit: document.getElementById('btn-submit'),
       inputFeedback: document.getElementById('input-feedback'),
@@ -138,6 +140,8 @@ class LongtengApp {
 
     this.currentView = 'home';
     this.isComposing = false;
+    this.suggestions = [];
+    this.activeSuggestionIdx = -1;
     this.timerInterval = null;
     this.bannerTimeout = null;
     this.toastTimeout = null;
@@ -260,22 +264,52 @@ class LongtengApp {
       this.startGame('free');
     });
 
-    // Chinese IME composition tracking (prevents Enter from prematurely submitting)
+    // Chinese IME composition tracking & autocomplete navigation
     this.els.answerInput.addEventListener('compositionstart', () => {
       this.isComposing = true;
     });
     this.els.answerInput.addEventListener('compositionend', () => {
       this.isComposing = false;
+      this.renderSuggestions();
+    });
+    this.els.answerInput.addEventListener('input', () => {
+      if (this.isComposing) return;
+      this.renderSuggestions();
     });
     this.els.answerInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && (e.isComposing || this.isComposing || e.keyCode === 229)) {
         e.preventDefault();
+        return;
+      }
+      if (!this.suggestions.length || this.els.autocompleteList.classList.contains('hidden')) {
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIdx = (this.activeSuggestionIdx + 1) % this.suggestions.length;
+        this.updateActiveSuggestion(nextIdx);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIdx = this.activeSuggestionIdx <= 0
+          ? this.suggestions.length - 1
+          : this.activeSuggestionIdx - 1;
+        this.updateActiveSuggestion(prevIdx);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        this.hideSuggestions();
+      } else if (e.key === 'Enter' && this.activeSuggestionIdx >= 0) {
+        const chosen = this.suggestions[this.activeSuggestionIdx];
+        if (chosen) {
+          e.preventDefault();
+          this.acceptSuggestion(chosen);
+        }
       }
     });
 
     this.els.answerForm.addEventListener('submit', (e) => {
       e.preventDefault();
       if (this.isComposing) return;
+      this.hideSuggestions();
       this.handleSubmitAnswer();
     });
 
@@ -356,6 +390,7 @@ class LongtengApp {
 
   goHome() {
     this.stopTimer();
+    this.hideSuggestions();
     this.session = null;
     this.refreshHomeStats();
     this.world.snapAltitude(0);
@@ -417,10 +452,9 @@ class LongtengApp {
       : 'Tape en 汉字 ou pinyin...';
 
     this.els.promptQuestion.textContent = prompt.question;
-    this.els.promptHint.textContent = allowFr
-      ? prompt.hint.replace('Hanzi ou Pinyin', 'Hanzi, Pinyin ou Français')
-      : prompt.hint;
+    this.els.promptHint.textContent = prompt.hint;
     this.els.answerInput.value = '';
+    this.hideSuggestions();
     this.els.inputFeedback.textContent = '';
     this.els.inputFeedback.className = 'input-feedback';
 
@@ -511,9 +545,115 @@ class LongtengApp {
     this.els.answerInput.focus();
   }
 
+  hideSuggestions() {
+    this.suggestions = [];
+    this.activeSuggestionIdx = -1;
+    if (this.els.autocompleteList) {
+      this.els.autocompleteList.innerHTML = '';
+      this.els.autocompleteList.classList.add('hidden');
+    }
+    if (this.els.answerInput) {
+      this.els.answerInput.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  updateActiveSuggestion(idx) {
+    this.activeSuggestionIdx = idx;
+    const items = this.els.autocompleteList.querySelectorAll('.autocomplete-item');
+    items.forEach((el, i) => {
+      const active = i === idx;
+      el.classList.toggle('is-active', active);
+      el.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) {
+        this.els.answerInput.setAttribute('aria-activedescendant', el.id);
+      }
+    });
+    if (idx < 0 || idx >= items.length) {
+      this.els.answerInput.removeAttribute('aria-activedescendant');
+    }
+  }
+
+  acceptSuggestion(suggestion) {
+    if (!suggestion) return;
+    this.els.answerInput.value = suggestion.submitValue;
+    this.hideSuggestions();
+    this.handleSubmitAnswer();
+  }
+
+  renderSuggestions() {
+    if (!this.session || this.currentView !== 'play' || this.isComposing) return;
+    const prompt = this.session.prompts[this.session.roundIdx];
+    const allowFr = this.isFrenchAllowed(prompt);
+    const list = getSuggestions(prompt, this.els.answerInput.value, {
+      allowFrench: allowFr,
+      limit: 5,
+    });
+
+    if (!list.length) {
+      this.hideSuggestions();
+      return;
+    }
+
+    this.suggestions = list;
+    this.activeSuggestionIdx = -1;
+    this.els.answerInput.removeAttribute('aria-activedescendant');
+
+    const box = this.els.autocompleteList;
+    box.innerHTML = '';
+
+    const hasTypoFallback = list.some((s) => s.isTypoFallback);
+    const cue = document.createElement('div');
+    cue.className = 'autocomplete-cue';
+    cue.textContent = hasTypoFallback
+      ? 'Orthographe proche — touche pour valider'
+      : 'Suggestions — touche pour valider';
+    box.appendChild(cue);
+
+    list.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'autocomplete-item';
+      btn.id = `ac-opt-${idx}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', 'false');
+
+      const primary = document.createElement('span');
+      primary.className = 'autocomplete-primary';
+      primary.textContent = item.hanzi;
+      btn.appendChild(primary);
+
+      const secondary = document.createElement('span');
+      secondary.className = 'autocomplete-secondary';
+      secondary.textContent = item.fr ? `${item.pinyin} · ${item.fr}` : item.pinyin;
+      btn.appendChild(secondary);
+
+      if (item.isTypoFallback) {
+        const tag = document.createElement('span');
+        tag.className = 'autocomplete-typo-tag';
+        tag.textContent = 'proche';
+        btn.appendChild(tag);
+      }
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        this.acceptSuggestion(item);
+      });
+      btn.addEventListener('click', (e) => {
+        if (e.detail === 0) {
+          this.acceptSuggestion(item);
+        }
+      });
+
+      box.appendChild(btn);
+    });
+
+    box.classList.remove('hidden');
+  }
+
   finishRound(matchedAnswer, status) {
     if (!this.session || this.currentView !== 'play') return;
     this.stopTimer();
+    this.hideSuggestions();
     this.els.answerInput.blur();
 
     const prompt = this.session.prompts[this.session.roundIdx];
@@ -748,7 +888,7 @@ class LongtengApp {
 
       card.innerHTML = `
         <div class="bestiary-canvas-wrap">
-          <canvas class="bestiary-canvas" width="260" height="136"></canvas>
+          <canvas class="bestiary-canvas" width="188" height="98"></canvas>
         </div>
         <div class="bestiary-head">
           <h3 class="bestiary-name"></h3>

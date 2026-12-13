@@ -13,7 +13,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-dishes-noodles',
     category: 'culture',
     question: 'Nomme un plat ou une spécialité de nouilles chinoises',
-    hint: 'Hanzi ou Pinyin · ex: jiaozi, baozi, canard laqué, biangbiang...',
+    hint: 'Plats régionaux ou nouilles artisanales (ex. biangbiang)',
     answers: [
       a('炒饭', 'chǎofàn', 'riz sauté', 10, { trad: '炒飯', aliases: ['chaofan'], frAliases: ['riz cantonnais', 'riz frit'] }),
       a('饺子', 'jiǎozi', 'raviolis chinois', 10, { trad: '餃子', aliases: ['jiaozi'], frAliases: ['ravioli', 'gyoza'] }),
@@ -59,7 +59,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-cities',
     category: 'culture',
     question: 'Nomme une ville de Chine',
-    hint: 'Hanzi ou Pinyin · Pékin, Shanghai, Xi’an, Chengdu, Lhassa...',
+    hint: 'Métropoles, capitales anciennes ou ports chinois',
     answers: [
       a('北京', 'Běijīng', 'Pékin', 10, { frAliases: ['pekin'] }),
       a('上海', 'Shànghǎi', 'Shanghai', 10),
@@ -101,7 +101,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-provinces',
     category: 'culture',
     question: 'Nomme une province ou région de Chine',
-    hint: 'Hanzi ou Pinyin · Sichuan, Yunnan, Tibet, Shandong...',
+    hint: 'Provinces, régions autonomes ou municipalités',
     answers: [
       a('四川', 'Sìchuān', 'Sichuan', 10),
       a('广东', 'Guǎngdōng', 'Guangdong', 10, { trad: '廣東', frAliases: ['canton'] }),
@@ -138,7 +138,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-dynasties',
     category: 'culture',
     question: 'Nomme une dynastie impériale chinoise',
-    hint: 'Hanzi ou Pinyin · Han, Tang, Song, Ming, Qing...',
+    hint: 'Lignées impériales de l’Antiquité aux Qing',
     answers: [
       a('汉朝', 'Hàncháo', 'dynastie Han (-206 à 220)', 10, { trad: '漢朝', aliases: ['han'], frAliases: ['han', 'les han'] }),
       a('唐朝', 'Tángcháo', 'dynastie Tang (618–907, âge d’or)', 10, { aliases: ['tang'], frAliases: ['tang', 'les tang'] }),
@@ -168,7 +168,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-festivals',
     category: 'culture',
     question: 'Nomme une fête traditionnelle chinoise',
-    hint: 'Hanzi ou Pinyin · Nouvel An, Fête des lanternes, Mi-Automne...',
+    hint: 'Fêtes du calendrier lunaire ou traditions annuelles',
     answers: [
       a('春节', 'Chūnjié', 'Nouvel An chinois (Fête du Printemps)', 10, { trad: '春節', aliases: ['guonian', 'xinnian'], frAliases: ['nouvel an', 'nouvel an chinois', 'fete du printemps'] }),
       a('中秋节', 'Zhōngqiūjié', 'Fête de la Mi-Automne (gâteaux de lune)', 30, { trad: '中秋節', aliases: ['zhongqiu'], frAliases: ['mi automne', 'fete de la lune', 'lune'] }),
@@ -193,7 +193,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-monuments',
     category: 'culture',
     question: 'Nomme un monument ou site célèbre de Chine',
-    hint: 'Hanzi ou Pinyin · Grande Muraille, Cité Interdite, Potala...',
+    hint: 'Palais, temples, sites historiques ou œuvres majeures',
     answers: [
       a('长城', 'Chángchéng', 'La Grande Muraille', 10, { trad: '長城', aliases: ['wanli changcheng'], frAliases: ['muraille de chine', 'grande muraille'] }),
       a('故宫', 'Gùgōng', 'La Cité Interdite', 10, { trad: '故宮', aliases: ['zijincheng'], frAliases: ['cite interdite'] }),
@@ -224,7 +224,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-zodiac',
     category: 'culture',
     question: 'Nomme l’un des 12 animaux du zodiaque chinois (生肖)',
-    hint: 'Hanzi ou Pinyin · Rat, Buffle, Tigre, Lapin, Dragon...',
+    hint: 'L’un des 12 signes astrologiques chinois',
     answers: [
       a('鼠', 'shǔ', 'Rat (1er signe)', 10, { aliases: ['laoshu'], frAliases: ['souris'] }),
       a('虎', 'hǔ', 'Tigre (3e signe)', 10, { aliases: ['laohu'] }),
@@ -250,7 +250,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-arts-instruments',
     category: 'culture',
     question: 'Nomme un art traditionnel ou instrument de musique chinois',
-    hint: 'Hanzi ou Pinyin · Calligraphie, Kung-fu, Taiji, Erhu, Guzheng...',
+    hint: 'Arts classiques ou instruments traditionnels (ex. èrhú)',
     answers: [
       a('功夫', 'gōngfu', 'kung-fu / arts martiaux', 10, { aliases: ['kungfu', 'wushu'], frAliases: ['kung fu'] }),
       a('书法', 'shūfǎ', 'calligraphie', 10, { trad: '書法' }),
@@ -282,7 +282,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-teas',
     category: 'culture',
     question: 'Nomme un thé chinois célèbre (ou une variété de thé)',
-    hint: 'Hanzi ou Pinyin · Thé vert, Oolong, Jasmin, Longjing, Pu’er...',
+    hint: 'Familles de thé ou crus renommés de Chine',
     answers: [
       a('绿茶', 'lǜchá', 'thé vert', 10, { trad: '綠茶', aliases: ['lvcha', 'lucha'] }),
       a('红茶', 'hóngchá', 'thé noir (rouge en Chine)', 10, { trad: '紅茶', frAliases: ['the rouge', 'the noir'] }),
@@ -311,7 +311,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-geography',
     category: 'culture',
     question: 'Nomme un fleuve, un lac ou une montagne célèbre de Chine',
-    hint: 'Hanzi ou Pinyin · Yangtsé, Fleuve Jaune, Everest (Qomolangma)...',
+    hint: 'Grands cours d’eau, lacs ou sommets sacrés',
     answers: [
       a('黄河', 'Huánghé', 'Le Fleuve Jaune', 10, { trad: '黃河', frAliases: ['fleuve jaune'] }),
       a('长江', 'Chángjiāng', 'Le Yangtsé (Fleuve Bleu)', 10, { trad: '長江', aliases: ['yangzi', 'yangzijiang'], frAliases: ['yangtse', 'fleuve bleu', 'yangzi'] }),
@@ -341,7 +341,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-figures',
     category: 'culture',
     question: 'Nomme une figure historique ou mythologique chinoise',
-    hint: 'Hanzi ou Pinyin · Confucius, Mulan, Sun Wukong, Bruce Lee...',
+    hint: 'Sages, héros légendaires, empereurs ou artistes',
     answers: [
       a('孔子', 'Kǒngzǐ', 'Confucius', 10, { aliases: ['kongfuzi', 'confucius'] }),
       a('毛泽东', 'Máo Zédōng', 'Mao Zedong', 10, { trad: '毛澤東', aliases: ['mao'] }),
@@ -373,7 +373,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-brands-modern',
     category: 'culture',
     question: 'Nomme une marque, appli ou icône tech chinoise',
-    hint: 'Hanzi ou Pinyin · WeChat (Weixin), TikTok (Douyin), BYD, Xiaomi...',
+    hint: 'Géants numériques, constructeurs ou marques de Chine',
     answers: [
       a('华为', 'Huáwèi', 'Huawei', 10, { trad: '華為', aliases: ['huawei'] }),
       a('小米', 'Xiǎomǐ', 'Xiaomi (« petit riz »)', 10, { aliases: ['xiaomi'] }),
@@ -407,7 +407,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-condiments',
     category: 'culture',
     question: 'Nomme un ingrédient ou condiment de la cuisine chinoise',
-    hint: 'Hanzi ou Pinyin · Sauce soja, gingembre, ail, poivre du Sichuan...',
+    hint: 'Épices, sauces ou aromates de la table chinoise',
     answers: [
       a('盐', 'yán', 'sel', 10, { trad: '鹽' }),
       a('糖', 'táng', 'sucre', 10),
@@ -439,7 +439,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-snacks-desserts',
     category: 'culture',
     question: 'Nomme une douceur, pâtisserie ou snack de rue chinois',
-    hint: 'Hanzi ou Pinyin · Gâteau de lune, tangyuan, zongzi, tanghulu...',
+    hint: 'Pâtisseries lunaires ou en-cas de rue (ex. bāozi)',
     answers: [
       a('月饼', 'yuèbǐng', 'gâteau de lune', 10, { trad: '月餅' }),
       a('豆腐', 'dòufu', 'tofu', 10, { aliases: ['tofu'] }),
@@ -467,7 +467,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-chengyu',
     category: 'culture',
     question: 'Donne un chengyu (成语, proverbe en 4 caractères) ou vœu célèbre',
-    hint: 'Hanzi ou Pinyin · ex: 恭喜发财, 马马虎虎, 画蛇添足...',
+    hint: 'Proverbes en 4 caractères ou vœux (ex. mǎmǎhūhū)',
     answers: [
       a('恭喜发财', 'gōngxǐ fācái', 'félicitations et prospérité (Nouvel An)', 10, { trad: '恭喜發財', aliases: ['gongxifacai'] }),
       a('马马虎虎', 'mǎmǎhūhū', 'couci-couça (« cheval-cheval tigre-tigre »)', 10, { trad: '馬馬虎虎', aliases: ['mamahuhu'], frAliases: ['couci couca', 'comme ci comme ca'] }),
@@ -495,7 +495,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-symbols-lucky',
     category: 'culture',
     question: 'Nomme un symbole porte-bonheur ou élément traditionnel chinois',
-    hint: 'Hanzi ou Pinyin · Chiffre 8, Orange, Rouge, Dragon, Enveloppe rouge, Yin-Yang...',
+    hint: 'Chiffres fastes, couleurs, fruits ou porte-bonheurs',
     answers: [
       a('龙', 'lóng', 'dragon impérial', 10, { trad: '龍', frAliases: ['dragon'] }),
       a('福', 'fú', 'bonheur / chance (collé à l’envers sur les portes !)', 10, { aliases: ['fuqi'], frAliases: ['fu', 'caractere fu', 'bonheur a lenvers'] }),
@@ -553,7 +553,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-philosophy-wuxia',
     category: 'culture',
     question: 'Nomme un concept philosophique, taoïste ou d’arts martiaux chinois',
-    hint: 'Hanzi ou Pinyin · Dao, Qi, Yin-Yang, Wuxia, Zen, Kung-fu...',
+    hint: 'Courants de pensée, principes ou wuxia (ex. Dào)',
     answers: [
       a('道', 'dào', 'le Dao (la Voie)', 10, { aliases: ['daojia', 'daojiao', 'tao'], frAliases: ['tao', 'taoisme', 'voie'] }),
       a('气', 'qì', 'le Qi (souffle vital)', 10, { trad: '氣', frAliases: ['chi', 'souffle vital'] }),
@@ -583,7 +583,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-dragons-myth',
     category: 'culture',
     question: 'Donne un dragon mythologique ou terme lié aux dragons en chinois',
-    hint: 'Hanzi ou Pinyin · Dragon Azur, Dragon des Rivières, Perle du Dragon...',
+    hint: 'Dragons des mythes ou expressions draconiques',
     answers: [
       a('龙', 'lóng', 'dragon', 10, { trad: '龍' }),
       a('恐龙', 'kǒnglóng', 'dinosaure (« dragon terrible »)', 10, { trad: '恐龍', frAliases: ['dinosaure'] }),
@@ -609,7 +609,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-architecture',
     category: 'culture',
     question: 'Nomme un type d’édifice ou élément d’architecture chinoise',
-    hint: 'Hanzi ou Pinyin · Pagode, palais, pavillon, pont, temple...',
+    hint: 'Bâtiments impériaux, toitures ou habitats régionaux',
     answers: [
       a('桥', 'qiáo', 'pont', 10, { trad: '橋' }),
       a('门', 'mén', 'porte', 10, { trad: '門' }),
@@ -637,7 +637,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-writing-books',
     category: 'culture',
     question: 'Nomme un terme lié à l’écriture, la langue ou la littérature chinoise',
-    hint: 'Hanzi ou Pinyin · Hanzi, Pinyin, Poésie Tang, Les 4 Grands Romans...',
+    hint: 'Calligraphie, classiques littéraires ou linguistique',
     answers: [
       a('汉字', 'hànzì', 'caractères chinois', 10, { trad: '漢字' }),
       a('拼音', 'pīnyīn', 'pinyin (transcription phonétique)', 10),
@@ -666,7 +666,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-inventions',
     category: 'culture',
     question: 'Nomme une grande invention ou découverte chinoise (ou ancienne)',
-    hint: 'Hanzi ou Pinyin · Papier, boussole, poudre, imprimerie, porcelaine, soie...',
+    hint: 'Grandes découvertes et techniques de la Chine antique',
     answers: [
       a('纸', 'zhǐ', 'papier', 10, { trad: '紙', aliases: ['zaozhishu'] }),
       a('丝绸', 'sīchóu', 'soie', 10, { trad: '絲綢', aliases: ['sichouzhilu'] }),
@@ -694,7 +694,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-chinese-arts-film',
     category: 'culture',
     question: 'Nomme un film chinois, réalisateur ou œuvre célèbre d’Asie sinophone',
-    hint: 'Hanzi ou Pinyin · Tigre et Dragon, Nezha, Zhang Yimou, Wong Kar-wai...',
+    hint: 'Cinéma chinois, cinéastes ou classiques cultes',
     answers: [
       a('功夫', 'Gōngfu', 'Crazy Kung-Fu (Kung Fu Hustle)', 10, { aliases: ['kungfu'], frAliases: ['crazy kung fu', 'kung fu hustle'] }),
       a('花木兰', 'Huā Mùlán', 'Mulan', 30, { trad: '花木蘭', aliases: ['mulan'] }),
@@ -720,7 +720,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-chinese-sports-legends',
     category: 'culture',
     question: 'Nomme un sport traditionnel, jeu ou champion chinois célèbre',
-    hint: 'Hanzi ou Pinyin · Yao Ming, Ping-pong, Xiangqi, Mah-jong, Weiqi...',
+    hint: 'Sports nationaux, jeux de plateau ou champions',
     answers: [
       a('乒乓球', 'pīngpāngqiú', 'ping-pong (sport roi en Chine)', 10, { aliases: ['pingpang'], frAliases: ['tennis de table'] }),
       a('武术', 'wǔshù', 'wushu', 10, { trad: '武術' }),
@@ -748,7 +748,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-silk-road',
     category: 'culture',
     question: 'Nomme une étape, marchandise ou merveille de la Route de la Soie (丝绸之路)',
-    hint: 'Hanzi ou Pinyin · Soie, thé, porcelaine, Dunhuang, Xi’an, chameau...',
+    hint: 'Étapes caravanières, oasis ou trésors échangés',
     answers: [
       a('丝绸', 'sīchóu', 'soie', 10, { trad: '絲綢' }),
       a('茶', 'chá', 'thé', 10),
@@ -776,7 +776,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-space-science',
     category: 'culture',
     question: 'Nomme un programme spatial, satellite ou exploit scientifique chinois',
-    hint: 'Hanzi ou Pinyin · Chang’e, Shenzhou, Tiangong, BeiDou, FAST...',
+    hint: 'Missions spatiales, fusées ou figures scientifiques',
     answers: [
       a('中国航天', 'Zhōngguó Hángtiān', 'Programme spatial chinois', 10, { trad: '中國航天', aliases: ['hangtian'] }),
       a('太空', 'tàikōng', 'l’espace extra-atmosphérique', 10, { frAliases: ['espace'] }),
@@ -803,7 +803,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-music-pop',
     category: 'culture',
     question: 'Nomme un chanteur, groupe, style musical ou chanson célèbre en chinois',
-    hint: 'Hanzi ou Pinyin · Jay Chou (Zhou Jielun), Teresa Teng, C-pop, Jasmine...',
+    hint: 'C-pop, opéra classique ou airs célèbres',
     answers: [
       a('周杰伦', 'Zhōu Jiélún', 'Jay Chou (roi de la mandopop)', 10, { trad: '周杰倫', aliases: ['jaychou', 'zhoujielun'], frAliases: ['jay chou'] }),
       a('流行音乐', 'liúxíng yīnyuè', 'musique pop (C-pop)', 10, { trad: '流行音樂', aliases: ['cpop', 'liuxing yinyue'], frAliases: ['cpop', 'mandopop'] }),
@@ -830,7 +830,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-mythical-creatures',
     category: 'culture',
     question: 'Nomme une créature mythologique chinoise',
-    hint: 'Hanzi ou Pinyin · Dragon, Phénix, Qilin, Pixiu, Renard à 9 queues...',
+    hint: 'Bêtes célestes, esprits ou gardiens des légendes',
     answers: [
       a('龙', 'lóng', 'Dragon chinois', 10, { trad: '龍', frAliases: ['dragon'] }),
       a('凤凰', 'fènghuáng', 'Phénix chinois (Fenghuang)', 10, { trad: '鳳凰', frAliases: ['phenix'] }),
@@ -857,7 +857,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-martial-weapons',
     category: 'culture',
     question: 'Nomme une arme traditionnelle des arts martiaux ou du Wuxia chinois',
-    hint: 'Hanzi ou Pinyin · Épée (Jian), Sabre (Dao), Bâton, Lance, Nunchaku...',
+    hint: 'Armes longues, lames ou armes secrètes du kung-fu',
     answers: [
       a('剑', 'jiàn', 'épée droite à double tranchant (Jian)', 10, { trad: '劍', frAliases: ['epee'] }),
       a('刀', 'dāo', 'sabre courbe (Dao)', 10, { frAliases: ['sabre'] }),
@@ -882,7 +882,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-festive-foods',
     category: 'culture',
     question: 'Nomme un mets ou aliment symbolique des fêtes chinoises',
-    hint: 'Hanzi ou Pinyin · Raviolis, Poisson, Nouilles de longévité, Gâteau de lune, Mandarine...',
+    hint: 'Mets porte-bonheur servis aux grandes célébrations',
     answers: [
       a('饺子', 'jiǎozi', 'raviolis en forme de lingots (Nouvel An)', 10, { trad: '餃子', frAliases: ['raviolis'] }),
       a('月饼', 'yuèbǐng', 'gâteau de lune (Mi-Automne)', 10, { trad: '月餅' }),
@@ -907,7 +907,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-chinese-alcohols',
     category: 'culture',
     question: 'Nomme une boisson emblématique, thé ou alcool traditionnel de Chine',
-    hint: 'Hanzi ou Pinyin · Thé vert, Baijiu, Maotai, Tsingtao, Lait de soja...',
+    hint: 'Thés, laits végétaux, bières ou alcools de grain',
     answers: [
       a('茶', 'chá', 'thé chinois', 10),
       a('绿茶', 'lǜchá', 'thé vert', 10, { trad: '綠茶', aliases: ['lvcha', 'lucha'] }),
@@ -931,7 +931,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-gardens-nature',
     category: 'culture',
     question: 'Nomme un jardin, parc national ou site naturel classé de Chine',
-    hint: 'Hanzi ou Pinyin · Guilin, Zhangjiajie, Jiuzhaigou, Jardins de Suzhou...',
+    hint: 'Jardins classiques ou paysages spectaculaires',
     answers: [
       a('桂林', 'Guìlín', 'Pics karstiques de Guilin', 10),
       a('西湖', 'Xīhú', 'Lac de l’Ouest (Hangzhou)', 10, { frAliases: ['lac de louest'] }),
@@ -956,7 +956,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-silk-crafts',
     category: 'culture',
     question: 'Nomme un objet d’artisanat ou savoir-faire traditionnel chinois',
-    hint: 'Hanzi ou Pinyin · Porcelaine, soie, jade, ombrelle, cerf-volant, éventail...',
+    hint: 'Savoir-faire anciens, céramiques ou broderies',
     answers: [
       a('瓷器', 'cíqì', 'porcelaine', 10),
       a('丝绸', 'sīchóu', 'soie', 10, { trad: '絲綢' }),
@@ -982,7 +982,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-medicine-wellness',
     category: 'culture',
     question: 'Nomme une pratique, plante ou notion de médecine chinoise (中医)',
-    hint: 'Hanzi ou Pinyin · Acupuncture, Qi, Yin-Yang, Ginseng, Goji, Tuina...',
+    hint: 'Soins traditionnels, plantes ou théorie du Qi',
     answers: [
       a('气', 'qì', 'Qi (énergie vitale)', 10, { trad: '氣', frAliases: ['chi'] }),
       a('阴阳', 'yīnyáng', 'équilibre Yin et Yang', 10, { trad: '陰陽', frAliases: ['yin yang'] }),
@@ -1010,7 +1010,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-minorities-ethnic',
     category: 'culture',
     question: 'Nomme l’un des 56 groupes ethniques de Chine (民族)',
-    hint: 'Hanzi ou Pinyin · Han, Tibétains, Ouïghours, Mongols, Hui, Miao, Dai...',
+    hint: 'L’une des nationalités reconnues de Chine',
     answers: [
       a('汉族', 'Hànzú', 'les Han (ethnie majoritaire)', 10, { trad: '漢族', aliases: ['han'], frAliases: ['han', 'les han'] }),
       a('藏族', 'Zàngzú', 'Tibétains', 10, { aliases: ['zang'], frAliases: ['tibetain', 'tibetains'] }),
@@ -1035,7 +1035,7 @@ export const CULTURE_PROMPTS = [
     id: 'cul-calendar-cosmology',
     category: 'culture',
     question: 'Nomme un élément cosmologique ou terme du calendrier traditionnel chinois',
-    hint: 'Hanzi ou Pinyin · Cinq Éléments, Calendrier lunaire, Solstices, Année du signe...',
+    hint: 'Termes solaires, cinq éléments ou cycles lunaires',
     answers: [
       a('农历', 'nónglì', 'calendrier lunaire / agricole chinois', 10, { trad: '農曆', aliases: ['yinli', '阴历'], frAliases: ['calendrier lunaire', 'calendrier chinois'] }),
       a('五行', 'Wǔxíng', 'les Cinq Éléments (Métal, Bois, Eau, Feu, Terre)', 10, { frAliases: ['cinq elements', '5 elements'] }),

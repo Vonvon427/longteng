@@ -43,8 +43,8 @@ export class WorldRenderer {
     this.canvas.height = h;
     this.ctx.imageSmoothingEnabled = false;
 
-    // Choose fine virtual pixel width so dragons and biomes look crisp & detailed
-    const targetVirtualWidth = w >= 900 ? 360 : w >= 600 ? 288 : 230;
+    // Choose virtual pixel width so cubic pixel art looks crisp & balanced
+    const targetVirtualWidth = w >= 900 ? 320 : w >= 600 ? 256 : 200;
     const scale = w / targetVirtualWidth;
     this.vw = Math.max(160, Math.round(w / scale));
     this.vh = Math.max(160, Math.round(h / scale));

@@ -65,7 +65,7 @@
       <section id="view-home" class="panel scroll-card view-active" aria-labelledby="home-title">
         <div class="home-hero">
           <div class="home-emblem-wrap">
-            <canvas id="home-dragon-canvas" width="260" height="136" aria-label="Dragon pixel art"></canvas>
+            <canvas id="home-dragon-canvas" width="188" height="98" aria-label="Dragon pixel art"></canvas>
           </div>
           <div class="home-heading">
             <p class="kicker-zh" lang="zh-Hans">一字千钧 · 飞龙在天</p>
@@ -162,6 +162,7 @@
         <p id="prompt-hint" class="prompt-hint"></p>
 
         <form id="answer-form" class="answer-form" novalidate>
+          <div id="autocomplete-list" class="autocomplete-list hidden" role="listbox" aria-label="Suggestions"></div>
           <div class="input-row">
             <input
               id="answer-input"
@@ -174,6 +175,8 @@
               enterkeyhint="send"
               placeholder="Tape ta réponse..."
               aria-label="Ta réponse"
+              aria-autocomplete="list"
+              aria-controls="autocomplete-list"
             >
             <button id="btn-submit" class="btn-primary submit-btn" type="submit">
               Envoyer
@@ -191,7 +194,7 @@
       <section id="view-reveal" class="panel scroll-card hidden" aria-live="polite">
         <div class="reveal-header">
           <div class="reveal-dragon-box">
-            <canvas id="reveal-dragon-canvas" width="260" height="136" aria-label="Dragon invoqué"></canvas>
+            <canvas id="reveal-dragon-canvas" width="188" height="98" aria-label="Dragon invoqué"></canvas>
           </div>
           <div class="reveal-tier-info">
             <div class="reveal-tier-row">
@@ -226,7 +229,7 @@
       <section id="view-summary" class="panel scroll-card hidden" aria-live="polite">
         <div class="summary-hero">
           <div class="summary-dragon-box">
-            <canvas id="summary-dragon-canvas" width="260" height="136" aria-label="Dragon gardien final"></canvas>
+            <canvas id="summary-dragon-canvas" width="188" height="98" aria-label="Dragon gardien final"></canvas>
           </div>
           <div class="summary-stats">
             <span class="pixel-tag tag-gold">ASCENSION TERMINÉE</span>

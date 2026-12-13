@@ -13,7 +13,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-animals',
     category: 'vocab',
     question: 'Nomme un animal en chinois',
-    hint: 'Hanzi ou Pinyin · ex: māo (10 pts) vs chuānshānjiǎ (100 pts)',
+    hint: 'Faune commune ou espèce rare (ex. māo)',
     answers: [
       a('猫', 'māo', 'chat', 10),
       a('狗', 'gǒu', 'chien', 10),
@@ -66,7 +66,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-fruits-veg',
     category: 'vocab',
     question: 'Nomme un fruit ou un légume en chinois',
-    hint: 'Hanzi ou Pinyin · HSK 1 facile ou fruit exotique rare',
+    hint: 'Fruits courants, légumes ou variétés d\'Asie',
     answers: [
       a('苹果', 'píngguǒ', 'pomme', 10, { trad: '蘋果' }),
       a('香蕉', 'xiāngjiāo', 'banane', 10),
@@ -111,7 +111,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-colors',
     category: 'vocab',
     question: 'Nomme une couleur en chinois',
-    hint: 'Hanzi ou Pinyin · Couleurs simples ou nuances impériales',
+    hint: 'Couleurs de base ou nuances traditionnelles',
     answers: [
       a('红', 'hóng', 'rouge', 10, { trad: '紅', aliases: ['hongse'] }),
       a('白', 'bái', 'blanc', 10, { aliases: ['baise'] }),
@@ -148,7 +148,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-drinks',
     category: 'vocab',
     question: 'Nomme une boisson en chinois',
-    hint: 'Hanzi ou Pinyin · Eau, thés, alcools ou boissons modernes',
+    hint: 'Boissons fraîches, thés ou alcools chinois',
     answers: [
       a('水', 'shuǐ', 'eau', 10, { aliases: ['kaishui', 'bingshui'] }),
       a('茶', 'chá', 'thé', 10),
@@ -186,7 +186,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-family',
     category: 'vocab',
     question: 'Nomme un membre de la famille en chinois',
-    hint: 'Hanzi ou Pinyin · Parents proches ou parenté précise',
+    hint: 'Parents proches ou lignée précise (ex. māma)',
     answers: [
       a('妈妈', 'māma', 'maman', 10, { trad: '媽媽', aliases: ['ma', 'muqin'], frAliases: ['mere'] }),
       a('爸爸', 'bàba', 'papa', 10, { aliases: ['ba', 'fuqin'], frAliases: ['pere'] }),
@@ -223,7 +223,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-water-radical',
     category: 'vocab',
     question: 'Donne un mot ou caractère avec la clé de l’eau (氵)',
-    hint: 'Hanzi ou Pinyin · ex: 海 hǎi (mer), 洗 xǐ (laver), 汤 tāng (soupe)',
+    hint: 'Caractères ou mots avec la clé de l’eau 氵 (ex. hǎi)',
     answers: [
       a('海', 'hǎi', 'mer', 10, { aliases: ['dahai'] }),
       a('河', 'hé', 'rivière / fleuve', 10),
@@ -264,7 +264,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-wood-radical',
     category: 'vocab',
     question: 'Donne un mot avec le caractère ou la clé du bois (木)',
-    hint: 'Hanzi ou Pinyin · ex: 树 shù (arbre), 林 lín (bois), 杯 bēi (tasse)',
+    hint: 'Caractères ou mots avec la clé du bois 木 (ex. shù)',
     answers: [
       a('木', 'mù', 'bois', 10, { aliases: ['mutou'] }),
       a('树', 'shù', 'arbre', 10, { trad: '樹' }),
@@ -301,7 +301,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-heart-radical',
     category: 'vocab',
     question: 'Donne un mot contenant la clé du cœur (心 ou 忄)',
-    hint: 'Hanzi ou Pinyin · ex: 想 xiǎng, 爱 ài, 忙 máng, 怕 pà',
+    hint: 'Mots formés avec la clé du cœur 心 / 忄 (ex. ài)',
     answers: [
       a('心', 'xīn', 'cœur / esprit', 10, { aliases: ['kaixin'] }),
       a('想', 'xiǎng', 'penser / vouloir', 10),
@@ -338,7 +338,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-big-da',
     category: 'vocab',
     question: 'Donne un mot composé avec le caractère 大 (dà = grand)',
-    hint: 'Hanzi ou Pinyin · ex: 大家 dàjiā, 大学 dàxué, 大熊猫...',
+    hint: 'Mots composés avec 大 dà (ex. dàjiā)',
     answers: [
       a('大', 'dà', 'grand', 10),
       a('大家', 'dàjiā', 'tout le monde', 10),
@@ -373,7 +373,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-sky-tian',
     category: 'vocab',
     question: 'Donne un mot composé avec 天 (tiān = ciel / jour)',
-    hint: 'Hanzi ou Pinyin · ex: 今天 jīntiān, 天气 tiānqì...',
+    hint: 'Mots composés avec 天 tiān (ex. jīntiān)',
     answers: [
       a('今天', 'jīntiān', 'aujourd’hui', 10),
       a('明天', 'míngtiān', 'demain', 10),
@@ -409,7 +409,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-transport',
     category: 'vocab',
     question: 'Nomme un moyen de transport en chinois',
-    hint: 'Hanzi ou Pinyin · Train, vélo, TGV chinois...',
+    hint: 'Transports urbains, rails, mer ou air (ex. gāotiě)',
     answers: [
       a('车', 'chē', 'voiture / véhicule', 10, { trad: '車', aliases: ['qiche'] }),
       a('飞机', 'fēijī', 'avion', 10, { trad: '飛機' }),
@@ -443,7 +443,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-body',
     category: 'vocab',
     question: 'Nomme une partie du corps en chinois',
-    hint: 'Hanzi ou Pinyin · Main, yeux, tête, cœur...',
+    hint: 'Anatomie externe ou organes du corps',
     answers: [
       a('手', 'shǒu', 'main', 10),
       a('头', 'tóu', 'tête', 10, { trad: '頭' }),
@@ -481,7 +481,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-verbs',
     category: 'vocab',
     question: 'Donne un verbe d’action courant en chinois',
-    hint: 'Hanzi ou Pinyin · Manger, boire, courir, écrire...',
+    hint: 'Actions du quotidien ou verbes expressifs',
     answers: [
       a('吃', 'chī', 'manger', 10),
       a('喝', 'hē', 'boire', 10),
@@ -523,7 +523,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-weather-nature',
     category: 'vocab',
     question: 'Nomme un phénomène météo ou élément naturel en chinois',
-    hint: 'Hanzi ou Pinyin · Soleil, pluie, neige, montagne, nuage...',
+    hint: 'Climat, astres ou reliefs naturels',
     answers: [
       a('太阳', 'tàiyáng', 'soleil', 10, { trad: '太陽' }),
       a('月亮', 'yuèliang', 'lune', 10),
@@ -561,7 +561,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-clothes',
     category: 'vocab',
     question: 'Nomme un vêtement ou accessoire en chinois',
-    hint: 'Hanzi ou Pinyin · Chemise, pantalon, robe traditionnelle...',
+    hint: 'Tenues quotidiennes ou habits traditionnels',
     answers: [
       a('衣服', 'yīfu', 'vêtements', 10),
       a('裤子', 'kùzi', 'pantalon', 10, { trad: '褲子' }),
@@ -596,7 +596,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-jobs',
     category: 'vocab',
     question: 'Nomme un métier en chinois',
-    hint: 'Hanzi ou Pinyin · Professeur, médecin, cuisinier...',
+    hint: 'Professions modernes ou métiers d’artisanat',
     answers: [
       a('老师', 'lǎoshī', 'professeur', 10, { trad: '老師' }),
       a('医生', 'yīshēng', 'médecin', 10, { trad: '醫生', frAliases: ['docteur'] }),
@@ -631,7 +631,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-places',
     category: 'vocab',
     question: 'Nomme un lieu du quotidien en chinois',
-    hint: 'Hanzi ou Pinyin · École, restaurant, gare, parc...',
+    hint: 'Lieux urbains, commerces ou espaces publics',
     answers: [
       a('学校', 'xuéxiào', 'école', 10, { trad: '學校' }),
       a('家', 'jiā', 'maison / foyer', 10),
@@ -667,7 +667,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-objects',
     category: 'vocab',
     question: 'Nomme un objet du quotidien en chinois',
-    hint: 'Hanzi ou Pinyin · Livre, téléphone, baguettes, parapluie...',
+    hint: 'Objets de la maison, du bureau ou du sac',
     answers: [
       a('书', 'shū', 'livre', 10, { trad: '書' }),
       a('手机', 'shǒujī', 'téléphone portable', 10, { trad: '手機', frAliases: ['telephone'] }),
@@ -703,7 +703,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-adjectives',
     category: 'vocab',
     question: 'Donne un adjectif en chinois',
-    hint: 'Hanzi ou Pinyin · Bon, grand, heureux, délicieux, mystérieux...',
+    hint: 'Qualités, tailles, goûts ou caractères',
     answers: [
       a('好', 'hǎo', 'bon / bien', 10),
       a('小', 'xiǎo', 'petit', 10),
@@ -741,7 +741,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-mountain-shan',
     category: 'vocab',
     question: 'Donne un mot ou nom contenant 山 (shān = montagne)',
-    hint: 'Hanzi ou Pinyin · ex: 爬山 páshān, 火山 huǒshān, 泰山 Tàishān...',
+    hint: 'Mots ou noms contenant 山 shān (ex. páshān)',
     answers: [
       a('山', 'shān', 'montagne', 10),
       a('上山', 'shàngshān', 'monter la montagne', 10),
@@ -775,7 +775,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-numbers-idioms',
     category: 'vocab',
     question: 'Donne un nombre ou mot chinois contenant un chiffre (一, 二, 三, 万...)',
-    hint: 'Hanzi ou Pinyin · De 一 yī ou 百 bǎi jusqu’aux expressions à chiffres',
+    hint: 'Chiffres simples ou expressions numérales (ex. yī)',
     answers: [
       a('一', 'yī', 'un (1)', 10),
       a('二', 'èr', 'deux (2)', 10, { aliases: ['liang'] }),
@@ -810,7 +810,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-time-seasons',
     category: 'vocab',
     question: 'Donne un mot lié au temps, aux saisons ou aux moments de la journée',
-    hint: 'Hanzi ou Pinyin · Matin, soir, année, printemps, minuit...',
+    hint: 'Moments du jour, durées ou saisons',
     answers: [
       a('早上', 'zǎoshang', 'matin', 10),
       a('晚上', 'wǎnshang', 'soir', 10),
@@ -848,7 +848,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-sports-hobbies',
     category: 'vocab',
     question: 'Nomme un sport ou un loisir en chinois',
-    hint: 'Hanzi ou Pinyin · Foot, basket, ping-pong, lecture, voyage...',
+    hint: 'Disciplines sportives ou passe-temps',
     answers: [
       a('足球', 'zúqiú', 'football', 10),
       a('篮球', 'lánqiú', 'basketball', 10, { trad: '籃球', frAliases: ['basket'] }),
@@ -884,7 +884,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-fire-huo',
     category: 'vocab',
     question: 'Donne un mot composé avec 火 (huǒ = feu)',
-    hint: 'Hanzi ou Pinyin · ex: 火车 huǒchē, 火锅 huǒguō, 烟火 yānhuǒ...',
+    hint: 'Mots composés avec 火 huǒ (ex. huǒguō)',
     answers: [
       a('火', 'huǒ', 'feu', 10),
       a('火车', 'huǒchē', 'train (« char de feu »)', 10, { trad: '火車' }),
@@ -915,7 +915,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-emotions',
     category: 'vocab',
     question: 'Exprime une émotion ou un état d’esprit en chinois',
-    hint: 'Hanzi ou Pinyin · Heureux, triste, surpris, calme, nostalgique...',
+    hint: 'Sentiments, humeurs ou états d’esprit',
     answers: [
       a('开心', 'kāixīn', 'heureux / joyeux', 10, { trad: '開心', aliases: ['gaoxing', 'kuaile'] }),
       a('累', 'lèi', 'fatigué', 10),
@@ -950,7 +950,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-food-basics',
     category: 'vocab',
     question: 'Nomme un aliment de base en chinois',
-    hint: 'Hanzi ou Pinyin · Riz, œuf, pain, viande, poisson, fromage...',
+    hint: 'Ingrédients de base ou aliments simples',
     answers: [
       a('米饭', 'mǐfàn', 'riz cuit', 10, { trad: '米飯', aliases: ['fan', 'mi'], frAliases: ['riz'] }),
       a('面包', 'miànbāo', 'pain', 10, { trad: '麵包' }),
@@ -987,7 +987,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-directions',
     category: 'vocab',
     question: 'Donne une direction ou position spatiale en chinois',
-    hint: 'Hanzi ou Pinyin · Haut, bas, gauche, droite, est, ouest, nord, sud...',
+    hint: 'Points cardinaux ou repères dans l’espace',
     answers: [
       a('上', 'shàng', 'en haut / dessus', 10, { aliases: ['shangmian', 'shangbian'], frAliases: ['haut'] }),
       a('下', 'xià', 'en bas / dessous', 10, { aliases: ['xiamian', 'xiabian'], frAliases: ['bas'] }),
@@ -1021,7 +1021,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-home-rooms',
     category: 'vocab',
     question: 'Nomme une pièce ou un élément de la maison en chinois',
-    hint: 'Hanzi ou Pinyin · Chambre, cuisine, fenêtre, porte, jardin...',
+    hint: 'Pièces, meubles ou recoins du logis',
     answers: [
       a('房间', 'fángjiān', 'chambre / pièce', 10, { trad: '房間' }),
       a('门', 'mén', 'porte', 10, { trad: '門' }),
@@ -1055,7 +1055,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-school-study',
     category: 'vocab',
     question: 'Donne un mot lié à l’école ou aux études en chinois',
-    hint: 'Hanzi ou Pinyin · École, étudiant, professeur, examen, cahier...',
+    hint: 'Vie scolaire, cours ou matériel d’étude',
     answers: [
       a('学校', 'xuéxiào', 'école', 10, { trad: '學校' }),
       a('老师', 'lǎoshī', 'professeur', 10, { trad: '老師' }),
@@ -1089,7 +1089,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-materials-elements',
     category: 'vocab',
     question: 'Nomme une matière, un métal ou un matériau en chinois',
-    hint: 'Hanzi ou Pinyin · Bois, eau, or, fer, pierre, verre, soie, jade...',
+    hint: 'Métaux, minéraux ou matières premières',
     answers: [
       a('水', 'shuǐ', 'eau', 10),
       a('木', 'mù', 'bois', 10, { aliases: ['mutou'] }),
@@ -1123,7 +1123,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-daily-expressions',
     category: 'vocab',
     question: 'Donne une salutation ou expression du quotidien en chinois',
-    hint: 'Hanzi ou Pinyin · Bonjour, merci, pardon, au revoir, santé...',
+    hint: 'Formules de politesse ou phrases usuelles',
     answers: [
       a('你好', 'nǐhǎo', 'bonjour', 10),
       a('谢谢', 'xièxie', 'merci', 10, { trad: '謝謝' }),
@@ -1154,7 +1154,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-mouth-radical',
     category: 'vocab',
     question: 'Donne un mot ou caractère avec la clé de la bouche (口)',
-    hint: 'Hanzi ou Pinyin · ex: 吃 chī, 喝 hē, 吗 ma, 叫 jiào, 喜欢 xǐhuan...',
+    hint: 'Mots avec la clé de la bouche 口 (ex. chī)',
     answers: [
       a('口', 'kǒu', 'bouche', 10),
       a('吃', 'chī', 'manger', 10),
@@ -1188,7 +1188,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-person-radical',
     category: 'vocab',
     question: 'Donne un mot ou caractère avec la clé de la personne (人 ou 亻)',
-    hint: 'Hanzi ou Pinyin · ex: 你 nǐ, 他 tā, 们 men, 休 xiū, 做 zuò...',
+    hint: 'Mots avec la clé de la personne 人 / 亻 (ex. nǐ)',
     answers: [
       a('人', 'rén', 'personne / humain', 10),
       a('你', 'nǐ', 'tu / toi', 10),
@@ -1221,7 +1221,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-music-media',
     category: 'vocab',
     question: 'Nomme un mot lié aux arts, médias ou écrans en chinois',
-    hint: 'Hanzi ou Pinyin · Film, musique, chanson, photo, livre, jeu vidéo...',
+    hint: 'Arts visuels, écrans ou culture sonore',
     answers: [
       a('电影', 'diànyǐng', 'film / cinéma', 10, { trad: '電影' }),
       a('音乐', 'yīnyuè', 'musique', 10, { trad: '音樂' }),
@@ -1254,7 +1254,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-sun-ri',
     category: 'vocab',
     question: 'Donne un mot contenant le caractère 日 (rì = soleil / jour)',
-    hint: 'Hanzi ou Pinyin · ex: 生日 shēngrì, 日子 rìzi, 日本 Rìběn, 日记 rìjì...',
+    hint: 'Mots contenant 日 rì (ex. shēngrì)',
     answers: [
       a('日', 'rì', 'soleil / jour', 10),
       a('生日', 'shēngrì', 'anniversaire', 10),
@@ -1282,7 +1282,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-countries-languages',
     category: 'vocab',
     question: 'Nomme un pays ou une langue en chinois',
-    hint: 'Hanzi ou Pinyin · Chine, France, chinois, français, anglais...',
+    hint: 'Noms de pays, régions ou langues parlées',
     answers: [
       a('中国', 'Zhōngguó', 'Chine', 10, { trad: '中國' }),
       a('法国', 'Fǎguó', 'France', 10, { trad: '法國' }),
@@ -1313,7 +1313,7 @@ export const VOCAB_PROMPTS = [
     id: 'voc-money-shopping',
     category: 'vocab',
     question: 'Donne un mot lié à l’argent ou aux achats en chinois',
-    hint: 'Hanzi ou Pinyin · Argent, yuan, acheter, pas cher, payer, facture...',
+    hint: 'Achats, prix, paiements ou commerce',
     answers: [
       a('钱', 'qián', 'argent / monnaie', 10, { trad: '錢' }),
       a('买', 'mǎi', 'acheter', 10, { trad: '買' }),

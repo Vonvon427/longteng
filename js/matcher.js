@@ -293,6 +293,235 @@ export function matchAnswer(prompt, rawInput, options = {}) {
   return { matched: false, reason: 'unrecognized' };
 }
 
+function extractWordTokens(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length >= 2);
+}
+
+/**
+ * Compute autocomplete suggestions while player types, without spoiling points/tiers.
+ * @param {object} prompt
+ * @param {string} rawInput
+ * @param {{ allowFrench?: boolean, limit?: number }} options
+ */
+export function getSuggestions(prompt, rawInput, { allowFrench = false, limit = 5 } = {}) {
+  const trimmed = (rawInput || '').trim();
+  if (!prompt || !Array.isArray(prompt.answers) || !trimmed || limit <= 0) {
+    return [];
+  }
+
+  const hasCjk = /[\u3400-\u9FFF\u{20000}-\u{323AF}]/u.test(trimmed);
+  const isDigitsOnly = /^[0-9]+$/.test(trimmed);
+  const inputHanzi = normalizeHanzi(trimmed);
+  const inputPinyins = normalizePinyinVariants(trimmed);
+  const inputFrenches = allowFrench ? normalizeFrenchVariants(trimmed) : [];
+  const primaryLatin = inputPinyins[0] || '';
+  const frenchQuery = inputFrenches[0] || '';
+
+  if (hasCjk) {
+    if (inputHanzi.length < 1) return [];
+  } else if (isDigitsOnly) {
+    if (trimmed.length < 1) return [];
+  } else {
+    if (primaryLatin.length < 2 && frenchQuery.length < 2) return [];
+  }
+
+  const primaryHits = [];
+  const seenHanzi = new Set();
+
+  for (const ans of prompt.answers) {
+    const { hanziKeys, pinyinKeys, frenchKeys } = buildAnswerKeys(ans);
+    let bestRank = Infinity;
+    let bestKeyLen = 999;
+
+    if (hasCjk) {
+      for (const hk of hanziKeys) {
+        if (hk === inputHanzi) {
+          bestRank = 0;
+          bestKeyLen = hk.length;
+          break;
+        }
+        if (hk.startsWith(inputHanzi) && bestRank > 1) {
+          bestRank = 1;
+          bestKeyLen = Math.min(bestKeyLen, hk.length);
+        } else if (hk.includes(inputHanzi) && bestRank > 2) {
+          bestRank = 2;
+          bestKeyLen = Math.min(bestKeyLen, hk.length);
+        }
+      }
+    } else if (isDigitsOnly) {
+      for (const pk of pinyinKeys) {
+        if (pk === trimmed) {
+          bestRank = 0;
+          bestKeyLen = pk.length;
+        }
+      }
+      if (allowFrench && bestRank > 0) {
+        for (const fk of frenchKeys) {
+          if (fk === trimmed) {
+            bestRank = 0;
+            bestKeyLen = fk.length;
+            break;
+          }
+        }
+      }
+    } else {
+      for (const pk of pinyinKeys) {
+        for (const ip of inputPinyins) {
+          if (!ip) continue;
+          if (pk === ip) {
+            bestRank = 0;
+            bestKeyLen = Math.min(bestKeyLen, pk.length);
+          } else if (pk.startsWith(ip) && bestRank >= 1) {
+            bestRank = Math.min(bestRank, 1);
+            bestKeyLen = Math.min(bestKeyLen, pk.length);
+          }
+        }
+      }
+
+      if (bestRank > 2 && primaryLatin.length >= 2) {
+        const pyWords = extractWordTokens(ans.pinyin);
+        for (const pw of pyWords) {
+          if (pw.startsWith(primaryLatin)) {
+            bestRank = 2;
+            bestKeyLen = Math.min(bestKeyLen, pw.length);
+          }
+        }
+      }
+
+      if (allowFrench) {
+        for (const fk of frenchKeys) {
+          for (const ifr of inputFrenches) {
+            if (!ifr) continue;
+            if (fk === ifr) {
+              bestRank = 0;
+              bestKeyLen = Math.min(bestKeyLen, fk.length);
+            } else if (fk.startsWith(ifr) && bestRank >= 1) {
+              bestRank = Math.min(bestRank, 1);
+              bestKeyLen = Math.min(bestKeyLen, fk.length);
+            }
+          }
+        }
+
+        if (bestRank > 2 && frenchQuery.length >= 3) {
+          const frRawList = [ans.fr, ...(ans.frAliases || [])];
+          for (const rawFr of frRawList) {
+            for (const fw of extractWordTokens(rawFr)) {
+              if (fw.startsWith(frenchQuery)) {
+                bestRank = 2;
+                bestKeyLen = Math.min(bestKeyLen, fw.length);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (bestRank < Infinity && !seenHanzi.has(ans.hanzi)) {
+      seenHanzi.add(ans.hanzi);
+      primaryHits.push({ ans, rank: bestRank, keyLen: bestKeyLen, isTypoFallback: false });
+    }
+  }
+
+  if (primaryHits.length > 0) {
+    primaryHits.sort(
+      (x, y) =>
+        x.rank - y.rank ||
+        x.ans.points - y.ans.points ||
+        x.keyLen - y.keyLen ||
+        x.ans.hanzi.localeCompare(y.ans.hanzi)
+    );
+    return primaryHits.slice(0, limit).map(({ ans, isTypoFallback }) => ({
+      hanzi: ans.hanzi,
+      pinyin: ans.pinyin,
+      fr: allowFrench ? ans.fr : null,
+      submitValue: ans.hanzi,
+      isTypoFallback,
+    }));
+  }
+
+  // Fallback pass for Latin typos / mid-word substrings (>= 4 chars)
+  const fallbackQuery = primaryLatin.length >= frenchQuery.length ? primaryLatin : frenchQuery;
+  if (!hasCjk && !isDigitsOnly && fallbackQuery.length >= 4) {
+    const maxDist = fallbackQuery.length >= 7 ? 2 : 1;
+    const fallbackHits = [];
+    const fallbackSeen = new Set();
+
+    for (const ans of prompt.answers) {
+      const { pinyinKeys, frenchKeys } = buildAnswerKeys(ans);
+      let bestDist = Infinity;
+      let bestKeyLen = 999;
+
+      for (const pk of pinyinKeys) {
+        if (pk.includes(primaryLatin)) {
+          bestDist = 0;
+          bestKeyLen = Math.min(bestKeyLen, pk.length);
+        } else if (Math.abs(pk.length - primaryLatin.length) <= maxDist) {
+          const d = levenshtein(primaryLatin, pk);
+          if (d <= maxDist && d < bestDist) {
+            bestDist = d;
+            bestKeyLen = pk.length;
+          }
+        }
+      }
+
+      if (allowFrench) {
+        const frCandidates = new Set(frenchKeys);
+        for (const rawFr of [ans.fr, ...(ans.frAliases || [])]) {
+          for (const fw of extractWordTokens(rawFr)) {
+            if (fw.length >= 4) frCandidates.add(fw);
+          }
+        }
+        const fQueries = inputFrenches.length ? inputFrenches : [fallbackQuery];
+        for (const fk of frCandidates) {
+          for (const fq of fQueries) {
+            if (!fq) continue;
+            if (fk.includes(fq)) {
+              bestDist = 0;
+              bestKeyLen = Math.min(bestKeyLen, fk.length);
+            } else if (Math.abs(fk.length - fq.length) <= maxDist) {
+              const d = levenshtein(fq, fk);
+              if (d <= maxDist && d < bestDist) {
+                bestDist = d;
+                bestKeyLen = fk.length;
+              }
+            }
+          }
+        }
+      }
+
+      if (bestDist < Infinity && !fallbackSeen.has(ans.hanzi)) {
+        fallbackSeen.add(ans.hanzi);
+        fallbackHits.push({ ans, dist: bestDist, keyLen: bestKeyLen, isTypoFallback: true });
+      }
+    }
+
+    if (fallbackHits.length > 0) {
+      fallbackHits.sort(
+        (x, y) =>
+          x.dist - y.dist ||
+          x.ans.points - y.ans.points ||
+          x.keyLen - y.keyLen ||
+          x.ans.hanzi.localeCompare(y.ans.hanzi)
+      );
+      return fallbackHits.slice(0, Math.min(3, limit)).map(({ ans, isTypoFallback }) => ({
+        hanzi: ans.hanzi,
+        pinyin: ans.pinyin,
+        fr: allowFrench ? ans.fr : null,
+        submitValue: ans.hanzi,
+        isTypoFallback,
+      }));
+    }
+  }
+
+  return [];
+}
+
 /**
  * Pick 2-3 rare examples (85 or 100 pts) to display during round reveal.
  */
