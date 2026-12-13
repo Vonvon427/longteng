@@ -240,6 +240,20 @@ function drawCelestialBody(ctx, vw, vh, biome, altitude, time) {
     ctx.fillStyle = '#ffbf70';
     ctx.fillRect(sx - 6, sy - 6, 12, 12);
   } else if (biome.id === 'jiangnan') {
+    // Warm golden-apricot dawn glow behind distant peaks
+    if (typeof ctx.createLinearGradient === 'function') {
+      const yTop = Math.round(vh * 0.22);
+      const yMid = Math.round(vh * 0.56);
+      const dawnGrad = ctx.createLinearGradient(0, yTop, 0, yMid);
+      dawnGrad.addColorStop(0, 'rgba(248, 207, 155, 0)');
+      dawnGrad.addColorStop(0.55, 'rgba(250, 208, 152, 0.36)');
+      dawnGrad.addColorStop(1, 'rgba(250, 208, 152, 0.72)');
+      ctx.fillStyle = dawnGrad;
+      ctx.fillRect(0, yTop, vw, yMid - yTop);
+      ctx.fillStyle = 'rgba(247, 207, 160, 0.85)';
+      ctx.fillRect(0, yMid, vw, vh - yMid);
+    }
+
     // Soft dawn clouds drifting gently across upper sky
     const cloudConfigs = [
       { baseX: 0.12, y: 0.14, w: 28, speed: 1.6 },
@@ -338,13 +352,16 @@ function drawPeachBlossomTree(ctx, x, y) {
 }
 
 function drawJiangnanPagoda(ctx, cx, baseY, time) {
-  // Stone terrace + deep hill retaining foundation
+  // Natural stepped jade-teal hillock + trim 2px stone terrace plinth
+  ctx.fillStyle = '#3b6a77';
+  ctx.fillRect(cx - 14, baseY + 1, 28, 7);
+  ctx.fillRect(cx - 12, baseY - 1, 24, 3);
+  ctx.fillStyle = '#2f5a66';
+  ctx.fillRect(cx - 13, baseY + 4, 26, 4);
   ctx.fillStyle = '#8b939c';
-  ctx.fillRect(cx - 10, baseY - 3, 20, 3);
+  ctx.fillRect(cx - 10, baseY - 3, 20, 2);
   ctx.fillStyle = '#5c6570';
-  ctx.fillRect(cx - 11, baseY, 22, 8);
-  ctx.fillStyle = '#464f59';
-  ctx.fillRect(cx - 10, baseY + 3, 20, 5);
+  ctx.fillRect(cx - 11, baseY - 1, 22, 1);
 
   // Golden spire at top
   const tiers = 5;
@@ -391,10 +408,15 @@ function drawJiangnanPagoda(ctx, cx, baseY, time) {
 }
 
 function drawJiangnanPavilion(ctx, cx, baseY) {
+  // Natural stepped hillock + trim 2px stone terrace plinth
+  ctx.fillStyle = '#3b6a77';
+  ctx.fillRect(cx - 13, baseY, 26, 6);
+  ctx.fillStyle = '#2f5a66';
+  ctx.fillRect(cx - 12, baseY + 3, 24, 3);
   ctx.fillStyle = '#8b939c';
   ctx.fillRect(cx - 9, baseY - 2, 18, 2);
   ctx.fillStyle = '#5c6570';
-  ctx.fillRect(cx - 10, baseY, 20, 7);
+  ctx.fillRect(cx - 10, baseY, 20, 1);
   // Crimson pillars
   ctx.fillStyle = '#a83424';
   ctx.fillRect(cx - 6, baseY - 9, 2, 7);
@@ -413,14 +435,24 @@ function drawJiangnanPavilion(ctx, cx, baseY) {
 }
 
 function drawJiangnan(ctx, vw, vh, pY, time) {
-  // Layer 1: Far misty Shanshui peaks + feathered morning valley mist
+  // Layer 1: Far misty Shanshui peaks + 5 drifting organic Shanshui mist wisps
   drawMountains(ctx, vw, vh, '#648fa0', 0.49, 20, 0.042, 0.8, pY * 0.25, false);
-  for (let x = 0; x < vw; x += 6) {
-    const mistY = Math.round(vh * 0.49 + pY * 0.28 + Math.sin(x * 0.07 + time * 0.4) * 3);
-    ctx.fillStyle = 'rgba(255, 244, 224, 0.16)';
-    ctx.fillRect(x, mistY - 2, 6, 10);
-    ctx.fillStyle = 'rgba(255, 241, 218, 0.24)';
-    ctx.fillRect(x + 1, mistY, 4, 5);
+  const mistWisps = [
+    { baseX: 0.05, y: 0.485, w: 62, speed: 1.4 },
+    { baseX: 0.28, y: 0.515, w: 80, speed: 1.0 },
+    { baseX: 0.55, y: 0.492, w: 54, speed: 1.6 },
+    { baseX: 0.76, y: 0.530, w: 72, speed: 1.2 },
+    { baseX: 0.14, y: 0.535, w: 48, speed: 0.9 }
+  ];
+  for (const m of mistWisps) {
+    const span = vw + m.w + 20;
+    const mx = Math.round(((m.baseX * vw + time * m.speed) % span) - m.w);
+    const my = Math.round(vh * m.y + pY * 0.26);
+    ctx.fillStyle = 'rgba(255, 248, 234, 0.16)';
+    ctx.fillRect(mx + 6, my - 1, m.w - 12, 6);
+    ctx.fillStyle = 'rgba(255, 246, 228, 0.28)';
+    ctx.fillRect(mx, my + 1, m.w, 2);
+    ctx.fillRect(mx + 12, my, m.w - 24, 4);
   }
 
   // Layer 2: Mid jade-teal ridges + 5-tier Pagoda (left) + Waterside Pavilion (right) grounded flush on hilltops
