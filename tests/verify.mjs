@@ -39,45 +39,87 @@ for (const prompt of PROMPTS) {
 }
 
 console.log(`Total graded answers across all prompts: ${totalAnswers}`);
-assert.ok(totalAnswers >= 1000, `Expected >= 1000 total answers, got ${totalAnswers}`);
+assert.ok(totalAnswers >= 1750, `Expected >= 1750 total answers, got ${totalAnswers}`);
 
-// Test BiangBiang noodles aliases & Hanzi
+// Test BiangBiang noodles aliases, Hanzi, and French wrappers
 const dishesPrompt = PROMPTS.find((p) => p.id === 'cul-dishes-noodles');
-for (const input of ['biangbiang', 'Biang Biang', 'biangbiangmian', 'biang biang mian', '𰻞𰻞面']) {
-  const m = matchAnswer(dishesPrompt, input);
+for (const input of ['biangbiang', 'Biang Biang', 'biangbiangmian', 'biang biang mian', '𰻞𰻞面', 'les nouilles biangbiang']) {
+  const m = matchAnswer(dishesPrompt, input, { allowFrench: true });
   assert.equal(m.matched, true, `Expected "${input}" to match in cul-dishes-noodles`);
   assert.equal(m.answer.points, 85, `Expected "${input}" to score 85 pts`);
+}
+
+for (const input of ['canard laqué', 'raviolis', 'riz cantonnais']) {
+  const m = matchAnswer(dishesPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected French dish "${input}" to match`);
+}
+
+// Test cul-symbols-lucky with chiffre 8, oranges, enveloppe rouge, chauve-souris, crapaud à trois pattes
+const luckyPrompt = PROMPTS.find((p) => p.id === 'cul-symbols-lucky');
+assert.ok(luckyPrompt.answers.length >= 40, `Expected >= 40 lucky symbols, got ${luckyPrompt.answers.length}`);
+for (const input of ['le chiffre 8', '8', 'huit', '八']) {
+  const m = matchAnswer(luckyPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected "${input}" to match 八 in cul-symbols-lucky`);
+  assert.equal(m.answer.hanzi, '八');
+}
+for (const input of ['les oranges', 'orange', 'mandarine', '橘子']) {
+  const m = matchAnswer(luckyPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected "${input}" to match 橘子 in cul-symbols-lucky`);
+  assert.equal(m.answer.hanzi, '橘子');
+}
+for (const input of ['enveloppe rouge', 'chauve-souris', 'crapaud à trois pattes']) {
+  const m = matchAnswer(luckyPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected lucky symbol "${input}" to match`);
+}
+
+// Test cul-monuments in French
+const monPrompt = PROMPTS.find((p) => p.id === 'cul-monuments');
+for (const input of ['la cité interdite', 'la grande muraille', 'armée de terre cuite']) {
+  const m = matchAnswer(monPrompt, input, { allowFrench: true });
+  assert.equal(m.matched, true, `Expected monument "${input}" to match in French`);
 }
 
 // Test tone marks, numbered pinyin, plain pinyin, Hanzi
 const animalPrompt = PROMPTS.find((p) => p.id === 'voc-animals');
 for (const input of ['māo', 'mao1', 'mao', '猫']) {
-  const m = matchAnswer(animalPrompt, input);
+  const m = matchAnswer(animalPrompt, input, { allowFrench: false });
   assert.equal(m.matched, true, `Expected "${input}" to match 猫`);
   assert.equal(m.answer.hanzi, '猫');
   assert.equal(m.answer.points, 10);
 }
 
 // Test fuzzy typo (xiongmoa -> 熊猫)
-const fuzzyPanda = matchAnswer(animalPrompt, 'xiongmoa');
+const fuzzyPanda = matchAnswer(animalPrompt, 'xiongmoa', { allowFrench: false });
 assert.equal(fuzzyPanda.matched, true, 'Expected fuzzy match for xiongmoa');
 assert.equal(fuzzyPanda.answer.hanzi, '熊猫');
 assert.equal(fuzzyPanda.matchType, 'fuzzy');
 
-// Test French nudge word (chat)
-const frenchNudge = matchAnswer(animalPrompt, 'chat');
-assert.equal(frenchNudge.matched, false);
-assert.equal(frenchNudge.reason, 'french_hint');
+// Test language modes:
+// 1. culture_fr default: vocab rejects 'chat' with french_hint
+const vocabFrenchNudge = matchAnswer(animalPrompt, 'chat', { allowFrench: false });
+assert.equal(vocabFrenchNudge.matched, false);
+assert.equal(vocabFrenchNudge.reason, 'french_hint');
+
+// 2. all_fr: vocab accepts 'chat'
+const vocabAllFr = matchAnswer(animalPrompt, 'chat', { allowFrench: true });
+assert.equal(vocabAllFr.matched, true);
+assert.equal(vocabAllFr.answer.hanzi, '猫');
+assert.equal(vocabAllFr.matchType, 'fr');
+
+// 3. zh_only: culture rejects 'orange' with french_hint when allowFrench: false
+const cultureZhOnly = matchAnswer(luckyPrompt, 'orange', { allowFrench: false });
+assert.equal(cultureZhOnly.matched, false);
+assert.equal(cultureZhOnly.reason, 'french_hint');
 
 // Test short invalid word does not match
-const shortWrong = matchAnswer(animalPrompt, 'xyz');
+const shortWrong = matchAnswer(animalPrompt, 'xyz', { allowFrench: true });
 assert.equal(shortWrong.matched, false);
 assert.equal(shortWrong.reason, 'unrecognized');
 
 // Test ü -> v / u variants (lvcha & lucha -> 绿茶)
 const drinkPrompt = PROMPTS.find((p) => p.id === 'voc-drinks');
 for (const input of ['lvcha', 'lucha', 'lǜchá', '绿茶', '綠茶']) {
-  const m = matchAnswer(drinkPrompt, input);
+  const m = matchAnswer(drinkPrompt, input, { allowFrench: false });
   assert.equal(m.matched, true, `Expected "${input}" to match 绿茶`);
   assert.equal(m.answer.hanzi, '绿茶');
 }
@@ -85,7 +127,7 @@ for (const input of ['lvcha', 'lucha', 'lǜchá', '绿茶', '綠茶']) {
 // Test apostrophe normalization (xi'an & xian -> 西安)
 const cityPrompt = PROMPTS.find((p) => p.id === 'cul-cities');
 for (const input of ["xi'an", 'xian', 'Xī’ān', '西安']) {
-  const m = matchAnswer(cityPrompt, input);
+  const m = matchAnswer(cityPrompt, input, { allowFrench: true });
   assert.equal(m.matched, true, `Expected "${input}" to match 西安`);
   assert.equal(m.answer.hanzi, '西安');
 }
@@ -122,4 +164,4 @@ assert.equal(getDragonTierByPoints(100).id, 'huanglong');
 assert.equal(getBiomeForAltitude(0).id, 'jiangnan');
 assert.equal(getBiomeForAltitude(6500).id, 'tiangong');
 
-console.log('ALL VERIFICATION CHECKS PASSED!');
+console.log('ALL V2 VERIFICATION CHECKS PASSED!');

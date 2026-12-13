@@ -1,8 +1,8 @@
-// Answer normalization, fuzzy matching, French-word nudge detection, and deterministic daily prompt picker
+// Answer normalization (Hanzi, Pinyin, French), fuzzy matching, and deterministic daily/free prompt pickers
 
 import { PROMPTS } from './prompts.js';
 
-// Common French words so we can show a gentle hint ("Réponds en 汉字 ou en pinyin !")
+// Common French words so we can show a gentle hint when French is disabled on vocab/zh_only rounds
 const FRENCH_NUDGE_WORDS = new Set([
   'chat', 'chien', 'poisson', 'oiseau', 'cheval', 'tigre', 'panda', 'dragon', 'serpent', 'lapin',
   'pomme', 'banane', 'pasteque', 'fraise', 'tomate', 'carotte', 'orange', 'peche', 'mangue',
@@ -18,13 +18,20 @@ const FRENCH_NUDGE_WORDS = new Set([
   'oui', 'non', 'bonjour', 'merci', 'nouvelan', 'cerfvolant', 'papier', 'boussole', 'poudre'
 ]);
 
+const FR_ARTICLES = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'du', 'de', 'd', 'au', 'aux']);
+const FR_WRAPPERS = new Set([
+  'chiffre', 'numero', 'nombre', 'fete', 'dynastie', 'mont', 'monts', 'lac', 'fleuve',
+  'riviere', 'nouilles', 'nouille', 'plat', 'symbole', 'signe', 'annee', 'temple',
+  'palais', 'tour', 'programme', 'ville', 'province', 'region', 'instrument', 'art'
+]);
+
 /**
  * Normalize Hanzi by removing spaces, punctuation, and tone dashes.
  */
 export function normalizeHanzi(str) {
   return (str || '')
     .trim()
-    .replace(/[\s\-·•'’"`.,!?;:()（）「」《》]/g, '');
+    .replace(/[\s\-·•'’"`.,!?;:()（）「」《》«»]/g, '');
 }
 
 /**
@@ -33,15 +40,11 @@ export function normalizeHanzi(str) {
  */
 export function normalizePinyinVariants(str) {
   if (!str) return [];
-  // Normalize Unicode NFD, preserve ü/ǖ/ǘ/ǚ/ǜ info by mapping ü-based characters before stripping accents
   let s = str.trim().toLowerCase();
   s = s.replace(/[üǖǘǚǜ]/g, 'v');
   s = s.replace(/u:/g, 'v');
-  // Strip diacritics (ā á ǎ à -> a, etc.)
   s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  // Strip tone numbers 1-5 attached to syllables
   s = s.replace(/[1-5]/g, '');
-  // Keep only alphanumeric Latin chars
   s = s.replace(/[^a-z0-9]/g, '');
 
   if (!s) return [];
@@ -50,6 +53,64 @@ export function normalizePinyinVariants(str) {
     variants.add(s.replace(/v/g, 'u'));
   }
   return Array.from(variants);
+}
+
+function singularizeToken(tok) {
+  if (tok.length <= 3) return tok;
+  if (tok.endsWith('eaux')) return tok.slice(0, -1); // eaux -> eau (gateaux -> gateau, bateaux -> bateau)
+  if (tok.endsWith('aux') && tok.length >= 5) return `${tok.slice(0, -3)}al`; // chevaux -> cheval
+  if (tok.endsWith('oux') && tok.length >= 5) return tok.slice(0, -1);
+  if (tok.endsWith('eux') && tok.length >= 5) return tok.slice(0, -1);
+  if (tok.endsWith('s') && !tok.endsWith('ss') && !tok.endsWith('us')) return tok.slice(0, -1);
+  return tok;
+}
+
+/**
+ * Normalize a French answer phrase into clean matching keys:
+ * - Preserves digits 0-9 (e.g., "8", "chiffre 8", "6", "9")
+ * - Normalizes œ/æ and accents
+ * - Strips leading articles (le/la/les/l'/un/une/des/du/de) and wrapper prefixes (chiffre/fete/dynastie/nouilles...)
+ * - Generates singular/plural forms word-by-word
+ */
+export function normalizeFrenchVariants(str) {
+  if (!str) return [];
+  let s = str.trim().toLowerCase();
+  s = s.replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+  s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Replace non-alphanumeric separators with spaces
+  s = s.replace(/[^a-z0-9]+/g, ' ').trim();
+  if (!s) return [];
+
+  const tokens = s.split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return [];
+
+  const variants = new Set();
+  const addTokens = (toks) => {
+    if (toks.length === 0) return;
+    variants.add(toks.join(''));
+    const singulars = toks.map(singularizeToken);
+    variants.add(singulars.join(''));
+  };
+
+  addTokens(tokens);
+
+  // Strip leading French articles (e.g., "les oranges", "l'armee de terre cuite", "le 8")
+  let noArt = [...tokens];
+  while (noArt.length > 1 && FR_ARTICLES.has(noArt[0])) {
+    noArt.shift();
+  }
+  addTokens(noArt);
+
+  // Also strip optional wrapper prefix + connecting articles (e.g., "chiffre 8" -> "8", "fete des lanternes" -> "lanternes", "nouilles biangbiang" -> "biangbiang")
+  if (noArt.length > 1 && FR_WRAPPERS.has(noArt[0])) {
+    const unwrapped = noArt.slice(1);
+    while (unwrapped.length > 1 && FR_ARTICLES.has(unwrapped[0])) {
+      unwrapped.shift();
+    }
+    addTokens(unwrapped);
+  }
+
+  return Array.from(variants).filter(Boolean);
 }
 
 /**
@@ -80,6 +141,16 @@ export function levenshtein(a, b) {
   return dp[m][n];
 }
 
+function extractFrenchSegments(frText) {
+  if (!frText) return [];
+  // Remove parenthetical notes and quote characters
+  const base = frText.replace(/\([^)]*\)/g, ' ').replace(/[«»"'’!?]/g, ' ');
+  return base
+    .split(/[/,;]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
 function buildAnswerKeys(answer) {
   const hanziKeys = new Set();
   const h1 = normalizeHanzi(answer.hanzi);
@@ -96,7 +167,6 @@ function buildAnswerKeys(answer) {
   if (Array.isArray(answer.aliases)) {
     for (const al of answer.aliases) {
       const ah = normalizeHanzi(al);
-      // If alias contains CJK characters, add to hanziKeys too
       if (/[\u3400-\u9FFF\u{20000}-\u{323AF}]/u.test(al)) {
         hanziKeys.add(ah);
       }
@@ -105,28 +175,49 @@ function buildAnswerKeys(answer) {
       }
     }
   }
-  return { hanziKeys, pinyinKeys };
+
+  const frenchKeys = new Set();
+  for (const seg of extractFrenchSegments(answer.fr)) {
+    for (const v of normalizeFrenchVariants(seg)) {
+      frenchKeys.add(v);
+    }
+  }
+  if (Array.isArray(answer.frAliases)) {
+    for (const fal of answer.frAliases) {
+      for (const v of normalizeFrenchVariants(fal)) {
+        frenchKeys.add(v);
+      }
+    }
+  }
+
+  return { hanziKeys, pinyinKeys, frenchKeys };
 }
 
 /**
  * Match a player input against a prompt's answer bank.
+ * @param {object} prompt
+ * @param {string} rawInput
+ * @param {{ allowFrench?: boolean }} options
  * Returns { matched: true, answer, matchType } or { matched: false, reason }.
  */
-export function matchAnswer(prompt, rawInput) {
+export function matchAnswer(prompt, rawInput, options = {}) {
   const trimmed = (rawInput || '').trim();
   if (!trimmed) {
     return { matched: false, reason: 'empty' };
   }
 
+  const allowFrench = options.allowFrench ?? (prompt.category === 'culture');
   const inputHanzi = normalizeHanzi(trimmed);
   const inputPinyins = normalizePinyinVariants(trimmed);
+  const inputFrenches = normalizeFrenchVariants(trimmed);
   const hasCjk = /[\u3400-\u9FFF\u{20000}-\u{323AF}]/u.test(trimmed);
 
-  // 1. Exact match pass (Hanzi or normalized Pinyin/alias)
-  // If multiple match, prefer highest score so player gets best valid interpretation
+  // 1. Exact match pass (Hanzi, Pinyin, and French if allowed)
   let bestExact = null;
+  let matchedDisallowedFrench = false;
+
   for (const ans of prompt.answers) {
-    const { hanziKeys, pinyinKeys } = buildAnswerKeys(ans);
+    const { hanziKeys, pinyinKeys, frenchKeys } = buildAnswerKeys(ans);
     if (hasCjk && hanziKeys.has(inputHanzi)) {
       if (!bestExact || ans.points > bestExact.points) {
         bestExact = { ans, matchType: 'hanzi' };
@@ -135,6 +226,14 @@ export function matchAnswer(prompt, rawInput) {
       if (!bestExact || ans.points > bestExact.points) {
         bestExact = { ans, matchType: 'pinyin' };
       }
+    } else if (!hasCjk && inputFrenches.some((ifr) => frenchKeys.has(ifr))) {
+      if (allowFrench) {
+        if (!bestExact || ans.points > bestExact.points) {
+          bestExact = { ans, matchType: 'fr' };
+        }
+      } else {
+        matchedDisallowedFrench = true;
+      }
     }
   }
 
@@ -142,30 +241,53 @@ export function matchAnswer(prompt, rawInput) {
     return { matched: true, answer: bestExact.ans, matchType: bestExact.matchType };
   }
 
-  // 2. Mild typo tolerance for Latin/Pinyin input >= 5 chars (edit distance <= 1)
-  if (!hasCjk && inputPinyins.length > 0 && inputPinyins[0].length >= 5) {
-    const query = inputPinyins[0];
+  // 2. Mild typo tolerance for Latin inputs >= 5 chars (edit distance <= 1)
+  if (!hasCjk && inputPinyins.length > 0) {
+    const pyQuery = inputPinyins[0];
+    const frQueries = inputFrenches.filter((f) => f.length >= 5);
     let bestFuzzy = null;
+    let fuzzyType = 'fuzzy';
+
     for (const ans of prompt.answers) {
-      const { pinyinKeys } = buildAnswerKeys(ans);
-      for (const key of pinyinKeys) {
-        if (key.length >= 5 && Math.abs(key.length - query.length) <= 1) {
-          if (levenshtein(query, key) === 1) {
-            if (!bestFuzzy || ans.points > bestFuzzy.points) {
-              bestFuzzy = ans;
+      const { pinyinKeys, frenchKeys } = buildAnswerKeys(ans);
+      if (pyQuery.length >= 5) {
+        for (const key of pinyinKeys) {
+          if (key.length >= 5 && Math.abs(key.length - pyQuery.length) <= 1) {
+            if (levenshtein(pyQuery, key) === 1) {
+              if (!bestFuzzy || ans.points > bestFuzzy.points) {
+                bestFuzzy = ans;
+                fuzzyType = 'fuzzy';
+              }
+            }
+          }
+        }
+      }
+      if (allowFrench && frQueries.length > 0) {
+        for (const fq of frQueries) {
+          for (const fkey of frenchKeys) {
+            if (fkey.length >= 5 && Math.abs(fkey.length - fq.length) <= 1) {
+              if (levenshtein(fq, fkey) === 1) {
+                if (!bestFuzzy || ans.points > bestFuzzy.points) {
+                  bestFuzzy = ans;
+                  fuzzyType = 'fuzzy_fr';
+                }
+              }
             }
           }
         }
       }
     }
+
     if (bestFuzzy) {
-      return { matched: true, answer: bestFuzzy, matchType: 'fuzzy' };
+      return { matched: true, answer: bestFuzzy, matchType: fuzzyType };
     }
   }
 
-  // 3. Detect if the player typed an obvious French word instead of Hanzi/Pinyin
-  if (!hasCjk && inputPinyins.some((ip) => FRENCH_NUDGE_WORDS.has(ip))) {
-    return { matched: false, reason: 'french_hint' };
+  // 3. Detect French input when French is disallowed on this round
+  if (!hasCjk && !allowFrench) {
+    if (matchedDisallowedFrench || inputPinyins.some((ip) => FRENCH_NUDGE_WORDS.has(ip))) {
+      return { matched: false, reason: 'french_hint' };
+    }
   }
 
   return { matched: false, reason: 'unrecognized' };
@@ -179,7 +301,6 @@ export function pickRareExamples(prompt, excludeHanzi = null, count = 3) {
     .filter((ans) => ans.points >= 85 && ans.hanzi !== excludeHanzi)
     .sort((x, y) => y.points - x.points);
   const selected = [];
-  // Prefer mixing 100pt and 85pt
   const top100 = rares.filter((r) => r.points === 100);
   const top85 = rares.filter((r) => r.points === 85);
   if (top100.length > 0) selected.push(top100[0]);
@@ -191,7 +312,6 @@ export function pickRareExamples(prompt, excludeHanzi = null, count = 3) {
   return selected.slice(0, count);
 }
 
-// Deterministic seeded PRNG (Mulberry32)
 function mulberry32(seed) {
   let a = seed >>> 0;
   return function () {
@@ -266,7 +386,6 @@ export function getFreePrompts(theme = 'mixed', recentIds = []) {
     return pickFromPool(PROMPTS.filter((p) => p.category === 'culture'), 7);
   }
 
-  // Mixed: 4 vocab + 3 culture or 3 + 4 shuffled
   const vCount = Math.random() > 0.5 ? 4 : 3;
   const cCount = 7 - vCount;
   const picked = [

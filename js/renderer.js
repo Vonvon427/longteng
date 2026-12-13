@@ -43,8 +43,8 @@ export class WorldRenderer {
     this.canvas.height = h;
     this.ctx.imageSmoothingEnabled = false;
 
-    // Choose virtual pixel width so pixels look crisp on tablet portrait & landscape
-    const targetVirtualWidth = w >= 900 ? 320 : w >= 600 ? 256 : 200;
+    // Choose fine virtual pixel width so dragons and biomes look crisp & detailed
+    const targetVirtualWidth = w >= 900 ? 360 : w >= 600 ? 288 : 230;
     const scale = w / targetVirtualWidth;
     this.vw = Math.max(160, Math.round(w / scale));
     this.vh = Math.max(160, Math.round(h / scale));

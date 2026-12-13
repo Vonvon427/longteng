@@ -32,6 +32,7 @@ const DEFAULT_SAVE = {
   muted: false,
   freeTheme: 'mixed',
   freeTimer: 'timed',
+  answerLang: 'culture_fr',
   recentPromptIds: []
 };
 
@@ -99,6 +100,7 @@ class LongtengApp {
       statDragons: document.getElementById('stat-dragons'),
 
       playCategoryBadge: document.getElementById('play-category-badge'),
+      playFormatBadge: document.getElementById('play-format-badge'),
       timerPill: document.getElementById('timer-pill'),
       timerText: document.getElementById('timer-text'),
       timerTrack: document.getElementById('timer-track'),
@@ -238,6 +240,15 @@ class LongtengApp {
       });
     });
 
+    document.querySelectorAll('.seg-btn[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundFX.playClick();
+        this.save.answerLang = btn.dataset.lang;
+        persistSave(this.save);
+        this.syncSettingsUI();
+      });
+    });
+
     // Start buttons
     this.els.btnDaily.addEventListener('click', () => {
       soundFX.playClick();
@@ -301,6 +312,15 @@ class LongtengApp {
     document.querySelectorAll('.seg-btn[data-timer]').forEach((btn) => {
       btn.classList.toggle('is-selected', btn.dataset.timer === this.save.freeTimer);
     });
+    document.querySelectorAll('.seg-btn[data-lang]').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.dataset.lang === this.save.answerLang);
+    });
+  }
+
+  isFrenchAllowed(prompt) {
+    if (this.save.answerLang === 'all_fr') return true;
+    if (this.save.answerLang === 'zh_only') return false;
+    return prompt.category === 'culture';
   }
 
   refreshHomeStats() {
@@ -382,6 +402,7 @@ class LongtengApp {
   loadCurrentRound() {
     const { prompts, roundIdx, timed } = this.session;
     const prompt = prompts[roundIdx];
+    const allowFr = this.isFrenchAllowed(prompt);
 
     this.els.hudRoundPill.textContent = `${roundIdx + 1}/${prompts.length}`;
     this.els.playCategoryBadge.textContent =
@@ -390,8 +411,15 @@ class LongtengApp {
       prompt.category === 'vocab' ? 'tag-celadon' : 'tag-vermilion'
     }`;
 
+    this.els.playFormatBadge.textContent = allowFr ? '汉字 · Pinyin · FR' : '汉字 · Pinyin';
+    this.els.answerInput.placeholder = allowFr
+      ? 'Tape en 汉字, pinyin ou français...'
+      : 'Tape en 汉字 ou pinyin...';
+
     this.els.promptQuestion.textContent = prompt.question;
-    this.els.promptHint.textContent = prompt.hint;
+    this.els.promptHint.textContent = allowFr
+      ? prompt.hint.replace('Hanzi ou Pinyin', 'Hanzi, Pinyin ou Français')
+      : prompt.hint;
     this.els.answerInput.value = '';
     this.els.inputFeedback.textContent = '';
     this.els.inputFeedback.className = 'input-feedback';
@@ -452,8 +480,9 @@ class LongtengApp {
     if (!this.session || this.currentView !== 'play') return;
     const prompt = this.session.prompts[this.session.roundIdx];
     const raw = this.els.answerInput.value;
+    const allowFr = this.isFrenchAllowed(prompt);
 
-    const res = matchAnswer(prompt, raw);
+    const res = matchAnswer(prompt, raw, { allowFrench: allowFr });
     if (res.matched) {
       this.finishRound(res.answer, res.matchType);
       return;
@@ -466,10 +495,13 @@ class LongtengApp {
     this.els.answerInput.classList.add('shake');
 
     if (res.reason === 'empty') {
-      this.els.inputFeedback.textContent = 'Écris un mot en 汉字 ou en pinyin !';
+      this.els.inputFeedback.textContent = allowFr
+        ? 'Écris un mot en 汉字, pinyin ou français !'
+        : 'Écris un mot en 汉字 ou en pinyin !';
       this.els.inputFeedback.className = 'input-feedback';
     } else if (res.reason === 'french_hint') {
-      this.els.inputFeedback.textContent = 'Réponds en 汉字 ou en pinyin (ex: māo, huǒguō) !';
+      this.els.inputFeedback.textContent =
+        'Bonne réponse en français ! Ici réponds en 汉字 ou pinyin (ou active « FR partout »).';
       this.els.inputFeedback.className = 'input-feedback is-hint';
     } else {
       this.els.inputFeedback.textContent = 'Non reconnu pour cette question — essaie une autre réponse !';
@@ -535,8 +567,9 @@ class LongtengApp {
     if (matchedAnswer) {
       this.els.revealHanzi.textContent = matchedAnswer.hanzi;
       this.els.revealPinyin.textContent = matchedAnswer.pinyin;
+      const isFuzzy = status === 'fuzzy' || status === 'fuzzy_fr';
       this.els.revealFr.textContent = `${matchedAnswer.fr}${
-        status === 'fuzzy' ? ' (corrigé automatiquement)' : ''
+        isFuzzy ? ' (corrigé automatiquement)' : ''
       }`;
       if (matchedAnswer.note) {
         this.els.revealNote.textContent = matchedAnswer.note;
@@ -715,7 +748,7 @@ class LongtengApp {
 
       card.innerHTML = `
         <div class="bestiary-canvas-wrap">
-          <canvas class="bestiary-canvas" width="168" height="84"></canvas>
+          <canvas class="bestiary-canvas" width="260" height="136"></canvas>
         </div>
         <div class="bestiary-head">
           <h3 class="bestiary-name"></h3>
